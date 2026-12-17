@@ -514,7 +514,7 @@
         </div>
 
         <div class="field">
-          <label for="favoriteArtist">Who do you think is the greatest female singer or artist? <span style="color:var(--pink)">*</span></label>
+          <label for="favoriteArtist">Who do you think is the greatest female singer? <span style="color:var(--pink)">*</span></label>
           <input id="favoriteArtist" name="favoriteFemaleArtist" type="text" placeholder="Your answer">
         </div>
 
@@ -616,7 +616,7 @@
         return;
       }
       if (!(data.get("favoriteFemaleArtist") || "").toString().trim()) {
-        errorEl.textContent = "Please answer the last question. Who's your pick?";
+        errorEl.textContent = "Please answer the last question. Who's your pick for greatest female singer?";
         document.getElementById("favoriteArtist").focus();
         return;
       }
