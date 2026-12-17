@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Welcome to 2027 · Minute to Win It</title>
+  <meta name="description" content="You're invited to a Minute to Win It party to ring in 2027.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0620;
+      --panel: rgba(255, 255, 255, 0.07);
+      --panel-border: rgba(255, 255, 255, 0.14);
+      --text: #f8f5ff;
+      --muted: #c7bfe6;
+      --pink: #ff3d8b;
+      --gold: #ffc83d;
+      --cyan: #3de0ff;
+      --lime: #8dff5a;
+      --display: "Bungee", "Poppins", system-ui, sans-serif;
+      --body: "Poppins", system-ui, -apple-system, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--body);
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 10%, rgba(255, 61, 139, 0.35), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(61, 224, 255, 0.28), transparent 40%),
+        radial-gradient(circle at 50% 100%, rgba(255, 200, 61, 0.22), transparent 45%),
+        var(--bg);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Floating confetti background */
+    .confetti-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .confetti-piece {
+      position: absolute;
+      top: -20px;
+      width: 10px;
+      height: 16px;
+      opacity: 0.85;
+      border-radius: 2px;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      to { transform: translateY(110vh) rotate(720deg); }
+    }
+
+    main, header, footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    .wrap {
+      width: min(960px, 92vw);
+      margin: 0 auto;
+    }
+
+    /* Hero */
+    header.hero {
+      text-align: center;
+      padding: 64px 0 40px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-weight: 800;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      color: var(--cyan);
+      border: 1px solid var(--cyan);
+      padding: 8px 16px;
+      border-radius: 999px;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-family: var(--display);
+      font-size: clamp(3rem, 12vw, 7.5rem);
+      line-height: 0.95;
+      margin: 0;
+      letter-spacing: 0.02em;
+      background: linear-gradient(90deg, var(--pink), var(--gold), var(--lime), var(--cyan), var(--pink));
+      background-size: 300% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 6s linear infinite;
+    }
+    @keyframes shimmer {
+      to { background-position: 300% 0; }
+    }
+    .hero .sub {
+      font-family: var(--display);
+      font-size: clamp(1.1rem, 3.5vw, 1.8rem);
+      color: var(--gold);
+      margin: 18px 0 0;
+      letter-spacing: 0.05em;
+    }
+    .hero .lede {
+      max-width: 620px;
+      margin: 22px auto 0;
+      font-size: 1.1rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* Countdown */
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin: 36px 0 8px;
+    }
+    .countdown .unit {
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 18px;
+      padding: 16px 18px;
+      min-width: 92px;
+      backdrop-filter: blur(6px);
+    }
+    .countdown .num {
+      font-family: var(--display);
+      font-size: clamp(1.8rem, 5vw, 2.6rem);
+      color: var(--text);
+      display: block;
+    }
+    .countdown .label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+    }
+
+    /* Section cards */
+    section.card {
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 24px;
+      padding: 32px clamp(20px, 4vw, 40px);
+      margin: 28px 0;
+      backdrop-filter: blur(8px);
+    }
+    section.card h2 {
+      font-family: var(--display);
+      font-size: clamp(1.5rem, 4vw, 2.1rem);
+      margin: 0 0 12px;
+      color: var(--gold);
+    }
+    section.card p { color: var(--muted); line-height: 1.6; margin: 0 0 14px; }
+
+    /* Details grid */
+    .details {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+    .detail {
+      background: rgba(0, 0, 0, 0.25);
+      border-radius: 16px;
+      padding: 18px;
+      border: 1px solid var(--panel-border);
+    }
+    .detail .k {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--cyan);
+      font-weight: 800;
+    }
+    .detail .v {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-top: 6px;
+    }
+
+    /* Prize banner */
+    .prize {
+      text-align: center;
+      background: linear-gradient(135deg, rgba(255, 200, 61, 0.2), rgba(255, 61, 139, 0.2));
+      border: 1px dashed var(--gold);
+    }
+    .prize .big {
+      font-family: var(--display);
+      font-size: clamp(1.4rem, 4.5vw, 2.4rem);
+      color: var(--gold);
+      margin: 6px 0;
+    }
+
+    /* Games list */
+    .games {
+      list-style: none;
+      padding: 0;
+      margin: 18px 0 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .games li {
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--panel-border);
+      border-radius: 16px;
+      padding: 18px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .games li:hover {
+      transform: translateY(-4px) rotate(-0.5deg);
+      border-color: var(--pink);
+    }
+    .games .emoji { font-size: 1.8rem; }
+    .games h3 {
+      margin: 8px 0 6px;
+      font-size: 1.05rem;
+    }
+    .games p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* RSVP form */
+    form.rsvp {
+      display: grid;
+      gap: 16px;
+      margin-top: 18px;
+    }
+    .field label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      font: inherit;
+      color: var(--text);
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--panel-border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(61, 224, 255, 0.2);
+    }
+    .field textarea { resize: vertical; min-height: 90px; }
+    .field select option { color: #000; }
+
+    .choice-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .choice {
+      position: relative;
+    }
+    .choice input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .choice span {
+      display: block;
+      text-align: center;
+      padding: 16px;
+      border-radius: 14px;
+      border: 2px solid var(--panel-border);
+      background: rgba(0, 0, 0, 0.25);
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      user-select: none;
+    }
+    .choice input:checked + span.yes {
+      border-color: var(--lime);
+      background: rgba(141, 255, 90, 0.15);
+      color: var(--lime);
+    }
+    .choice input:checked + span.no {
+      border-color: var(--pink);
+      background: rgba(255, 61, 139, 0.15);
+      color: var(--pink);
+    }
+    .choice input:focus-visible + span {
+      outline: 3px solid var(--cyan);
+      outline-offset: 2px;
+    }
+
+    .btn {
+      font-family: var(--display);
+      font-size: 1.05rem;
+      letter-spacing: 0.05em;
+      color: #1a0a2e;
+      background: linear-gradient(90deg, var(--gold), var(--pink));
+      border: none;
+      border-radius: 999px;
+      padding: 18px 28px;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(255, 61, 139, 0.35);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      justify-self: center;
+    }
+    .btn:hover { transform: translateY(-2px) scale(1.02); }
+    .btn:active { transform: translateY(0) scale(0.99); }
+    .btn:disabled { opacity: 0.6; cursor: wait; }
+
+    .error {
+      color: var(--pink);
+      font-weight: 600;
+      min-height: 1.2em;
+      margin: 0;
+      text-align: center;
+    }
+
+    .thanks {
+      display: none;
+      text-align: center;
+      padding: 24px 8px;
+    }
+    .thanks.show { display: block; animation: pop 0.5s ease; }
+    .thanks .big {
+      font-family: var(--display);
+      font-size: clamp(1.6rem, 5vw, 2.4rem);
+      color: var(--lime);
+      margin: 0 0 10px;
+    }
+    @keyframes pop {
+      0% { transform: scale(0.9); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 32px 0 56px;
+    }
+
+    @media (max-width: 560px) {
+      .choice-row { grid-template-columns: 1fr; }
+      header.hero { padding-top: 40px; }
+      .countdown .unit { min-width: 74px; padding: 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .confetti-piece, .hero h1 { animation: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       EDIT ME: these are the details for your party.
+       Change the values below and everything updates.
+       ============================================================ -->
+  <script>
+    const PARTY = {
+      // Date & time of the party (year, month 0-11, day, hour, minute)
+      // Saturday, Dec 19, 2026 at 7:30 PM local time
+      startsAt: [2026, 11, 19, 19, 30],
+      hostName: "Your Name",
+      dateText: "Saturday, December 19, 2026",
+      timeText: "7:30 PM",
+      locationText: "Your place, Address line here",
+      dressCode: "Dress like it's 2027 (sparkle encouraged)",
+      prize: "The winner of the final mini-game goes home with a surprise gift!",
+      // Where RSVPs go. Leave "" to save RSVPs in the browser only (see notes).
+      rsvpEndpoint: "",
+      // Shown after someone RSVPs
+      rsvpThanks: "See you there! Get ready to win it."
+    };
+  </script>
+
+  <div class="confetti-layer" aria-hidden="true" id="confetti"></div>
+
+  <header class="hero">
+    <div class="wrap">
+      <span class="eyebrow">You're Invited</span>
+      <h1>Welcome to 2027</h1>
+      <p class="sub">A Minute to Win It Party</p>
+      <p class="lede">
+        One minute. Silly challenges. Zero chill. Come ring in the new year
+        with us, and see if you have what it takes to win it.
+      </p>
+
+      <div class="countdown" id="countdown" aria-live="polite">
+        <div class="unit"><span class="num" data-k="d">--</span><span class="label">Days</span></div>
+        <div class="unit"><span class="num" data-k="h">--</span><span class="label">Hours</span></div>
+        <div class="unit"><span class="num" data-k="m">--</span><span class="label">Minutes</span></div>
+        <div class="unit"><span class="num" data-k="s">--</span><span class="label">Seconds</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <section class="card">
+      <h2>The Details</h2>
+      <p>Mark your calendar. We're kicking things off and you won't want to miss a second.</p>
+      <div class="details">
+        <div class="detail"><div class="k">When</div><div class="v" id="dateText"></div><div class="v" id="timeText" style="font-size:1rem;font-weight:400;color:var(--muted)"></div></div>
+        <div class="detail"><div class="k">Where</div><div class="v" id="locationText"></div></div>
+        <div class="detail"><div class="k">Dress Code</div><div class="v" id="dressCode"></div></div>
+        <div class="detail"><div class="k">Host</div><div class="v" id="hostName"></div></div>
+      </div>
+    </section>
+
+    <section class="card prize">
+      <h2>The Grand Prize</h2>
+      <p class="big" id="prize"></p>
+      <p>Every challenge is one minute on the clock. Keep your cool, beat the timer, and you're in the running.</p>
+    </section>
+
+    <section class="card">
+      <h2>The Games</h2>
+      <p>Each game is a single minute. Think fast, move faster.</p>
+      <ul class="games">
+        <li>
+          <div class="emoji">🥄</div>
+          <h3>Cotton Ball Spoon Run</h3>
+          <p>Move cotton balls from one bowl to another using only a spoon. Hands off!</p>
+        </li>
+        <li>
+          <div class="emoji">🥤</div>
+          <h3>Cup Stack Frenzy</h3>
+          <p>Stack and unstack cups in a pyramid faster than everyone else.</p>
+        </li>
+        <li>
+          <div class="emoji">🍬</div>
+          <h3>Mint Mouth Mash</h3>
+          <p>Move a mint from your forehead to your mouth without using your hands.</p>
+        </li>
+        <li>
+          <div class="emoji">🎈</div>
+          <h3>Balloon Pop Balance</h3>
+          <p>Keep a balloon in the air using only your body. No hands. No mercy.</p>
+        </li>
+        <li>
+          <div class="emoji">🧻</div>
+          <h3>Toilet Paper Wrap</h3>
+          <p>Wrap your partner as a mummy with toilet paper. Most creative wins.</p>
+        </li>
+        <li>
+          <div class="emoji">🏆</div>
+          <h3>The Final Minute</h3>
+          <p>The big one. One last challenge decides the winner of the surprise gift.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="card" id="rsvp-section">
+      <h2>Count Me In</h2>
+      <p>Let us know if you're coming so we can plan the snacks, the games, and the prizes.</p>
+
+      <form class="rsvp" id="rsvpForm" novalidate>
+        <div class="field">
+          <label for="name">Your name</label>
+          <input id="name" name="name" type="text" autocomplete="name" placeholder="First and last name" required>
+        </div>
+
+        <div class="field">
+          <label for="email">Email or phone (optional)</label>
+          <input id="email" name="email" type="text" autocomplete="email" placeholder="So we can send reminders">
+        </div>
+
+        <div class="field">
+          <label>Are you coming?</label>
+          <div class="choice-row">
+            <label class="choice">
+              <input type="radio" name="attending" value="yes" required>
+              <span class="yes">Yes, I'm in!</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="attending" value="no">
+              <span class="no">Can't make it</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="guests">Number of guests (including you)</label>
+          <select id="guests" name="guests">
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6">6+</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="notes">Anything we should know? (allergies, games you're dying to play, your best 2027 prediction)</label>
+          <textarea id="notes" name="notes" placeholder="Optional"></textarea>
+        </div>
+
+        <p class="error" id="formError" role="alert"></p>
+
+        <button class="btn" type="submit" id="submitBtn">Send My RSVP</button>
+      </form>
+
+      <div class="thanks" id="thanks" role="status">
+        <p class="big">You're on the list! 🎉</p>
+        <p id="thanksText"></p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Made with glitter and a countdown. See you in 2027.</p>
+  </footer>
+
+  <script>
+    // ---------- Fill in the details from PARTY ----------
+    function fillDetails() {
+      document.getElementById("dateText").textContent = PARTY.dateText;
+      document.getElementById("timeText").textContent = PARTY.timeText;
+      document.getElementById("locationText").textContent = PARTY.locationText;
+      document.getElementById("dressCode").textContent = PARTY.dressCode;
+      document.getElementById("hostName").textContent = PARTY.hostName;
+      document.getElementById("prize").textContent = PARTY.prize;
+      document.getElementById("thanksText").textContent = PARTY.rsvpThanks;
+    }
+
+    // ---------- Countdown ----------
+    const target = new Date(...PARTY.startsAt.slice(0, 1), PARTY.startsAt[1], PARTY.startsAt[2], PARTY.startsAt[3], PARTY.startsAt[4]);
+    function tick() {
+      const els = {
+        d: document.querySelector('[data-k="d"]'),
+        h: document.querySelector('[data-k="h"]'),
+        m: document.querySelector('[data-k="m"]'),
+        s: document.querySelector('[data-k="s"]')
+      };
+      let diff = Math.max(0, target - new Date());
+      const d = Math.floor(diff / 86400000); diff %= 86400000;
+      const h = Math.floor(diff / 3600000); diff %= 3600000;
+      const m = Math.floor(diff / 60000); diff %= 60000;
+      const s = Math.floor(diff / 1000);
+      els.d.textContent = d;
+      els.h.textContent = String(h).padStart(2, "0");
+      els.m.textContent = String(m).padStart(2, "0");
+      els.s.textContent = String(s).padStart(2, "0");
+    }
+
+    // ---------- Confetti ----------
+    function makeConfetti() {
+      const layer = document.getElementById("confetti");
+      const colors = ["#ff3d8b", "#ffc83d", "#3de0ff", "#8dff5a", "#b77bff"];
+      const count = window.innerWidth < 600 ? 30 : 60;
+      for (let i = 0; i < count; i++) {
+        const p = document.createElement("div");
+        p.className = "confetti-piece";
+        p.style.left = Math.random() * 100 + "vw";
+        p.style.background = colors[i % colors.length];
+        p.style.animationDuration = 6 + Math.random() * 8 + "s";
+        p.style.animationDelay = -Math.random() * 14 + "s";
+        p.style.transform = `rotate(${Math.random() * 360}deg)`;
+        layer.appendChild(p);
+      }
+    }
+
+    // ---------- RSVP ----------
+    const form = document.getElementById("rsvpForm");
+    const errorEl = document.getElementById("formError");
+    const submitBtn = document.getElementById("submitBtn");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      errorEl.textContent = "";
+
+      const data = new FormData(form);
+      const name = (data.get("name") || "").toString().trim();
+      const attending = data.get("attending");
+
+      if (!name) {
+        errorEl.textContent = "Please add your name so we know who to expect!";
+        document.getElementById("name").focus();
+        return;
+      }
+      if (!attending) {
+        errorEl.textContent = "Let us know if you're coming (yes or no).";
+        return;
+      }
+
+      const rsvp = {
+        name,
+        contact: (data.get("email") || "").toString().trim(),
+        attending: attending === "yes",
+        guests: Number(data.get("guests")) || 1,
+        notes: (data.get("notes") || "").toString().trim(),
+        submittedAt: new Date().toISOString()
+      };
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending...";
+
+      try {
+        if (PARTY.rsvpEndpoint) {
+          const res = await fetch(PARTY.rsvpEndpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(rsvp)
+          });
+          if (!res.ok) throw new Error("Server responded " + res.status);
+        } else {
+          // No endpoint yet: keep RSVPs in this browser so you can test the flow.
+          const list = JSON.parse(localStorage.getItem("rsvps") || "[]");
+          list.push(rsvp);
+          localStorage.setItem("rsvps", JSON.stringify(list));
+        }
+
+        form.hidden = true;
+        document.getElementById("thanks").classList.add("show");
+        document.getElementById("rsvp-section").scrollIntoView({ behavior: "smooth", block: "center" });
+        if (rsvp.attending) burst();
+      } catch (err) {
+        errorEl.textContent = "Oops, something went wrong sending your RSVP. Please try again.";
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Send My RSVP";
+      }
+    });
+
+    function burst() {
+      const layer = document.getElementById("confetti");
+      for (let i = 0; i < 80; i++) {
+        const p = document.createElement("div");
+        p.className = "confetti-piece";
+        p.style.left = 50 + (Math.random() - 0.5) * 30 + "vw";
+        p.style.top = "40vh";
+        p.style.background = ["#ff3d8b", "#ffc83d", "#3de0ff", "#8dff5a"][i % 4];
+        p.style.animationDuration = 2 + Math.random() * 2 + "s";
+        p.style.animationIterationCount = "1";
+        p.style.animationDelay = "0s";
+        layer.appendChild(p);
+        setTimeout(() => p.remove(), 4500);
+      }
+    }
+
+    fillDetails();
+    tick();
+    setInterval(tick, 1000);
+    makeConfetti();
+  </script>
+</body>
+</html>
