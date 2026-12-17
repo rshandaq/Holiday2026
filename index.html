@@ -387,9 +387,7 @@
       dressCode: "Dress like it's 2027 (sparkle encouraged)",
       prize: "The winner of the final mini-game goes home with a surprise gift!",
       // Where RSVPs go. Leave "" to save RSVPs in the browser only (see notes).
-      rsvpEndpoint: "https://script.google.com/macros/s/AKfycbwdTVkV8ItAXbsOqgLm9rr3x9jxTiaMQSRtVtTyXXL74jlvTNRtBoFeMFTaNdHMK1iv/exec",
-      // Must match PASSCODE in the Apps Script
-      passcode: "holiday2027",
+      rsvpEndpoint: "https://formspree.io/f/xeakleyb",
       // Shown after someone RSVPs
       rsvpThanks: "See you there! Get ready to win it."
     };
@@ -519,8 +517,8 @@
         </div>
 
         <div style="position:absolute;left:-9999px;" aria-hidden="true">
-          <label for="website">Website</label>
-          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+          <label for="gotcha">Leave this blank</label>
+          <input id="gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
         </div>
 
         <p class="error" id="formError" role="alert"></p>
@@ -618,8 +616,8 @@
         attending: attending === "yes",
         guests: Number(data.get("guests")) || 1,
         notes: (data.get("notes") || "").toString().trim(),
-        passcode: PARTY.passcode,
-        website: (data.get("website") || "").toString(),
+        _gotcha: (data.get("_gotcha") || "").toString(),
+        _subject: "New RSVP: " + name,
         submittedAt: new Date().toISOString()
       };
 
@@ -628,14 +626,18 @@
 
       try {
         if (PARTY.rsvpEndpoint) {
-          // Apps Script doesn't support CORS, so send as text/plain with no-cors.
-          // The browser can't read the reply, so we trust the request was sent.
-          await fetch(PARTY.rsvpEndpoint, {
+          const res = await fetch(PARTY.rsvpEndpoint, {
             method: "POST",
-            mode: "no-cors",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            headers: {
+              "Content-Type": "application/json",
+              "Accept": "application/json"
+            },
             body: JSON.stringify(rsvp)
           });
+          if (!res.ok) {
+            const info = await res.json().catch(() => ({}));
+            throw new Error(info.error || "Server responded " + res.status);
+          }
         } else {
           // No endpoint yet: keep RSVPs in this browser so you can test the flow.
           const list = JSON.parse(localStorage.getItem("rsvps") || "[]");
