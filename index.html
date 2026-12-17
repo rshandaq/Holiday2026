@@ -481,7 +481,7 @@
         </div>
 
         <div class="field">
-          <label>Are you coming?</label>
+          <label>Are you coming? <span style="color:var(--pink)">*</span></label>
           <div class="choice-row">
             <label class="choice">
               <input type="radio" name="attending" value="yes" required>
@@ -495,7 +495,7 @@
         </div>
 
         <div class="field">
-          <label>Are you bringing a +1?</label>
+          <label>Are you bringing a +1? <span style="color:var(--pink)">*</span></label>
           <div class="choice-row">
             <label class="choice">
               <input type="radio" name="plusOne" value="yes" id="plusOneYes">
@@ -514,8 +514,8 @@
         </div>
 
         <div class="field">
-          <label for="favoriteArtist">Who do you think is the greatest female singer or artist?</label>
-          <input id="favoriteArtist" name="favoriteFemaleArtist" type="text" placeholder="Optional">
+          <label for="favoriteArtist">Who do you think is the greatest female singer or artist? <span style="color:var(--pink)">*</span></label>
+          <input id="favoriteArtist" name="favoriteFemaleArtist" type="text" placeholder="Your answer">
         </div>
 
         <div style="position:absolute;left:-9999px;" aria-hidden="true">
@@ -608,7 +608,16 @@
         return;
       }
       if (!attending) {
-        errorEl.textContent = "Let us know if you're coming (yes or no).";
+        errorEl.textContent = "Please let us know if you're coming (yes or no).";
+        return;
+      }
+      if (!data.get("plusOne")) {
+        errorEl.textContent = "Please let us know if you're bringing a +1.";
+        return;
+      }
+      if (!(data.get("favoriteFemaleArtist") || "").toString().trim()) {
+        errorEl.textContent = "Please answer the last question. Who's your pick?";
+        document.getElementById("favoriteArtist").focus();
         return;
       }
 
