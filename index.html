@@ -476,13 +476,8 @@
 
       <form class="rsvp" id="rsvpForm" novalidate>
         <div class="field">
-          <label for="name">Your name</label>
+          <label for="name">Your name <span style="color:var(--pink)">*</span></label>
           <input id="name" name="name" type="text" autocomplete="name" placeholder="First and last name" required>
-        </div>
-
-        <div class="field">
-          <label for="email">Email or phone (optional)</label>
-          <input id="email" name="email" type="text" autocomplete="email" placeholder="So we can send reminders">
         </div>
 
         <div class="field">
@@ -500,20 +495,27 @@
         </div>
 
         <div class="field">
-          <label for="guests">Number of guests (including you)</label>
-          <select id="guests" name="guests">
-            <option value="1">1</option>
-            <option value="2">2</option>
-            <option value="3">3</option>
-            <option value="4">4</option>
-            <option value="5">5</option>
-            <option value="6">6+</option>
-          </select>
+          <label>Are you bringing a +1?</label>
+          <div class="choice-row">
+            <label class="choice">
+              <input type="radio" name="plusOne" value="yes" id="plusOneYes">
+              <span class="yes">Yes</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="plusOne" value="no" id="plusOneNo">
+              <span class="no">No</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field" id="plusOneNameWrap" hidden>
+          <label for="plusOneName">Your +1's name</label>
+          <input id="plusOneName" name="plusOneName" type="text" placeholder="First and last name">
         </div>
 
         <div class="field">
-          <label for="notes">Anything we should know? (allergies, games you're dying to play, your best 2027 prediction)</label>
-          <textarea id="notes" name="notes" placeholder="Optional"></textarea>
+          <label for="favoriteArtist">Who do you think is the greatest female singer or artist?</label>
+          <input id="favoriteArtist" name="favoriteFemaleArtist" type="text" placeholder="Optional">
         </div>
 
         <div style="position:absolute;left:-9999px;" aria-hidden="true">
@@ -610,12 +612,20 @@
         return;
       }
 
+      const plusOne = data.get("plusOne") === "yes";
+      const plusOneName = (data.get("plusOneName") || "").toString().trim();
+      if (plusOne && !plusOneName) {
+        errorEl.textContent = "Please add your +1's name, or choose No.";
+        document.getElementById("plusOneName").focus();
+        return;
+      }
+
       const rsvp = {
         name,
-        contact: (data.get("email") || "").toString().trim(),
         attending: attending === "yes",
-        guests: Number(data.get("guests")) || 1,
-        notes: (data.get("notes") || "").toString().trim(),
+        plusOne: plusOne ? "Yes" : "No",
+        plusOneName: plusOne ? plusOneName : "",
+        favoriteFemaleArtist: (data.get("favoriteFemaleArtist") || "").toString().trim(),
         _gotcha: (data.get("_gotcha") || "").toString(),
         _subject: "New RSVP: " + name,
         submittedAt: new Date().toISOString()
@@ -655,6 +665,13 @@
         submitBtn.disabled = false;
         submitBtn.textContent = "Send My RSVP";
       }
+    });
+
+    const plusOneWrap = document.getElementById("plusOneNameWrap");
+    document.querySelectorAll('input[name="plusOne"]').forEach((el) => {
+      el.addEventListener("change", () => {
+        plusOneWrap.hidden = document.getElementById("plusOneYes").checked === false;
+      });
     });
 
     function burst() {
