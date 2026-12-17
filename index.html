@@ -585,32 +585,16 @@
         <span class="time" id="heroTime"></span>
         <span class="date" id="heroDate"></span>
       </div>
-    </div>
-  </header>
-
-  <main class="wrap">
-
-    <section class="card" id="details">
-      <span class="kicker">The Details</span>
-      <h2>Mark your calendar</h2>
-      <p>We're kicking things off right at 7:30. Don't be the one who shows up in 2026.</p>
       <div class="countdown" aria-live="off">
         <div class="unit"><span class="num" data-k="d">--</span><span class="label">Days</span></div>
         <div class="unit"><span class="num" data-k="h">--</span><span class="label">Hours</span></div>
         <div class="unit"><span class="num" data-k="m">--</span><span class="label">Minutes</span></div>
         <div class="unit"><span class="num" data-k="s">--</span><span class="label">Seconds</span></div>
       </div>
-      <div class="details">
-        <div class="detail">
-          <div class="k">When</div>
-          <div class="v" id="dateText"></div>
-          <div class="v small" id="timeText"></div>
-        </div>
-        <div class="detail"><div class="k">Where</div><div class="v" id="locationText"></div></div>
-        <div class="detail"><div class="k">Dress Code</div><div class="v" id="dressCode"></div></div>
-        <div class="detail"><div class="k">Host</div><div class="v" id="hostName"></div></div>
-      </div>
-    </section>
+    </div>
+  </header>
+
+  <main class="wrap">
 
     <section class="card" id="warmup">
       <span class="kicker">Warm-up Round</span>
@@ -743,11 +727,6 @@
 
     // ---------- Fill in details ----------
     function fillDetails() {
-      document.getElementById("dateText").textContent = PARTY.dateText;
-      document.getElementById("timeText").textContent = PARTY.timeText;
-      document.getElementById("locationText").textContent = PARTY.locationText;
-      document.getElementById("dressCode").textContent = PARTY.dressCode;
-      document.getElementById("hostName").textContent = PARTY.hostName;
       document.getElementById("prizeText").textContent = PARTY.prize;
       document.getElementById("heroTime").textContent = PARTY.timeText;
       document.getElementById("heroDate").textContent = PARTY.dateText;
