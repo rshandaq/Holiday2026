@@ -82,7 +82,7 @@
 
     .wrap { width: min(980px, 92vw); margin: 0 auto; }
 
-    /* ---------- Intro: months roll, then swipe to 2027 and the welcome ---------- */
+    /* ---------- Intro: months roll, 2027 rises, then the welcome ---------- */
     #intro {
       position: fixed;
       inset: 0;
@@ -93,36 +93,66 @@
       cursor: pointer;
     }
     #intro.done { opacity: 0; visibility: hidden; }
-    .scene {
+    .year-top {
+      position: absolute;
+      top: 9vh;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-family: var(--display);
+      font-size: clamp(1.4rem, 4.5vw, 2.4rem);
+      color: #fff;
+      letter-spacing: 0.08em;
+      transition: opacity 0.4s ease;
+    }
+    .months-wrap {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      transition: opacity 0.4s ease;
+    }
+    #monthCol {
+      position: absolute;
+      left: 7vw;
+      top: 50%;
+      font-family: var(--display);
+      font-size: clamp(2.6rem, 11vw, 8rem);
+      line-height: 1.1;
+      color: #fff;
+      white-space: nowrap;
+      transform: translateY(-0.55em);
+      transition: transform 1.4s cubic-bezier(.25, .8, .25, 1);
+    }
+    #monthCol span { display: block; height: 1.1em; }
+    #monthCol.roll { transform: translateY(calc(-0.55em - 12.1em)); }
+    .months-wrap.fade, .year-top.fade { opacity: 0; }
+
+    .rise {
       position: absolute;
       inset: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: clamp(14px, 4vw, 44px);
-      transition: transform 0.5s cubic-bezier(.7, 0, .2, 1);
-      will-change: transform;
+      transform: translateY(100vh);
+      transition: transform 0.7s cubic-bezier(.2, .8, .2, 1), opacity 0.4s ease;
     }
-    .scene.out-left { transform: translateX(-105%); }
-    .scene.in-right { transform: translateX(105%); }
+    .rise.up { transform: translateY(0); }
+    .rise.fade { opacity: 0; }
     .yr {
       font-family: var(--display);
-      font-size: clamp(4rem, 18vw, 12rem);
+      font-size: clamp(4.5rem, 20vw, 13rem);
       line-height: 1;
       color: #fff;
     }
     .yr.gold { color: var(--gold); }
-    .months {
-      height: 1.2em;
-      width: 9ch;
-      overflow: hidden;
-      font-family: var(--display);
-      font-size: clamp(1rem, 3vw, 1.7rem);
-      color: var(--pink);
-      text-align: right;
+
+    .welcome-wrap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-    .months .col { transition: transform 0.09s linear; }
-    .months span { display: block; height: 1.2em; line-height: 1.2em; }
     .welcome {
       font-family: var(--display);
       font-size: clamp(1.8rem, 7vw, 4.6rem);
@@ -130,7 +160,11 @@
       text-align: center;
       padding: 0 16px;
       line-height: 1.1;
+      opacity: 0;
+      transform: scale(0.9);
+      transition: opacity 0.5s ease, transform 0.5s cubic-bezier(.2, .8, .2, 1);
     }
+    .welcome.show { opacity: 1; transform: scale(1); }
     .welcome span { color: var(--gold); }
 
     /* ---------- Hero ---------- */
@@ -570,18 +604,12 @@
     };
   </script>
 
-  <!-- Intro: 2026 with months rolling, swipe to 2027, swipe to the welcome line -->
+  <!-- Intro: months roll the full screen, slow down at December, 2027 rises, then the welcome -->
   <div id="intro" aria-hidden="true">
-    <div class="scene" id="sc1">
-      <div class="months"><div class="col" id="monthCol"></div></div>
-      <div class="yr">2026</div>
-    </div>
-    <div class="scene in-right" id="sc2">
-      <div class="yr gold">2027</div>
-    </div>
-    <div class="scene in-right" id="sc3">
-      <div class="welcome">Welcome to <span>2027</span></div>
-    </div>
+    <div class="year-top" id="yearTop">2026</div>
+    <div class="months-wrap" id="monthsWrap"><div id="monthCol"></div></div>
+    <div class="rise" id="sc2"><div class="yr gold">2027</div></div>
+    <div class="welcome-wrap" id="sc3"><div class="welcome" id="welcome">Welcome to <span>2027</span></div></div>
   </div>
 
   <canvas id="fx" aria-hidden="true"></canvas>
@@ -820,9 +848,10 @@
     // ---------- Intro ----------
     const intro = document.getElementById("intro");
     const monthCol = document.getElementById("monthCol");
-    const sc1 = document.getElementById("sc1");
+    const monthsWrap = document.getElementById("monthsWrap");
+    const yearTop = document.getElementById("yearTop");
     const sc2 = document.getElementById("sc2");
-    const sc3 = document.getElementById("sc3");
+    const welcome = document.getElementById("welcome");
     const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
     MONTHS.forEach((m) => {
       const span = document.createElement("span");
@@ -841,24 +870,21 @@
     if (reduceMotion) {
       intro.remove();
     } else {
-      // Months roll up quickly: January through December
-      MONTHS.forEach((_, i) => {
-        introTimers.push(setTimeout(() => {
-          monthCol.style.transform = "translateY(" + (-i * 1.2) + "em)";
-        }, 250 + i * 85));
-      });
-      // Swipe to 2027
+      // 1. Months roll up across the screen and slow down toward December
+      introTimers.push(setTimeout(() => monthCol.classList.add("roll"), 150));
+      // 2. The months and 2026 clear, and 2027 rises up
       introTimers.push(setTimeout(() => {
-        sc1.classList.add("out-left");
-        sc2.classList.remove("in-right");
-      }, 1400));
-      // Swipe to the welcome line
+        monthsWrap.classList.add("fade");
+        yearTop.classList.add("fade");
+        sc2.classList.add("up");
+      }, 1650));
+      // 3. 2027 steps back and the welcome line appears
       introTimers.push(setTimeout(() => {
-        sc2.classList.add("out-left");
-        sc3.classList.remove("in-right");
-      }, 2100));
-      // Finish
-      introTimers.push(setTimeout(endIntro, 2950));
+        sc2.classList.add("fade");
+        welcome.classList.add("show");
+      }, 2650));
+      // 4. Reveal the invite
+      introTimers.push(setTimeout(endIntro, 3700));
       intro.addEventListener("click", endIntro);
       addEventListener("keydown", (e) => { if (e.key === "Escape") endIntro(); });
     }
