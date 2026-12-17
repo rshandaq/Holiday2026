@@ -124,11 +124,8 @@
 
     /* ---------- Hero ---------- */
     header.hero {
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
       text-align: center;
-      padding: 72px 0 56px;
+      padding: 28px 0 8px;
       position: relative;
     }
     .eyebrow {
@@ -168,17 +165,41 @@
     }
     .hero .lede {
       max-width: 620px;
-      margin: 20px auto 0;
+      margin: 18px auto 0;
       font-size: 1.08rem;
       color: var(--muted);
       line-height: 1.6;
+    }
+    .hero .lede strong {
+      font-family: var(--display);
+      font-weight: 400;
+      color: var(--ink);
+      letter-spacing: 0.04em;
+    }
+    .when {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      margin-top: 26px;
+    }
+    .when .time {
+      font-family: var(--display);
+      font-size: clamp(1.8rem, 5vw, 2.6rem);
+      color: var(--gold);
+      line-height: 1;
+    }
+    .when .date {
+      font-size: clamp(1rem, 2.8vw, 1.25rem);
+      font-weight: 600;
+      color: var(--ink);
     }
     .countdown {
       display: flex;
       justify-content: center;
       gap: 12px;
       flex-wrap: wrap;
-      margin: 38px 0 0;
+      margin: 26px 0 0;
     }
     .countdown .unit {
       background: var(--glass);
@@ -511,7 +532,6 @@
     @media (max-width: 560px) {
       .choice-row { grid-template-columns: 1fr; }
       .countdown .unit { min-width: 72px; padding: 12px; }
-      .scroll-cue { display: none; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -558,18 +578,14 @@
       <h1>Welcome to 2027</h1>
       <p class="sub">A Minute to Win It Party</p>
       <p class="lede">
-        One minute. Silly challenges. Zero chill. Come ring in the new year
-        with us, and see if you have what it takes to win it.
+        <strong>1 minute. Silly challenges. 0 chill.</strong><br>
+        Come ring in the new year with us and see if you have what it takes to win it.
       </p>
-
-      <div class="countdown" aria-live="off">
-        <div class="unit"><span class="num" data-k="d">--</span><span class="label">Days</span></div>
-        <div class="unit"><span class="num" data-k="h">--</span><span class="label">Hours</span></div>
-        <div class="unit"><span class="num" data-k="m">--</span><span class="label">Minutes</span></div>
-        <div class="unit"><span class="num" data-k="s">--</span><span class="label">Seconds</span></div>
+      <div class="when">
+        <span class="time" id="heroTime"></span>
+        <span class="date" id="heroDate"></span>
       </div>
     </div>
-    <a class="scroll-cue" href="#details">Scroll</a>
   </header>
 
   <main class="wrap">
@@ -578,6 +594,12 @@
       <span class="kicker">The Details</span>
       <h2>Mark your calendar</h2>
       <p>We're kicking things off right at 7:30. Don't be the one who shows up in 2026.</p>
+      <div class="countdown" aria-live="off">
+        <div class="unit"><span class="num" data-k="d">--</span><span class="label">Days</span></div>
+        <div class="unit"><span class="num" data-k="h">--</span><span class="label">Hours</span></div>
+        <div class="unit"><span class="num" data-k="m">--</span><span class="label">Minutes</span></div>
+        <div class="unit"><span class="num" data-k="s">--</span><span class="label">Seconds</span></div>
+      </div>
       <div class="details">
         <div class="detail">
           <div class="k">When</div>
@@ -727,6 +749,8 @@
       document.getElementById("dressCode").textContent = PARTY.dressCode;
       document.getElementById("hostName").textContent = PARTY.hostName;
       document.getElementById("prizeText").textContent = PARTY.prize;
+      document.getElementById("heroTime").textContent = PARTY.timeText;
+      document.getElementById("heroDate").textContent = PARTY.dateText;
       document.getElementById("thanksText").textContent = PARTY.rsvpThanks;
     }
 
