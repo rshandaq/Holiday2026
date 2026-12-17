@@ -643,6 +643,7 @@
           localStorage.setItem("rsvps", JSON.stringify(list));
         }
 
+        submitBtn.textContent = "Sent!";
         form.hidden = true;
         document.getElementById("thanks").classList.add("show");
         document.getElementById("rsvp-section").scrollIntoView({ behavior: "smooth", block: "center" });
