@@ -10,160 +10,245 @@
   <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0b0620;
-      --panel: rgba(255, 255, 255, 0.07);
-      --panel-border: rgba(255, 255, 255, 0.14);
-      --text: #f8f5ff;
-      --muted: #c7bfe6;
+      --bg: #07031a;
+      --bg2: #1a0836;
+      --ink: #fbf8ff;
+      --muted: #c9c0ea;
       --pink: #ff3d8b;
       --gold: #ffc83d;
       --cyan: #3de0ff;
       --lime: #8dff5a;
+      --violet: #b77bff;
+      --glass: rgba(255, 255, 255, 0.06);
+      --line: rgba(255, 255, 255, 0.14);
       --display: "Bungee", "Poppins", system-ui, sans-serif;
       --body: "Poppins", system-ui, -apple-system, sans-serif;
     }
 
     * { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; }
-
+    html { scroll-behavior: smooth; }
     body {
+      margin: 0;
       font-family: var(--body);
-      color: var(--text);
-      background:
-        radial-gradient(circle at 15% 10%, rgba(255, 61, 139, 0.35), transparent 40%),
-        radial-gradient(circle at 85% 20%, rgba(61, 224, 255, 0.28), transparent 40%),
-        radial-gradient(circle at 50% 100%, rgba(255, 200, 61, 0.22), transparent 45%),
-        var(--bg);
+      color: var(--ink);
+      background: var(--bg);
       min-height: 100vh;
       overflow-x: hidden;
     }
-
-    /* Floating confetti background */
-    .confetti-layer {
+    body::before {
+      /* Animated aurora backdrop */
+      content: "";
+      position: fixed;
+      inset: -20%;
+      z-index: -2;
+      background:
+        radial-gradient(40% 35% at 20% 25%, rgba(255, 61, 139, 0.35), transparent 70%),
+        radial-gradient(35% 30% at 80% 20%, rgba(61, 224, 255, 0.28), transparent 70%),
+        radial-gradient(45% 40% at 60% 90%, rgba(255, 200, 61, 0.22), transparent 70%),
+        radial-gradient(40% 35% at 10% 85%, rgba(183, 123, 255, 0.25), transparent 70%);
+      filter: blur(20px);
+      animation: drift 18s ease-in-out infinite alternate;
+    }
+    @keyframes drift {
+      from { transform: translate3d(-3%, -2%, 0) rotate(0deg); }
+      to   { transform: translate3d(3%, 2%, 0) rotate(4deg); }
+    }
+    /* Subtle starfield */
+    body::after {
+      content: "";
       position: fixed;
       inset: 0;
+      z-index: -1;
+      background-image:
+        radial-gradient(1.5px 1.5px at 20% 30%, #fff, transparent),
+        radial-gradient(1px 1px at 70% 60%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 40% 80%, #fff, transparent),
+        radial-gradient(1px 1px at 90% 15%, #fff, transparent),
+        radial-gradient(1px 1px at 5% 70%, #fff, transparent);
+      background-size: 400px 400px;
+      opacity: 0.5;
+      animation: twinkle 6s ease-in-out infinite alternate;
+    }
+    @keyframes twinkle { from { opacity: 0.3; } to { opacity: 0.7; } }
+
+    #fx {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
       pointer-events: none;
-      z-index: 0;
+      z-index: 50;
+    }
+
+    .wrap { width: min(980px, 92vw); margin: 0 auto; }
+
+    /* ---------- Intro: 2026 rolls into 2027 ---------- */
+    #intro {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: grid;
+      place-items: center;
+      background: var(--bg);
+      transition: opacity 0.8s ease, visibility 0.8s;
+      cursor: pointer;
+    }
+    #intro.done { opacity: 0; visibility: hidden; }
+    .roll {
+      font-family: var(--display);
+      font-size: clamp(4rem, 20vw, 13rem);
+      height: 1em;
       overflow: hidden;
-    }
-    .confetti-piece {
-      position: absolute;
-      top: -20px;
-      width: 10px;
-      height: 16px;
-      opacity: 0.85;
-      border-radius: 2px;
-      animation: fall linear infinite;
-    }
-    @keyframes fall {
-      to { transform: translateY(110vh) rotate(720deg); }
-    }
-
-    main, header, footer {
-      position: relative;
-      z-index: 1;
-    }
-
-    .wrap {
-      width: min(960px, 92vw);
-      margin: 0 auto;
-    }
-
-    /* Hero */
-    header.hero {
+      line-height: 1;
       text-align: center;
-      padding: 64px 0 40px;
+    }
+    .roll .col {
+      display: flex;
+      flex-direction: column;
+      transition: transform 1.1s cubic-bezier(.7, 0, .2, 1);
+    }
+    .roll .col span { height: 1em; display: block; }
+    .roll .col span:nth-child(2) { color: var(--gold); }
+    .roll.go .col { transform: translateY(-1em); }
+    .intro-hint {
+      position: absolute;
+      bottom: 12vh;
+      width: 100%;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      opacity: 0.7;
+    }
+
+    /* ---------- Hero ---------- */
+    header.hero {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 72px 0 56px;
+      position: relative;
     }
     .eyebrow {
       display: inline-block;
       font-weight: 800;
       letter-spacing: 0.3em;
       text-transform: uppercase;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--cyan);
-      border: 1px solid var(--cyan);
+      border: 1px solid rgba(61, 224, 255, 0.6);
       padding: 8px 16px;
       border-radius: 999px;
-      margin-bottom: 24px;
+      margin-bottom: 26px;
+      background: rgba(61, 224, 255, 0.07);
     }
     .hero h1 {
       font-family: var(--display);
-      font-size: clamp(3rem, 12vw, 7.5rem);
+      font-size: clamp(2.8rem, 11vw, 8rem);
       line-height: 0.95;
       margin: 0;
-      letter-spacing: 0.02em;
-      background: linear-gradient(90deg, var(--pink), var(--gold), var(--lime), var(--cyan), var(--pink));
+      letter-spacing: 0.01em;
+      background: linear-gradient(90deg, var(--pink), var(--gold), var(--lime), var(--cyan), var(--violet), var(--pink));
       background-size: 300% 100%;
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      animation: shimmer 6s linear infinite;
+      animation: shimmer 7s linear infinite;
+      filter: drop-shadow(0 6px 30px rgba(255, 61, 139, 0.25));
     }
-    @keyframes shimmer {
-      to { background-position: 300% 0; }
-    }
+    @keyframes shimmer { to { background-position: 300% 0; } }
     .hero .sub {
       font-family: var(--display);
-      font-size: clamp(1.1rem, 3.5vw, 1.8rem);
+      font-size: clamp(1.05rem, 3.4vw, 1.7rem);
       color: var(--gold);
       margin: 18px 0 0;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
     }
     .hero .lede {
       max-width: 620px;
-      margin: 22px auto 0;
-      font-size: 1.1rem;
+      margin: 20px auto 0;
+      font-size: 1.08rem;
       color: var(--muted);
       line-height: 1.6;
     }
-
-    /* Countdown */
     .countdown {
       display: flex;
       justify-content: center;
-      gap: 14px;
+      gap: 12px;
       flex-wrap: wrap;
-      margin: 36px 0 8px;
+      margin: 38px 0 0;
     }
     .countdown .unit {
-      background: var(--panel);
-      border: 1px solid var(--panel-border);
+      background: var(--glass);
+      border: 1px solid var(--line);
       border-radius: 18px;
-      padding: 16px 18px;
-      min-width: 92px;
-      backdrop-filter: blur(6px);
+      padding: 14px 16px;
+      min-width: 88px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
     }
     .countdown .num {
       font-family: var(--display);
-      font-size: clamp(1.8rem, 5vw, 2.6rem);
-      color: var(--text);
+      font-size: clamp(1.7rem, 5vw, 2.5rem);
       display: block;
+      font-variant-numeric: tabular-nums;
     }
     .countdown .label {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       text-transform: uppercase;
       letter-spacing: 0.2em;
       color: var(--muted);
     }
+    .scroll-cue {
+      position: absolute;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: var(--muted);
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      animation: bob 2s ease-in-out infinite;
+    }
+    @keyframes bob {
+      0%, 100% { transform: translate(-50%, 0); }
+      50% { transform: translate(-50%, 8px); }
+    }
 
-    /* Section cards */
+    /* ---------- Sections ---------- */
     section.card {
-      background: var(--panel);
-      border: 1px solid var(--panel-border);
-      border-radius: 24px;
-      padding: 32px clamp(20px, 4vw, 40px);
-      margin: 28px 0;
-      backdrop-filter: blur(8px);
+      background: var(--glass);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: clamp(24px, 4vw, 44px);
+      margin: 36px 0;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+      position: relative;
+      overflow: hidden;
     }
     section.card h2 {
       font-family: var(--display);
-      font-size: clamp(1.5rem, 4vw, 2.1rem);
-      margin: 0 0 12px;
+      font-size: clamp(1.5rem, 4.2vw, 2.4rem);
+      margin: 0 0 10px;
       color: var(--gold);
+      line-height: 1.1;
     }
     section.card p { color: var(--muted); line-height: 1.6; margin: 0 0 14px; }
+    .kicker {
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      font-weight: 800;
+      margin-bottom: 8px;
+      display: block;
+    }
 
-    /* Details grid */
+    /* Details */
     .details {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -171,11 +256,13 @@
       margin-top: 18px;
     }
     .detail {
-      background: rgba(0, 0, 0, 0.25);
-      border-radius: 16px;
-      padding: 18px;
-      border: 1px solid var(--panel-border);
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 18px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      transition: transform 0.25s ease, border-color 0.25s ease;
     }
+    .detail:hover { transform: translateY(-4px); border-color: var(--cyan); }
     .detail .k {
       font-size: 0.72rem;
       text-transform: uppercase;
@@ -183,26 +270,148 @@
       color: var(--cyan);
       font-weight: 800;
     }
-    .detail .v {
-      font-size: 1.15rem;
-      font-weight: 600;
-      margin-top: 6px;
-    }
+    .detail .v { font-size: 1.15rem; font-weight: 600; margin-top: 8px; }
+    .detail .v.small { font-size: 1rem; font-weight: 400; color: var(--muted); margin-top: 4px; }
 
-    /* Prize banner */
-    .prize {
+    /* Tap challenge */
+    .arena {
+      display: grid;
+      place-items: center;
+      gap: 18px;
       text-align: center;
-      background: linear-gradient(135deg, rgba(255, 200, 61, 0.2), rgba(255, 61, 139, 0.2));
-      border: 1px dashed var(--gold);
+      margin-top: 10px;
     }
-    .prize .big {
+    .tap-btn {
+      width: min(260px, 70vw);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
       font-family: var(--display);
-      font-size: clamp(1.4rem, 4.5vw, 2.4rem);
-      color: var(--gold);
-      margin: 6px 0;
+      font-size: 1.6rem;
+      color: #1b0930;
+      background: radial-gradient(circle at 30% 30%, #fff8c4, var(--gold) 45%, var(--pink) 100%);
+      box-shadow: 0 0 0 8px rgba(255, 200, 61, 0.15), 0 20px 60px rgba(255, 61, 139, 0.45);
+      transition: transform 0.08s ease;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .tap-btn:active { transform: scale(0.94); }
+    .tap-btn:focus-visible { outline: 3px solid var(--cyan); outline-offset: 6px; }
+    .tap-stats {
+      display: flex;
+      gap: 26px;
+      justify-content: center;
+      flex-wrap: wrap;
+      font-family: var(--display);
+    }
+    .tap-stats div span {
+      display: block;
+      font-family: var(--body);
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 800;
+    }
+    .tap-stats strong { font-size: 2rem; font-weight: 400; color: var(--lime); }
+    .tap-stats #tapTime { color: var(--cyan); }
+    .tap-msg { min-height: 1.4em; font-weight: 600; color: var(--gold); margin: 0; }
+    .pill-btn {
+      font-family: var(--display);
+      font-size: 0.95rem;
+      letter-spacing: 0.05em;
+      color: var(--ink);
+      background: transparent;
+      border: 2px solid var(--cyan);
+      border-radius: 999px;
+      padding: 12px 22px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .pill-btn:hover { background: var(--cyan); color: #06202a; }
+
+    /* Spin the wheel */
+    .wheel-wrap {
+      display: grid;
+      place-items: center;
+      gap: 18px;
+      margin-top: 10px;
+    }
+    .wheel-stage { position: relative; width: min(340px, 80vw); aspect-ratio: 1; }
+    #wheel { width: 100%; height: 100%; border-radius: 50%; }
+    .pointer {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 16px solid transparent;
+      border-right: 16px solid transparent;
+      border-top: 28px solid var(--lime);
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5));
+      z-index: 2;
+    }
+    #wheelResult {
+      font-family: var(--display);
+      font-size: clamp(1.1rem, 3.2vw, 1.5rem);
+      color: var(--lime);
+      min-height: 1.6em;
+      text-align: center;
+      margin: 0;
     }
 
-    /* Games list */
+    /* Prize */
+    .prize-card {
+      perspective: 1000px;
+      width: min(360px, 84vw);
+      height: 220px;
+      margin: 10px auto 0;
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+    }
+    .prize-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.9s cubic-bezier(.2, .8, .2, 1);
+      transform-style: preserve-3d;
+    }
+    .prize-card.revealed .prize-inner { transform: rotateY(180deg); }
+    .prize-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 22px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: grid;
+      place-items: center;
+      padding: 22px;
+      text-align: center;
+      font-weight: 800;
+    }
+    .prize-front {
+      background: linear-gradient(135deg, var(--gold), var(--pink));
+      color: #1b0930;
+      font-family: var(--display);
+      font-size: 4.5rem;
+      box-shadow: 0 20px 50px rgba(255, 200, 61, 0.35);
+    }
+    .prize-back {
+      background: rgba(10, 4, 30, 0.9);
+      border: 2px dashed var(--gold);
+      color: var(--gold);
+      transform: rotateY(180deg);
+      font-family: var(--display);
+      font-size: clamp(1rem, 3.5vw, 1.35rem);
+      line-height: 1.35;
+    }
+    .prize-hint { text-align: center; color: var(--muted); margin-top: 14px; font-size: 0.95rem; }
+
+    /* Games */
     .games {
       list-style: none;
       padding: 0;
@@ -212,102 +421,51 @@
       gap: 14px;
     }
     .games li {
-      background: rgba(0, 0, 0, 0.25);
-      border: 1px solid var(--panel-border);
-      border-radius: 16px;
-      padding: 18px;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
       transition: transform 0.2s ease, border-color 0.2s ease;
     }
-    .games li:hover {
-      transform: translateY(-4px) rotate(-0.5deg);
-      border-color: var(--pink);
-    }
-    .games .emoji { font-size: 1.8rem; }
-    .games h3 {
-      margin: 8px 0 6px;
-      font-size: 1.05rem;
-    }
-    .games p {
-      margin: 0;
-      font-size: 0.95rem;
-      color: var(--muted);
-      line-height: 1.5;
-    }
+    .games li:hover { transform: translateY(-5px) rotate(-0.6deg); border-color: var(--pink); }
+    .games .emoji { font-size: 2rem; }
+    .games h3 { margin: 8px 0 6px; font-size: 1.05rem; }
+    .games p { margin: 0; font-size: 0.95rem; color: var(--muted); line-height: 1.5; }
 
     /* RSVP form */
-    form.rsvp {
-      display: grid;
-      gap: 16px;
-      margin-top: 18px;
-    }
-    .field label {
-      display: block;
-      font-weight: 600;
-      margin-bottom: 6px;
-      font-size: 0.95rem;
-    }
-    .field input,
-    .field select,
-    .field textarea {
+    form.rsvp { display: grid; gap: 18px; margin-top: 18px; }
+    .field label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.95rem; }
+    .field input {
       width: 100%;
       font: inherit;
-      color: var(--text);
-      background: rgba(0, 0, 0, 0.35);
-      border: 1px solid var(--panel-border);
-      border-radius: 12px;
-      padding: 14px 16px;
+      color: var(--ink);
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 15px 16px;
       outline: none;
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .field input:focus,
-    .field select:focus,
-    .field textarea:focus {
-      border-color: var(--cyan);
-      box-shadow: 0 0 0 3px rgba(61, 224, 255, 0.2);
-    }
-    .field textarea { resize: vertical; min-height: 90px; }
-    .field select option { color: #000; }
-
-    .choice-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-    .choice {
-      position: relative;
-    }
-    .choice input {
-      position: absolute;
-      opacity: 0;
-      pointer-events: none;
-    }
+    .field input:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(61, 224, 255, 0.2); }
+    .choice-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .choice { position: relative; }
+    .choice input { position: absolute; opacity: 0; pointer-events: none; }
     .choice span {
       display: block;
       text-align: center;
       padding: 16px;
-      border-radius: 14px;
-      border: 2px solid var(--panel-border);
-      background: rgba(0, 0, 0, 0.25);
+      border-radius: 16px;
+      border: 2px solid var(--line);
+      background: rgba(0, 0, 0, 0.3);
       font-weight: 800;
       cursor: pointer;
       transition: all 0.2s ease;
       user-select: none;
     }
-    .choice input:checked + span.yes {
-      border-color: var(--lime);
-      background: rgba(141, 255, 90, 0.15);
-      color: var(--lime);
-    }
-    .choice input:checked + span.no {
-      border-color: var(--pink);
-      background: rgba(255, 61, 139, 0.15);
-      color: var(--pink);
-    }
-    .choice input:focus-visible + span {
-      outline: 3px solid var(--cyan);
-      outline-offset: 2px;
-    }
-
+    .choice:hover span { border-color: rgba(255, 255, 255, 0.35); }
+    .choice input:checked + span.yes { border-color: var(--lime); background: rgba(141, 255, 90, 0.15); color: var(--lime); }
+    .choice input:checked + span.no { border-color: var(--pink); background: rgba(255, 61, 139, 0.15); color: var(--pink); }
+    .choice input:focus-visible + span { outline: 3px solid var(--cyan); outline-offset: 2px; }
     .btn {
       font-family: var(--display);
       font-size: 1.05rem;
@@ -316,69 +474,58 @@
       background: linear-gradient(90deg, var(--gold), var(--pink));
       border: none;
       border-radius: 999px;
-      padding: 18px 28px;
+      padding: 18px 30px;
       cursor: pointer;
-      box-shadow: 0 10px 30px rgba(255, 61, 139, 0.35);
+      box-shadow: 0 12px 34px rgba(255, 61, 139, 0.4);
       transition: transform 0.15s ease, box-shadow 0.15s ease;
       justify-self: center;
     }
     .btn:hover { transform: translateY(-2px) scale(1.02); }
-    .btn:active { transform: translateY(0) scale(0.99); }
+    .btn:active { transform: scale(0.98); }
     .btn:disabled { opacity: 0.6; cursor: wait; }
+    .error { color: var(--pink); font-weight: 600; min-height: 1.2em; margin: 0; text-align: center; }
+    .thanks { display: none; text-align: center; padding: 24px 8px; }
+    .thanks.show { display: block; animation: pop 0.6s cubic-bezier(.2, .8, .2, 1); }
+    .thanks .big { font-family: var(--display); font-size: clamp(1.6rem, 5vw, 2.4rem); color: var(--lime); margin: 0 0 10px; }
+    @keyframes pop { 0% { transform: scale(0.85); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
 
-    .error {
-      color: var(--pink);
-      font-weight: 600;
-      min-height: 1.2em;
-      margin: 0;
-      text-align: center;
-    }
-
-    .thanks {
-      display: none;
-      text-align: center;
-      padding: 24px 8px;
-    }
-    .thanks.show { display: block; animation: pop 0.5s ease; }
-    .thanks .big {
-      font-family: var(--display);
-      font-size: clamp(1.6rem, 5vw, 2.4rem);
-      color: var(--lime);
-      margin: 0 0 10px;
-    }
-    @keyframes pop {
-      0% { transform: scale(0.9); opacity: 0; }
-      100% { transform: scale(1); opacity: 1; }
+    footer { text-align: center; color: var(--muted); font-size: 0.9rem; padding: 30px 0 60px; }
+    .easter {
+      background: none;
+      border: none;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+      text-decoration: underline dotted;
     }
 
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.9rem;
-      padding: 32px 0 56px;
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
     }
 
     @media (max-width: 560px) {
       .choice-row { grid-template-columns: 1fr; }
-      header.hero { padding-top: 40px; }
-      .countdown .unit { min-width: 74px; padding: 12px; }
+      .countdown .unit { min-width: 72px; padding: 12px; }
+      .scroll-cue { display: none; }
     }
-
     @media (prefers-reduced-motion: reduce) {
-      .confetti-piece, .hero h1 { animation: none; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
     }
   </style>
 </head>
 <body>
 
   <!-- ============================================================
-       EDIT ME: these are the details for your party.
-       Change the values below and everything updates.
+       EDIT ME: party details. Change values here and the page updates.
        ============================================================ -->
   <script>
     const PARTY = {
-      // Date & time of the party (year, month 0-11, day, hour, minute)
-      // Saturday, Dec 19, 2026 at 7:30 PM local time
+      // Year, month (0 = Jan, 11 = Dec), day, hour, minute (24-hour)
       startsAt: [2026, 11, 19, 19, 30],
       hostName: "Your Name",
       dateText: "Saturday, December 19, 2026",
@@ -386,16 +533,26 @@
       locationText: "Your place, Address line here",
       dressCode: "Dress like it's 2027 (sparkle encouraged)",
       prize: "The winner of the final mini-game goes home with a surprise gift!",
-      // Where RSVPs go. Leave "" to save RSVPs in the browser only (see notes).
+      // Formspree endpoint for RSVPs
       rsvpEndpoint: "https://formspree.io/f/xeakleyb",
-      // Shown after someone RSVPs
       rsvpThanks: "See you there! Get ready to win it."
     };
   </script>
 
-  <div class="confetti-layer" aria-hidden="true" id="confetti"></div>
+  <!-- Intro: 2026 rolls into 2027 -->
+  <div id="intro" aria-hidden="true">
+    <div class="roll" id="roll">
+      <div class="col">
+        <span>2026</span>
+        <span>2027</span>
+      </div>
+    </div>
+    <div class="intro-hint">Click anywhere to skip</div>
+  </div>
 
-  <header class="hero">
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <header class="hero" id="top">
     <div class="wrap">
       <span class="eyebrow">You're Invited</span>
       <h1>Welcome to 2027</h1>
@@ -405,74 +562,93 @@
         with us, and see if you have what it takes to win it.
       </p>
 
-      <div class="countdown" id="countdown" aria-live="polite">
+      <div class="countdown" aria-live="off">
         <div class="unit"><span class="num" data-k="d">--</span><span class="label">Days</span></div>
         <div class="unit"><span class="num" data-k="h">--</span><span class="label">Hours</span></div>
         <div class="unit"><span class="num" data-k="m">--</span><span class="label">Minutes</span></div>
         <div class="unit"><span class="num" data-k="s">--</span><span class="label">Seconds</span></div>
       </div>
     </div>
+    <a class="scroll-cue" href="#details">Scroll</a>
   </header>
 
   <main class="wrap">
 
-    <section class="card">
-      <h2>The Details</h2>
-      <p>Mark your calendar. We're kicking things off and you won't want to miss a second.</p>
+    <section class="card" id="details">
+      <span class="kicker">The Details</span>
+      <h2>Mark your calendar</h2>
+      <p>We're kicking things off right at 7:30. Don't be the one who shows up in 2026.</p>
       <div class="details">
-        <div class="detail"><div class="k">When</div><div class="v" id="dateText"></div><div class="v" id="timeText" style="font-size:1rem;font-weight:400;color:var(--muted)"></div></div>
+        <div class="detail">
+          <div class="k">When</div>
+          <div class="v" id="dateText"></div>
+          <div class="v small" id="timeText"></div>
+        </div>
         <div class="detail"><div class="k">Where</div><div class="v" id="locationText"></div></div>
         <div class="detail"><div class="k">Dress Code</div><div class="v" id="dressCode"></div></div>
         <div class="detail"><div class="k">Host</div><div class="v" id="hostName"></div></div>
       </div>
     </section>
 
-    <section class="card prize">
-      <h2>The Grand Prize</h2>
-      <p class="big" id="prize"></p>
-      <p>Every challenge is one minute on the clock. Keep your cool, beat the timer, and you're in the running.</p>
+    <section class="card" id="warmup">
+      <span class="kicker">Warm-up Round</span>
+      <h2>How fast are your fingers?</h2>
+      <p>You get 10 seconds. Tap the button as fast as you can. Beat your best score and see who's the real champion.</p>
+      <div class="arena">
+        <button class="tap-btn" id="tapBtn" type="button">TAP ME</button>
+        <div class="tap-stats">
+          <div><span>Score</span><strong id="tapScore">0</strong></div>
+          <div><span>Time</span><strong id="tapTime">10.0</strong></div>
+          <div><span>Best</span><strong id="tapBest">0</strong></div>
+        </div>
+        <p class="tap-msg" id="tapMsg" aria-live="polite">Tap to start the clock.</p>
+      </div>
     </section>
 
-    <section class="card">
-      <h2>The Games</h2>
-      <p>Each game is a single minute. Think fast, move faster.</p>
+    <section class="card" id="spin">
+      <span class="kicker">The Wheel of Minutes</span>
+      <h2>Spin for your first game</h2>
+      <p>Can't decide which challenge to tackle first? Let the wheel choose.</p>
+      <div class="wheel-wrap">
+        <div class="wheel-stage">
+          <div class="pointer" aria-hidden="true"></div>
+          <canvas id="wheel" width="680" height="680" aria-label="Spin wheel of games"></canvas>
+        </div>
+        <button class="pill-btn" id="spinBtn" type="button">Spin the wheel</button>
+        <p id="wheelResult" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="card prize-section" id="prize">
+      <span class="kicker">The Grand Prize</span>
+      <h2>Something special is waiting</h2>
+      <button class="prize-card" id="prizeCard" type="button" aria-label="Reveal the prize">
+        <div class="prize-inner">
+          <div class="prize-face prize-front">?</div>
+          <div class="prize-face prize-back" id="prizeText"></div>
+        </div>
+      </button>
+      <p class="prize-hint" id="prizeHint">Tap the card to reveal the prize.</p>
+    </section>
+
+    <section class="card" id="games">
+      <span class="kicker">The Games</span>
+      <h2>Six minutes. Six chances to embarrass yourself.</h2>
+      <p>Each game is a single minute on the clock. Think fast, move faster.</p>
       <ul class="games">
-        <li>
-          <div class="emoji">🥄</div>
-          <h3>Cotton Ball Spoon Run</h3>
-          <p>Move cotton balls from one bowl to another using only a spoon. Hands off!</p>
-        </li>
-        <li>
-          <div class="emoji">🥤</div>
-          <h3>Cup Stack Frenzy</h3>
-          <p>Stack and unstack cups in a pyramid faster than everyone else.</p>
-        </li>
-        <li>
-          <div class="emoji">🍬</div>
-          <h3>Mint Mouth Mash</h3>
-          <p>Move a mint from your forehead to your mouth without using your hands.</p>
-        </li>
-        <li>
-          <div class="emoji">🎈</div>
-          <h3>Balloon Pop Balance</h3>
-          <p>Keep a balloon in the air using only your body. No hands. No mercy.</p>
-        </li>
-        <li>
-          <div class="emoji">🧻</div>
-          <h3>Toilet Paper Wrap</h3>
-          <p>Wrap your partner as a mummy with toilet paper. Most creative wins.</p>
-        </li>
-        <li>
-          <div class="emoji">🏆</div>
-          <h3>The Final Minute</h3>
-          <p>The big one. One last challenge decides the winner of the surprise gift.</p>
-        </li>
+        <li><div class="emoji">🥄</div><h3>Cotton Ball Spoon Run</h3><p>Move cotton balls from one bowl to another using only a spoon. Hands off!</p></li>
+        <li><div class="emoji">🥤</div><h3>Cup Stack Frenzy</h3><p>Stack and unstack cups in a pyramid faster than everyone else.</p></li>
+        <li><div class="emoji">🍬</div><h3>Mint Mouth Mash</h3><p>Move a mint from your forehead to your mouth without using your hands.</p></li>
+        <li><div class="emoji">🎈</div><h3>Balloon Pop Balance</h3><p>Keep a balloon in the air using only your body. No hands. No mercy.</p></li>
+        <li><div class="emoji">🧻</div><h3>Toilet Paper Wrap</h3><p>Wrap your partner as a mummy with toilet paper. Most creative wins.</p></li>
+        <li><div class="emoji">🏆</div><h3>The Final Minute</h3><p>The big one. One last challenge decides the winner of the surprise gift.</p></li>
       </ul>
     </section>
 
     <section class="card" id="rsvp-section">
-      <h2>Count Me In</h2>
-      <p>Let us know if you're coming so we can plan the snacks, the games, and the prizes.</p>
+      <span class="kicker">RSVP</span>
+      <h2>Count me in</h2>
+      <p>Let us know so we can plan the snacks, the games, and the prizes.</p>
 
       <form class="rsvp" id="rsvpForm" novalidate>
         <div class="field">
@@ -537,62 +713,283 @@
   </main>
 
   <footer>
-    <p>Made with glitter and a countdown. See you in 2027.</p>
+    <p>Made with glitter and a countdown. Psst, click <button class="easter" id="easter" type="button">2027</button> for a surprise.</p>
   </footer>
 
   <script>
-    // ---------- Fill in the details from PARTY ----------
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // ---------- Fill in details ----------
     function fillDetails() {
       document.getElementById("dateText").textContent = PARTY.dateText;
       document.getElementById("timeText").textContent = PARTY.timeText;
       document.getElementById("locationText").textContent = PARTY.locationText;
       document.getElementById("dressCode").textContent = PARTY.dressCode;
       document.getElementById("hostName").textContent = PARTY.hostName;
-      document.getElementById("prize").textContent = PARTY.prize;
+      document.getElementById("prizeText").textContent = PARTY.prize;
       document.getElementById("thanksText").textContent = PARTY.rsvpThanks;
     }
 
     // ---------- Countdown ----------
-    const target = new Date(...PARTY.startsAt.slice(0, 1), PARTY.startsAt[1], PARTY.startsAt[2], PARTY.startsAt[3], PARTY.startsAt[4]);
+    const target = new Date(PARTY.startsAt[0], PARTY.startsAt[1], PARTY.startsAt[2], PARTY.startsAt[3], PARTY.startsAt[4]);
     function tick() {
-      const els = {
-        d: document.querySelector('[data-k="d"]'),
-        h: document.querySelector('[data-k="h"]'),
-        m: document.querySelector('[data-k="m"]'),
-        s: document.querySelector('[data-k="s"]')
-      };
       let diff = Math.max(0, target - new Date());
       const d = Math.floor(diff / 86400000); diff %= 86400000;
       const h = Math.floor(diff / 3600000); diff %= 3600000;
       const m = Math.floor(diff / 60000); diff %= 60000;
       const s = Math.floor(diff / 1000);
-      els.d.textContent = d;
-      els.h.textContent = String(h).padStart(2, "0");
-      els.m.textContent = String(m).padStart(2, "0");
-      els.s.textContent = String(s).padStart(2, "0");
+      document.querySelector('[data-k="d"]').textContent = d;
+      document.querySelector('[data-k="h"]').textContent = String(h).padStart(2, "0");
+      document.querySelector('[data-k="m"]').textContent = String(m).padStart(2, "0");
+      document.querySelector('[data-k="s"]').textContent = String(s).padStart(2, "0");
     }
 
-    // ---------- Confetti ----------
-    function makeConfetti() {
-      const layer = document.getElementById("confetti");
-      const colors = ["#ff3d8b", "#ffc83d", "#3de0ff", "#8dff5a", "#b77bff"];
-      const count = window.innerWidth < 600 ? 30 : 60;
+    // ---------- Particle effects on a full-screen canvas ----------
+    const fx = document.getElementById("fx");
+    const ctx = fx.getContext("2d");
+    let particles = [];
+    const COLORS = ["#ff3d8b", "#ffc83d", "#3de0ff", "#8dff5a", "#b77bff"];
+    function resize() { fx.width = innerWidth * devicePixelRatio; fx.height = innerHeight * devicePixelRatio; ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0); }
+    addEventListener("resize", resize);
+    resize();
+
+    function burst(x, y, count = 90) {
+      if (reduceMotion) return;
       for (let i = 0; i < count; i++) {
-        const p = document.createElement("div");
-        p.className = "confetti-piece";
-        p.style.left = Math.random() * 100 + "vw";
-        p.style.background = colors[i % colors.length];
-        p.style.animationDuration = 6 + Math.random() * 8 + "s";
-        p.style.animationDelay = -Math.random() * 14 + "s";
-        p.style.transform = `rotate(${Math.random() * 360}deg)`;
-        layer.appendChild(p);
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 3 + Math.random() * 9;
+        particles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 4,
+          life: 1,
+          size: 4 + Math.random() * 5,
+          color: COLORS[(Math.random() * COLORS.length) | 0],
+          spin: Math.random() * 6 - 3,
+          rot: Math.random() * 6
+        });
+      }
+      if (particles.length && !running) loop();
+    }
+    function fireworks(times = 6) {
+      for (let i = 0; i < times; i++) {
+        setTimeout(() => burst(Math.random() * innerWidth, Math.random() * innerHeight * 0.6, 70), i * 320);
       }
     }
+    let running = false;
+    function loop() {
+      running = true;
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+      particles = particles.filter((p) => p.life > 0);
+      for (const p of particles) {
+        p.vy += 0.22;
+        p.vx *= 0.99;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.spin * 0.1;
+        p.life -= 0.012;
+        ctx.save();
+        ctx.globalAlpha = Math.max(p.life, 0);
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+        ctx.restore();
+      }
+      if (particles.length) requestAnimationFrame(loop);
+      else { running = false; ctx.clearRect(0, 0, innerWidth, innerHeight); }
+    }
+
+    // ---------- Intro ----------
+    const intro = document.getElementById("intro");
+    const roll = document.getElementById("roll");
+    function endIntro() {
+      if (intro.classList.contains("done")) return;
+      intro.classList.add("done");
+      burst(innerWidth / 2, innerHeight / 2, 140);
+      setTimeout(() => intro.remove(), 900);
+    }
+    if (reduceMotion) {
+      intro.remove();
+    } else {
+      setTimeout(() => roll.classList.add("go"), 700);
+      setTimeout(endIntro, 2600);
+      intro.addEventListener("click", endIntro);
+      addEventListener("keydown", (e) => { if (e.key === "Escape") endIntro(); });
+    }
+
+    // ---------- Easter egg ----------
+    let easterClicks = 0;
+    document.getElementById("easter").addEventListener("click", () => {
+      easterClicks++;
+      if (easterClicks >= 3) { fireworks(8); easterClicks = 0; }
+    });
+
+    // ---------- Warm-up tap challenge ----------
+    const tapBtn = document.getElementById("tapBtn");
+    const tapScoreEl = document.getElementById("tapScore");
+    const tapTimeEl = document.getElementById("tapTime");
+    const tapBestEl = document.getElementById("tapBest");
+    const tapMsg = document.getElementById("tapMsg");
+    let best = Number(localStorage.getItem("bestTap") || 0);
+    tapBestEl.textContent = best;
+    let tapScore = 0, tapStart = 0, tapRaf = null, tapActive = false;
+
+    function tapFrame(now) {
+      const left = Math.max(0, 10 - (now - tapStart) / 1000);
+      tapTimeEl.textContent = left.toFixed(1);
+      if (left <= 0) return endTap();
+      tapRaf = requestAnimationFrame(tapFrame);
+    }
+    function startTap() {
+      tapActive = true;
+      tapScore = 0;
+      tapScoreEl.textContent = "0";
+      tapMsg.textContent = "GO! Keep tapping!";
+      tapStart = performance.now();
+      tapRaf = requestAnimationFrame(tapFrame);
+    }
+    function endTap() {
+      tapActive = false;
+      cancelAnimationFrame(tapRaf);
+      tapTimeEl.textContent = "0.0";
+      let msg;
+      if (tapScore > best) {
+        best = tapScore;
+        localStorage.setItem("bestTap", String(best));
+        tapBestEl.textContent = best;
+        msg = "NEW RECORD! You're the champ.";
+        const r = tapBtn.getBoundingClientRect();
+        burst(r.left + r.width / 2, r.top + r.height / 2, 120);
+      } else if (tapScore >= 60) {
+        msg = "Monster speed. Hands of a 2027 legend.";
+      } else if (tapScore >= 35) {
+        msg = "Solid! Try to beat " + best + ".";
+      } else {
+        msg = "Warm-up complete. The real minute is coming.";
+      }
+      tapMsg.textContent = msg + " Tap to play again.";
+    }
+    tapBtn.addEventListener("click", () => {
+      if (!tapActive) {
+        // Start on first tap, and count that tap
+        startTap();
+      }
+      if (tapActive) {
+        tapScore++;
+        tapScoreEl.textContent = tapScore;
+      }
+    });
+
+    // ---------- Wheel of minutes ----------
+    const GAMES = [
+      "Cotton Ball Spoon Run",
+      "Cup Stack Frenzy",
+      "Mint Mouth Mash",
+      "Balloon Pop Balance",
+      "Toilet Paper Wrap",
+      "The Final Minute"
+    ];
+    const SLICE_COLORS = ["#ff3d8b", "#ffc83d", "#3de0ff", "#8dff5a", "#b77bff", "#ff8a3d"];
+    const wheel = document.getElementById("wheel");
+    const wctx = wheel.getContext("2d");
+    const sliceDeg = 360 / GAMES.length;
+    let rotation = 0;
+
+    function drawWheel() {
+      const w = wheel.width, c = w / 2, radius = c - 6;
+      wctx.clearRect(0, 0, w, w);
+      wctx.save();
+      wctx.translate(c, c);
+      wctx.rotate((rotation * Math.PI) / 180);
+      GAMES.forEach((name, i) => {
+        const start = (i * sliceDeg * Math.PI) / 180;
+        const end = ((i + 1) * sliceDeg * Math.PI) / 180;
+        wctx.beginPath();
+        wctx.moveTo(0, 0);
+        wctx.arc(0, 0, radius, start, end);
+        wctx.closePath();
+        wctx.fillStyle = SLICE_COLORS[i];
+        wctx.fill();
+        wctx.strokeStyle = "rgba(0,0,0,0.35)";
+        wctx.lineWidth = 4;
+        wctx.stroke();
+
+        wctx.save();
+        wctx.rotate(start + (end - start) / 2);
+        wctx.textAlign = "right";
+        wctx.fillStyle = "#1b0930";
+        wctx.font = "bold 34px Poppins, sans-serif";
+        wctx.fillText(name, radius - 24, 12);
+        wctx.restore();
+      });
+      // Center hub
+      wctx.beginPath();
+      wctx.arc(0, 0, 58, 0, Math.PI * 2);
+      wctx.fillStyle = "#07031a";
+      wctx.fill();
+      wctx.lineWidth = 8;
+      wctx.strokeStyle = "#ffc83d";
+      wctx.stroke();
+      wctx.restore();
+    }
+    drawWheel();
+
+    const spinBtn = document.getElementById("spinBtn");
+    const wheelResult = document.getElementById("wheelResult");
+    let spinning = false;
+    spinBtn.addEventListener("click", () => {
+      if (spinning) return;
+      spinning = true;
+      spinBtn.disabled = true;
+      wheelResult.textContent = "Spinning...";
+
+      const startRot = rotation;
+      const extra = 1440 + Math.random() * 360;
+      const endRot = startRot + extra;
+      const duration = reduceMotion ? 1 : 4200;
+      const t0 = performance.now();
+
+      function step(now) {
+        const t = Math.min(1, (now - t0) / duration);
+        const eased = 1 - Math.pow(1 - t, 4);
+        rotation = startRot + (endRot - startRot) * eased;
+        drawWheel();
+        if (t < 1) return requestAnimationFrame(step);
+
+        // The pointer sits at the top (270 degrees on the canvas).
+        const angleUnderPointer = (((270 - rotation) % 360) + 360) % 360;
+        const index = Math.floor(angleUnderPointer / sliceDeg) % GAMES.length;
+        wheelResult.textContent = "🎯 " + GAMES[index] + "! Your minute starts now.";
+        const r = wheel.getBoundingClientRect();
+        burst(r.left + r.width / 2, r.top + r.height / 2, 80);
+        spinning = false;
+        spinBtn.disabled = false;
+      }
+      requestAnimationFrame(step);
+    });
+
+    // ---------- Prize reveal ----------
+    const prizeCard = document.getElementById("prizeCard");
+    const prizeHint = document.getElementById("prizeHint");
+    prizeCard.addEventListener("click", () => {
+      if (prizeCard.classList.contains("revealed")) return;
+      prizeCard.classList.add("revealed");
+      prizeHint.textContent = "Ooh, you know what that means. Be there or be square.";
+      const r = prizeCard.getBoundingClientRect();
+      burst(r.left + r.width / 2, r.top + r.height / 2, 120);
+    });
 
     // ---------- RSVP ----------
     const form = document.getElementById("rsvpForm");
     const errorEl = document.getElementById("formError");
     const submitBtn = document.getElementById("submitBtn");
+    const plusOneWrap = document.getElementById("plusOneNameWrap");
+    document.querySelectorAll('input[name="plusOne"]').forEach((el) => {
+      el.addEventListener("change", () => {
+        plusOneWrap.hidden = !document.getElementById("plusOneYes").checked;
+      });
+    });
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -615,17 +1012,16 @@
         errorEl.textContent = "Please let us know if you're bringing a +1.";
         return;
       }
-      if (!(data.get("favoriteFemaleArtist") || "").toString().trim()) {
-        errorEl.textContent = "Please answer the last question. Who's your pick for greatest female singer?";
-        document.getElementById("favoriteArtist").focus();
-        return;
-      }
-
       const plusOne = data.get("plusOne") === "yes";
       const plusOneName = (data.get("plusOneName") || "").toString().trim();
       if (plusOne && !plusOneName) {
         errorEl.textContent = "Please add your +1's name, or choose No.";
         document.getElementById("plusOneName").focus();
+        return;
+      }
+      if (!(data.get("favoriteFemaleArtist") || "").toString().trim()) {
+        errorEl.textContent = "Please answer the last question. Who's your pick for greatest female singer?";
+        document.getElementById("favoriteArtist").focus();
         return;
       }
 
@@ -647,10 +1043,7 @@
         if (PARTY.rsvpEndpoint) {
           const res = await fetch(PARTY.rsvpEndpoint, {
             method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              "Accept": "application/json"
-            },
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
             body: JSON.stringify(rsvp)
           });
           if (!res.ok) {
@@ -658,7 +1051,6 @@
             throw new Error(info.error || "Server responded " + res.status);
           }
         } else {
-          // No endpoint yet: keep RSVPs in this browser so you can test the flow.
           const list = JSON.parse(localStorage.getItem("rsvps") || "[]");
           list.push(rsvp);
           localStorage.setItem("rsvps", JSON.stringify(list));
@@ -668,7 +1060,7 @@
         form.hidden = true;
         document.getElementById("thanks").classList.add("show");
         document.getElementById("rsvp-section").scrollIntoView({ behavior: "smooth", block: "center" });
-        if (rsvp.attending) burst();
+        if (rsvp.attending) fireworks(4);
       } catch (err) {
         errorEl.textContent = "Oops, something went wrong sending your RSVP. Please try again.";
         submitBtn.disabled = false;
@@ -676,33 +1068,10 @@
       }
     });
 
-    const plusOneWrap = document.getElementById("plusOneNameWrap");
-    document.querySelectorAll('input[name="plusOne"]').forEach((el) => {
-      el.addEventListener("change", () => {
-        plusOneWrap.hidden = document.getElementById("plusOneYes").checked === false;
-      });
-    });
-
-    function burst() {
-      const layer = document.getElementById("confetti");
-      for (let i = 0; i < 80; i++) {
-        const p = document.createElement("div");
-        p.className = "confetti-piece";
-        p.style.left = 50 + (Math.random() - 0.5) * 30 + "vw";
-        p.style.top = "40vh";
-        p.style.background = ["#ff3d8b", "#ffc83d", "#3de0ff", "#8dff5a"][i % 4];
-        p.style.animationDuration = 2 + Math.random() * 2 + "s";
-        p.style.animationIterationCount = "1";
-        p.style.animationDelay = "0s";
-        layer.appendChild(p);
-        setTimeout(() => p.remove(), 4500);
-      }
-    }
-
+    // ---------- Start up ----------
     fillDetails();
     tick();
     setInterval(tick, 1000);
-    makeConfetti();
   </script>
 </body>
 </html>
