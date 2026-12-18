@@ -1076,7 +1076,7 @@
     const MONTH_ROW = 1.38;     // row height of the event reel (long names wrap onto two lines)
     const MONTH_W = 9.5;        // width of the event reel, in its own em
     const CENTER_ROW = 2;       // reels show 5 rows; the highlighted row is the 3rd
-    const SPIN = 7300;          // how long the events scroll by (ms)
+    const SPIN = 8000;          // how long the events scroll by (ms)
     const S = 250 + SPIN;       // the worker arrives as the reel lands
     const FLY_START = S + 4250; // 2027 leaves the centre and flies up into the title
     const FLY_DUR = 800;
@@ -1355,8 +1355,14 @@
       let mp, mv = 0;
       if (r < 2800) {
         const rp = clamp01((t - 250) / SPIN);
-        mp = LAST * (1 - Math.pow(1 - rp, 1.7));
-        if (t >= 250 && rp < 1) mv = (LAST * 1.7 * Math.pow(1 - rp, 0.7)) / (SPIN / 1000);
+        // steady speed the whole way (readable), with a short ease at each end
+        const R0 = 0.06, vmax = 1 / (1 - R0);
+        let pn, vn;
+        if (rp < R0) { pn = vmax * rp * rp / (2 * R0); vn = vmax * rp / R0; }
+        else if (rp <= 1 - R0) { pn = vmax * (R0 / 2 + rp - R0); vn = vmax; }
+        else { pn = 1 - vmax * (1 - rp) * (1 - rp) / (2 * R0); vn = vmax * (1 - rp) / R0; }
+        mp = LAST * pn;
+        if (t >= 250 && rp < 1) mv = (LAST * vn) / (SPIN / 1000);
       } else {
         const ep = clamp01((r - 2800) / 1200);
         mp = LAST + 3.5 * easeIO(ep);
