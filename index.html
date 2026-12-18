@@ -1068,16 +1068,16 @@
       rest: document.querySelector("main")
     };
     // EDIT ME: what spins by on the left, oldest first (Jan to Dec). Long ones wrap onto two lines. The last one is where the reel lands.
-    const MONTHS = ["Maduro Raid", "ICE Out Protests", "Fall-Off Drops", "Bad Bunny Halftime", "Iran War", "Punch the Monkey", "Artemis Moon Loop", "Iceman", "SpaceX IPO", "Data Center Fight", "Knicks Win It", "The Odyssey", "World Cup", "Foldable iPhone", "You Can See Everything", "Everyone In Love With Olivia Dean", "Blue Wave", "New James Bond", "GTA 6 Drops", "Drake In Everyone's Spotify Wrapped", "Still No Green Card"];
+    const MONTHS = ["Maduro Raid", "ICE Out Protests", "Fall-Off Drops", "Bad Bunny Halftime", "Iran War", "Punch the Monkey", "Artemis Moon Loop", "Iceman", "Where's Kendrick?", "SpaceX IPO", "Data Center Fight", "Knicks Win It", "The Odyssey", "World Cup", "Foldable iPhone", "You Can See Everything", "Olivia Dean Obsession", "Blue Wave", "New James Bond", "GTA 6 Drops", "Drake's In Your Wrapped", "Still No Green Card"];
     const LAST = MONTHS.length - 1;
 
     const GAP = 0.3;            // em between the month reel and the year reel
     const YEAR_SCALE = 1.3;     // the year reel is a little bigger than the months
     const MONTH_SCALE = 0.72;   // the event reel is smaller than the stage text
     const MONTH_ROW = 1.3;      // row height of the event reel (long names wrap onto two lines)
-    const isLong = (txt) => txt.length > 22;   // long names are set smaller and wrap onto two lines
+    const isLong = (txt) => txt.length > 24;   // long names are set smaller and wrap onto two lines
     const CENTER_ROW = 2;       // reels show 5 rows; the highlighted row is the 3rd
-    const SPIN = 8400;          // how long the events scroll by (ms)
+    const SPIN = 8800;          // how long the events scroll by (ms)
     const S = 250 + SPIN;       // the worker arrives as the reel lands
     const FLY_START = S + 4250; // 2027 leaves the centre and flies up into the title
     const FLY_DUR = 800;
