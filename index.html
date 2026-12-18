@@ -1465,7 +1465,7 @@
 
     // ----- The little worker. All drawing is in units of one year-row height (k). -----
     const SVGNS = "http://www.w3.org/2000/svg";
-    const SKIN = "#f6c9a6", SHIRT = "#7b4dff", PANTS = "#2d3a8c", SHOE = "#ffffff", INK = "#120b24", HAIR = "#1a1d3f", STREAK = "#19e0ff", SCARF = "#ff3d5a";
+    const SKIN = "#ffd0ae", SHIRT = "#ff5ca8", PANTS = "#ffd23f", SHOE = "#ffffff", INK = "#1a1030", HAIR = "#2d8cff", STREAK = "#fff35c", SCARF = "#19e8ff";
     const G = 3.35, LEG = 0.45, ARM = 0.45, TORSO = 0.52, NECK = 0.32, HEAD = 0.26;
     const pk = {};
     (function buildPusher() {
@@ -1499,7 +1499,7 @@
       pk.speed = [0, 1, 2, 3, 4, 5].map(() => mk("line", { stroke: "#fff", "stroke-width": 0.03, "stroke-linecap": "round", opacity: 0 }, pk.root));
       pk.body = mk("g", {}, pk.root);
       pk.scarfT = pair(SCARF, 0.1);
-      pk.scarfU = pair("#c9223f", 0.07);
+      pk.scarfU = pair("#0fb4d8", 0.07);
       pk.legL = pair(PANTS, 0.15); pk.legR = pair(PANTS, 0.15);
       pk.shoeL = mk("ellipse", { rx: 0.15, ry: 0.075, fill: SHOE, stroke: INK, "stroke-width": 0.035 }, pk.body);
       pk.shoeR = mk("ellipse", { rx: 0.15, ry: 0.075, fill: SHOE, stroke: INK, "stroke-width": 0.035 }, pk.body);
