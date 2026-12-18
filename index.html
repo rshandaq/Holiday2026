@@ -82,90 +82,90 @@
 
     .wrap { width: min(980px, 92vw); margin: 0 auto; }
 
-    /* ---------- Intro: months roll, 2027 rises, then the welcome ---------- */
+    /* ---------- Intro: slot-machine months, 2026 rolls up to 2027 ---------- */
     #intro {
       position: fixed;
       inset: 0;
       z-index: 100;
       background: #000;
+      display: grid;
+      place-items: center;
       overflow: hidden;
-      transition: opacity 0.6s ease, visibility 0.6s;
       cursor: pointer;
+      transition: opacity 0.6s ease, visibility 0.6s;
+      --glow: 0;
     }
     #intro.done { opacity: 0; visibility: hidden; }
-    .year-top {
+    #intro::before {
+      content: "";
       position: absolute;
-      top: 9vh;
+      inset: 0;
+      background: radial-gradient(38% 28% at 50% 50%, rgba(255, 200, 61, 0.16), transparent 70%);
+      opacity: var(--glow);
+    }
+    .stage {
+      position: relative;
+      font-size: clamp(2.2rem, 9.5vw, 6rem);
+      opacity: 0;
+    }
+    .reels {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3em;
+    }
+    .reel {
+      position: relative;
+      height: 5em;
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.08) 10%, rgba(0,0,0,.30) 30%, #000 42%, #000 58%, rgba(0,0,0,.30) 70%, rgba(0,0,0,.08) 90%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.08) 10%, rgba(0,0,0,.30) 30%, #000 42%, #000 58%, rgba(0,0,0,.30) 70%, rgba(0,0,0,.08) 90%, transparent 100%);
+    }
+    .reel-month { text-align: right; }
+    .reel-year { text-align: left; }
+    .strip {
+      font-family: var(--display);
+      will-change: transform, filter;
+    }
+    .strip span {
+      display: block;
+      height: 1em;
+      line-height: 1em;
+      white-space: nowrap;
+      color: #fff;
+    }
+    .strip span.gold {
+      color: var(--gold);
+      text-shadow: 0 0 0.28em rgba(255, 200, 61, 0.5);
+    }
+    .label-pos {
+      position: absolute;
+      left: 50%;
+      bottom: calc(50% + 0.56em);
+      transform: translateX(-50%);
+      z-index: 2;
+    }
+    .welcome-label {
+      font-family: var(--display);
+      font-size: 0.26em;
+      letter-spacing: 0.45em;
+      padding-left: 0.45em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: var(--cyan);
+      opacity: 0;
+    }
+    .skip {
+      position: absolute;
+      bottom: 6vh;
       left: 0;
       right: 0;
       text-align: center;
-      font-family: var(--display);
-      font-size: clamp(1.4rem, 4.5vw, 2.4rem);
-      color: #fff;
-      letter-spacing: 0.08em;
-      transition: opacity 0.4s ease;
+      font-size: 0.72rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.35);
     }
-    .months-wrap {
-      position: absolute;
-      inset: 0;
-      overflow: hidden;
-      transition: opacity 0.4s ease;
-    }
-    #monthCol {
-      position: absolute;
-      left: 7vw;
-      top: 50%;
-      font-family: var(--display);
-      font-size: clamp(2.6rem, 11vw, 8rem);
-      line-height: 1.1;
-      color: #fff;
-      white-space: nowrap;
-      transform: translateY(-0.55em);
-      transition: transform 1.4s cubic-bezier(.25, .8, .25, 1);
-    }
-    #monthCol span { display: block; height: 1.1em; }
-    #monthCol.roll { transform: translateY(calc(-0.55em - 12.1em)); }
-    .months-wrap.fade, .year-top.fade { opacity: 0; }
-
-    .rise {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transform: translateY(100vh);
-      transition: transform 0.7s cubic-bezier(.2, .8, .2, 1), opacity 0.4s ease;
-    }
-    .rise.up { transform: translateY(0); }
-    .rise.fade { opacity: 0; }
-    .yr {
-      font-family: var(--display);
-      font-size: clamp(4.5rem, 20vw, 13rem);
-      line-height: 1;
-      color: #fff;
-    }
-    .yr.gold { color: var(--gold); }
-
-    .welcome-wrap {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .welcome {
-      font-family: var(--display);
-      font-size: clamp(1.8rem, 7vw, 4.6rem);
-      color: #fff;
-      text-align: center;
-      padding: 0 16px;
-      line-height: 1.1;
-      opacity: 0;
-      transform: scale(0.9);
-      transition: opacity 0.5s ease, transform 0.5s cubic-bezier(.2, .8, .2, 1);
-    }
-    .welcome.show { opacity: 1; transform: scale(1); }
-    .welcome span { color: var(--gold); }
 
     /* ---------- Hero ---------- */
     header.hero {
@@ -604,12 +604,16 @@
     };
   </script>
 
-  <!-- Intro: months roll the full screen, slow down at December, 2027 rises, then the welcome -->
+  <!-- Intro: slot-machine months roll beside 2026, then the year rolls up to 2027 -->
   <div id="intro" aria-hidden="true">
-    <div class="year-top" id="yearTop">2026</div>
-    <div class="months-wrap" id="monthsWrap"><div id="monthCol"></div></div>
-    <div class="rise" id="sc2"><div class="yr gold">2027</div></div>
-    <div class="welcome-wrap" id="sc3"><div class="welcome" id="welcome">Welcome to <span>2027</span></div></div>
+    <div class="stage" id="stage">
+      <div class="label-pos"><div class="welcome-label" id="welcomeLabel">Welcome to</div></div>
+      <div class="reels" id="reels">
+        <div class="reel reel-month" id="reelMonth"><div class="strip" id="monthStrip"></div></div>
+        <div class="reel reel-year" id="reelYear"><div class="strip" id="yearStrip"></div></div>
+      </div>
+    </div>
+    <div class="skip">Tap anywhere to skip</div>
   </div>
 
   <canvas id="fx" aria-hidden="true"></canvas>
@@ -845,48 +849,137 @@
       else { running = false; ctx.clearRect(0, 0, innerWidth, innerHeight); }
     }
 
-    // ---------- Intro ----------
+    // ---------- Intro: slot-machine months, then 2026 rolls up to 2027 ----------
     const intro = document.getElementById("intro");
-    const monthCol = document.getElementById("monthCol");
-    const monthsWrap = document.getElementById("monthsWrap");
-    const yearTop = document.getElementById("yearTop");
-    const sc2 = document.getElementById("sc2");
-    const welcome = document.getElementById("welcome");
+    const stage = document.getElementById("stage");
+    const reels = document.getElementById("reels");
+    const reelMonth = document.getElementById("reelMonth");
+    const reelYear = document.getElementById("reelYear");
+    const monthStrip = document.getElementById("monthStrip");
+    const yearStrip = document.getElementById("yearStrip");
+    const welcomeLabel = document.getElementById("welcomeLabel");
     const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-    MONTHS.forEach((m) => {
-      const span = document.createElement("span");
-      span.textContent = m;
-      monthCol.appendChild(span);
-    });
 
-    let introTimers = [];
+    const GAP = 0.3;          // em between the month reel and the year reel
+    const CENTER_ROW = 2;     // reels show 5 rows; the highlighted row is the 3rd
+    const END = 4900;         // ms until the intro hands over to the invite
+    let introDone = false, introRaf = null, introFailsafe = null;
+    let emPx = 64, monthEm = 6, yearEm = 3, lastT = 0;
+
+    const clamp01 = (x) => Math.max(0, Math.min(1, x));
+    const easeIO = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+    const easeIOd = (p) => (p < 0.5 ? 12 * p * p : 12 * (1 - p) * (1 - p));
+
+    function addRows(strip, items, goldFrom) {
+      items.forEach((txt, i) => {
+        const span = document.createElement("span");
+        span.textContent = txt || "\u00a0";
+        if (goldFrom !== undefined && i >= goldFrom) span.className = "gold";
+        strip.appendChild(span);
+      });
+    }
+    addRows(monthStrip, MONTHS.concat(["", "", "", "", "", ""]));
+    addRows(yearStrip, ["2026", "2027"], 1);
+
+    function measure() {
+      const probe = document.createElement("span");
+      probe.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap;font-family:var(--display);font-size:100px;line-height:1";
+      document.body.appendChild(probe);
+      const w = (txt) => { probe.textContent = txt; return probe.getBoundingClientRect().width / 100; };
+      monthEm = Math.max.apply(null, MONTHS.map(w)) + 0.08;   // small margin so no letter is clipped
+      yearEm = Math.max(w("2026"), w("2027")) + 0.08;
+      probe.remove();
+    }
+    function fit() {
+      const total = monthEm + GAP + yearEm;
+      emPx = Math.min(104, (innerWidth * 0.9) / total, innerHeight * 0.15);
+      stage.style.fontSize = emPx + "px";
+      reelYear.style.width = yearEm + "em";
+    }
+    function setReel(strip, pos, speed) {
+      strip.style.transform = "translate3d(0," + ((CENTER_ROW - pos) * emPx) + "px,0)";
+      const blur = speed > 2 ? Math.min(5, (speed - 2) * 0.45) : 0;
+      strip.style.filter = blur > 0.2 ? "blur(" + blur.toFixed(2) + "px)" : "none";
+    }
+
+    // Everything is a pure function of elapsed time, so the sequence is smooth and repeatable.
+    function render(t) {
+      lastT = t;
+      stage.style.opacity = clamp01(t / 300);
+
+      // Months spin like a slot reel and slow down as they land on December,
+      // then keep rolling out of view.
+      let mp, mv = 0;
+      if (t < 2700) {
+        const rp = clamp01((t - 250) / 2200);
+        mp = 11 * (1 - Math.pow(1 - rp, 2.5));
+        if (t >= 250 && rp < 1) mv = (11 * 2.5 * Math.pow(1 - rp, 1.5)) / 2.2;
+      } else {
+        const ep = clamp01((t - 2700) / 1200);
+        mp = 11 + 3.5 * easeIO(ep);
+        mv = (3.5 * easeIOd(ep)) / 1.2;
+      }
+      setReel(monthStrip, mp, mv);
+      reelMonth.style.opacity = 1 - clamp01((t - 2900) / 700);
+
+      // 2026 rolls up to 2027, slowly, as December leaves.
+      const yq = clamp01((t - 2800) / 1100);
+      setReel(yearStrip, easeIO(yq), (easeIOd(yq) / 1.1) * (yq > 0 && yq < 1 ? 1 : 0));
+      yearStrip.children[0].style.opacity = 1 - clamp01((easeIO(yq) - 0.35) / 0.4);
+
+      // The month reel closes up so 2027 settles in the middle.
+      const q = easeIO(clamp01((t - 3500) / 500));
+      reelMonth.style.width = monthEm * (1 - q) + "em";
+      reels.style.gap = GAP * (1 - q) + "em";
+
+      // Welcome label and glow.
+      const lp = easeIO(clamp01((t - 3800) / 450));
+      welcomeLabel.style.opacity = lp;
+      welcomeLabel.style.transform = "translateY(" + (1 - lp) * -10 + "px)";
+      intro.style.setProperty("--glow", easeIO(clamp01((t - 3700) / 600)));
+    }
+
     function endIntro() {
-      if (intro.classList.contains("done")) return;
-      introTimers.forEach(clearTimeout);
+      if (introDone) return;
+      introDone = true;
+      cancelAnimationFrame(introRaf);
+      clearTimeout(introFailsafe);
+      document.body.style.overflow = "";
       intro.classList.add("done");
       burst(innerWidth / 2, innerHeight / 2, 140);
-      setTimeout(() => intro.remove(), 700);
+      setTimeout(() => intro.remove(), 800);
     }
+
     if (reduceMotion) {
       intro.remove();
     } else {
-      // 1. Months roll up across the screen and slow down toward December
-      introTimers.push(setTimeout(() => monthCol.classList.add("roll"), 150));
-      // 2. The months and 2026 clear, and 2027 rises up
-      introTimers.push(setTimeout(() => {
-        monthsWrap.classList.add("fade");
-        yearTop.classList.add("fade");
-        sc2.classList.add("up");
-      }, 1650));
-      // 3. 2027 steps back and the welcome line appears
-      introTimers.push(setTimeout(() => {
-        sc2.classList.add("fade");
-        welcome.classList.add("show");
-      }, 2650));
-      // 4. Reveal the invite
-      introTimers.push(setTimeout(endIntro, 3700));
+      document.body.style.overflow = "hidden";
+      introFailsafe = setTimeout(endIntro, 12000);   // never leave guests stuck on the intro
       intro.addEventListener("click", endIntro);
       addEventListener("keydown", (e) => { if (e.key === "Escape") endIntro(); });
+      addEventListener("resize", () => { if (!introDone) { fit(); render(lastT); } });
+      if (document.fonts && document.fonts.addEventListener) {
+        document.fonts.addEventListener("loadingdone", () => {
+          if (!introDone) { measure(); fit(); render(lastT); }
+        });
+      }
+
+      const fontReady = (document.fonts && document.fonts.load)
+        ? Promise.race([document.fonts.load("1em Bungee"), new Promise((r) => setTimeout(r, 1500))])
+        : Promise.resolve();
+      fontReady.catch(() => {}).then(() => {
+        if (introDone) return;
+        measure();
+        fit();
+        const t0 = performance.now();
+        const frame = () => {
+          const t = performance.now() - t0;
+          render(t);
+          if (t >= END) endIntro();
+          else introRaf = requestAnimationFrame(frame);
+        };
+        frame();
+      });
     }
 
     // ---------- Easter egg ----------
