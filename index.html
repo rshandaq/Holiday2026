@@ -816,14 +816,59 @@
     .crowd { display: flex; align-items: flex-end; flex: 1 1 0; min-width: 0; }
     .crowd.red { justify-content: flex-start; --team: #e8453c; }
     .crowd.blue { justify-content: flex-end; --team: #2a7de1; }
-    .crowd .fg { width: 32px; height: 52px; margin: 0 -1px -3px; overflow: visible; flex: none; animation: fgHop 0.9s ease-in-out infinite; transform-origin: 50% 100%; }
+    .crowd .fg { width: clamp(22px, 6.6vw, 32px); height: auto; aspect-ratio: 40 / 64; margin: 0 -1px -3px; overflow: visible; flex: none; transform-origin: 50% 100%; }
     .fg .ink { stroke: var(--ink); fill: none; stroke-linecap: round; }
     .fg .tm { stroke: var(--team); fill: none; stroke-linecap: round; }
-    .fg .arm.l { transform-origin: 14px 29px; animation: armL 0.9s ease-in-out infinite; }
-    .fg .arm.r { transform-origin: 26px 29px; animation: armR 0.9s ease-in-out infinite; }
-    @keyframes fgHop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-11px); } }
-    @keyframes armL { 0%, 100% { transform: rotate(14deg); } 50% { transform: rotate(-24deg); } }
-    @keyframes armR { 0%, 100% { transform: rotate(-14deg); } 50% { transform: rotate(24deg); } }
+    .fg .arm.l { transform-origin: 14px 29px; }
+    .fg .arm.r { transform-origin: 26px 29px; }
+    .fg .leg.l { transform-origin: 16px 46px; }
+    .fg .leg.r { transform-origin: 24px 46px; }
+    /* every figure has its own move; --d staggers them so nobody syncs up */
+    .fg, .fg .arm, .fg .leg { animation-delay: var(--d, 0s); animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+    /* hop: jump with arms flung up */
+    .p-hop { animation-name: mvHop; animation-duration: 0.9s; }
+    .p-hop .arm.l { animation-name: hopL; animation-duration: 0.9s; } .p-hop .arm.r { animation-name: hopR; animation-duration: 0.9s; }
+    /* jumping jacks */
+    .p-jack { animation-name: mvJack; animation-duration: 0.7s; }
+    .p-jack .arm.l { animation-name: jackL; animation-duration: 0.7s; } .p-jack .arm.r { animation-name: jackR; animation-duration: 0.7s; }
+    .p-jack .leg.l { animation-name: jackLegL; animation-duration: 0.7s; } .p-jack .leg.r { animation-name: jackLegR; animation-duration: 0.7s; }
+    /* wave: one arm up and waving, body sways */
+    .p-wave { animation-name: mvSway; animation-duration: 1.6s; }
+    .p-wave .arm.l { transform: rotate(-125deg); }
+    .p-wave .arm.r { animation-name: waveR; animation-duration: 0.5s; }
+    /* squats */
+    .p-squat { animation-name: mvSquat; animation-duration: 1.1s; }
+    .p-squat .arm.l { animation-name: squatL; animation-duration: 1.1s; } .p-squat .arm.r { animation-name: squatR; animation-duration: 1.1s; }
+    .p-squat .leg.l { animation-name: squatLegL; animation-duration: 1.1s; } .p-squat .leg.r { animation-name: squatLegR; animation-duration: 1.1s; }
+    /* side stretch: hands together overhead, big lean */
+    .p-stretch { animation-name: mvLean; animation-duration: 2.4s; }
+    .p-stretch .arm.l { transform: rotate(34deg); } .p-stretch .arm.r { transform: rotate(-34deg); }
+    .p-stretch .leg.l { transform: rotate(9deg); } .p-stretch .leg.r { transform: rotate(-9deg); }
+    /* dance: hip sway, arms pump, feet tap */
+    .p-dance { animation-name: mvDance; animation-duration: 0.8s; }
+    .p-dance .arm.l { animation-name: danceL; animation-duration: 0.8s; } .p-dance .arm.r { animation-name: danceR; animation-duration: 0.8s; }
+    .p-dance .leg.l { animation-name: danceLegL; animation-duration: 0.8s; } .p-dance .leg.r { animation-name: danceLegR; animation-duration: 0.8s; }
+    @keyframes mvHop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-11px); } }
+    @keyframes hopL { 0%, 100% { transform: rotate(14deg); } 50% { transform: rotate(-24deg); } }
+    @keyframes hopR { 0%, 100% { transform: rotate(-14deg); } 50% { transform: rotate(24deg); } }
+    @keyframes mvJack { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    @keyframes jackL { 0%, 100% { transform: rotate(-135deg); } 50% { transform: rotate(8deg); } }
+    @keyframes jackR { 0%, 100% { transform: rotate(135deg); } 50% { transform: rotate(-8deg); } }
+    @keyframes jackLegL { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(22deg); } }
+    @keyframes jackLegR { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-22deg); } }
+    @keyframes mvSway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+    @keyframes waveR { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(32deg); } }
+    @keyframes mvSquat { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.78); } }
+    @keyframes squatL { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(-100deg); } }
+    @keyframes squatR { 0%, 100% { transform: rotate(6deg); } 50% { transform: rotate(100deg); } }
+    @keyframes squatLegL { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(26deg); } }
+    @keyframes squatLegR { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-26deg); } }
+    @keyframes mvLean { 0%, 100% { transform: rotate(-11deg); } 50% { transform: rotate(11deg); } }
+    @keyframes mvDance { 0%, 100% { transform: rotate(-6deg) translateX(-2px); } 50% { transform: rotate(6deg) translateX(2px); } }
+    @keyframes danceL { 0%, 100% { transform: rotate(-70deg); } 50% { transform: rotate(10deg); } }
+    @keyframes danceR { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(70deg); } }
+    @keyframes danceLegL { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(26deg); } }
+    @keyframes danceLegR { 0%, 100% { transform: rotate(-26deg); } 50% { transform: rotate(0); } }
     .vs-badge {
       position: absolute; left: 50%; top: 2px; transform: translateX(-50%) rotate(-6deg);
       width: 58px; height: 58px; display: grid; place-items: center; border-radius: 50%;
@@ -874,19 +919,41 @@
     @keyframes rays { to { transform: rotate(360deg); } }
     .xp-gift > * { position: relative; }
     .xp-gift > .xp-tag { position: absolute; }
-    .gift-wrap { position: relative; width: 150px; height: 130px; margin: 0 auto; }
-    .gift { position: absolute; left: 15px; top: 4px; overflow: visible; transform-origin: 50% 100%; animation: giftWobble 2.4s ease-in-out infinite; }
-    .gift-lid { animation: lidLift 2.4s ease-in-out infinite; }
-    .gift-q { font-family: var(--display); font-size: 30px; fill: #fff; stroke: var(--ink); stroke-width: 2px; paint-order: stroke fill; }
-    @keyframes giftWobble { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
-    @keyframes lidLift { 0%, 40%, 100% { transform: translateY(0); } 60%, 80% { transform: translateY(-5px); } }
-    .spark { position: absolute; width: 16px; height: 16px; background: #fff; border: 2px solid var(--ink); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); animation: twinkle 1.8s ease-in-out infinite; }
-    .spark.s1 { left: 6px; top: 20px; } .spark.s2 { right: 4px; top: 8px; animation-delay: .5s; width: 20px; height: 20px; }
-    .spark.s3 { right: 12px; bottom: 14px; animation-delay: 1s; } .spark.s4 { left: 12px; bottom: 6px; animation-delay: 1.4s; width: 12px; height: 12px; }
-    @keyframes twinkle { 0%, 100% { transform: scale(0.3) rotate(0); opacity: 0.3; } 50% { transform: scale(1) rotate(45deg); opacity: 1; } }
+    .xp-gift { padding-top: 84px; }
+    .gift-wrap { position: relative; width: 200px; height: 190px; margin: 4px auto -2px; }
+    .gift { position: absolute; inset: 0; overflow: visible; }
+    .gift-q { font-family: var(--display); font-size: 34px; fill: #fff; stroke: var(--ink); stroke-width: 2.5px; paint-order: stroke fill; }
+    .gift-q2 { font-family: var(--display); font-size: 58px; fill: #fff; stroke: var(--ink); stroke-width: 5px; paint-order: stroke fill; opacity: 0; transform-box: fill-box; transform-origin: 50% 100%; animation: qPop 4.6s ease-in-out infinite; }
+    .gift-all, .gift-lid, .gift-glow, .gift-beam, .pt, .gift-shadow { transform-box: fill-box; }
+    .gift-all { transform-origin: 50% 100%; animation: boxAct 4.6s ease-in-out infinite; }
+    .gift-lid { transform-origin: 15% 100%; animation: lidAct 4.6s cubic-bezier(.3, 1.4, .5, 1) infinite; }
+    .gift-glow { transform-origin: 50% 50%; opacity: 0; animation: glowAct 4.6s ease-in-out infinite; }
+    .gift-beam { transform-origin: 50% 100%; opacity: 0; animation: beamAct 4.6s ease-in-out infinite; }
+    .gift-shadow { transform-origin: 50% 50%; animation: shadowAct 4.6s ease-in-out infinite; }
+    .pt { opacity: 0; transform-origin: 50% 50%; animation: burst 4.6s ease-out infinite; }
+    .pt.p1 { --x: -78px; --y: -92px; } .pt.p2 { --x: 80px; --y: -100px; animation-delay: .04s; } .pt.p3 { --x: -58px; --y: -128px; animation-delay: .08s; }
+    .pt.p4 { --x: 60px; --y: -132px; animation-delay: .02s; } .pt.p5 { --x: 0px; --y: -150px; animation-delay: .06s; } .pt.p6 { --x: 100px; --y: -60px; animation-delay: .1s; }
+    /* 4.6s loop: idle bob, wiggle, lid pops, light + confetti burst, ? floats up, lid slams shut */
+    @keyframes boxAct {
+      0% { transform: translateY(0) rotate(0) scale(1, 1); } 12% { transform: translateY(-6px) rotate(0) scale(1, 1); } 24% { transform: translateY(0) rotate(0) scale(1, 1); }
+      30% { transform: translateY(0) rotate(-5deg); } 33% { transform: rotate(5deg); } 36% { transform: rotate(-6deg); } 39% { transform: rotate(6deg); } 42% { transform: rotate(-4deg); } 45% { transform: rotate(3deg); } 47% { transform: rotate(0) scale(1, 1); }
+      50% { transform: rotate(0) scale(1.08, 0.9); } 56% { transform: translateY(-10px) scale(0.97, 1.05); } 64%, 80% { transform: translateY(0) scale(1, 1); } 90% { transform: translateY(0) scale(1, 1); } 92% { transform: scale(1.06, 0.92); } 96%, 100% { transform: translateY(0) rotate(0) scale(1, 1); }
+    }
+    @keyframes lidAct {
+      0%, 49% { transform: translate(0, 0) rotate(0); } 58% { transform: translate(-14px, -46px) rotate(-28deg); } 66%, 80% { transform: translate(-20px, -42px) rotate(-24deg); }
+      90% { transform: translate(-6px, -14px) rotate(-6deg); } 92%, 100% { transform: translate(0, 0) rotate(0); }
+    }
+    @keyframes glowAct { 0%, 49% { opacity: 0; transform: scale(0.3); } 56% { opacity: 1; transform: scale(1.15); } 70%, 80% { opacity: 0.85; transform: scale(1); } 90%, 100% { opacity: 0; transform: scale(0.4); } }
+    @keyframes beamAct { 0%, 49% { opacity: 0; transform: scaleY(0.2); } 57% { opacity: 1; transform: scaleY(1); } 74%, 80% { opacity: 0.65; transform: scaleY(0.94); } 88%, 100% { opacity: 0; transform: scaleY(0.4); } }
+    @keyframes qPop {
+      0%, 50% { opacity: 0; transform: translateY(36px) scale(0.2); } 62% { opacity: 1; transform: translateY(-66px) scale(1.2) rotate(-6deg); } 68% { transform: translateY(-58px) scale(1) rotate(4deg); }
+      74% { transform: translateY(-66px) scale(1.04) rotate(-3deg); } 80% { opacity: 1; transform: translateY(-60px) scale(1) rotate(3deg); } 88%, 100% { opacity: 0; transform: translateY(10px) scale(0.4); }
+    }
+    @keyframes burst { 0%, 50% { opacity: 0; transform: translate(0, 0) scale(0.2) rotate(0); } 54% { opacity: 1; } 70% { opacity: 1; transform: translate(var(--x), var(--y)) scale(1) rotate(140deg); } 84%, 100% { opacity: 0; transform: translate(calc(var(--x) * 1.12), calc(var(--y) * 1.12 + 26px)) scale(0.6) rotate(220deg); } }
+    @keyframes shadowAct { 0%, 100% { transform: scale(1); opacity: 0.22; } 12% { transform: scale(0.88); opacity: 0.15; } 24% { transform: scale(1); } 56% { transform: scale(0.8); opacity: 0.12; } 66% { transform: scale(1); opacity: 0.22; } }
 
     @media (prefers-reduced-motion: reduce) {
-      .fg, .fg .arm, .vs-badge, .clock .ring-fg, .pips i, .xp-gift::before, .gift, .gift-lid, .spark { animation: none !important; }
+      .fg, .fg .arm, .fg .leg, .vs-badge, .clock .ring-fg, .pips i, .xp-gift::before, .gift-all, .gift-lid, .gift-q2, .gift-beam, .gift-glow, .pt, .gift-shadow { animation: none !important; }
       .pips i { background: var(--c); }
     }
 
@@ -998,18 +1065,42 @@
         <article class="xp xp-gift">
           <span class="xp-tag">03 &middot; Mystery prize</span>
           <div class="gift-wrap" aria-hidden="true">
-            <svg class="gift" viewBox="0 0 120 120" width="120" height="120">
-              <g class="gift-lid">
-                <rect x="12" y="38" width="96" height="22" rx="6" fill="#ff6b5e" stroke="#1d1d3a" stroke-width="3.5"/>
-                <path d="M60 38 C44 38 30 30 34 20 C38 10 56 20 60 38 Z" fill="#fff" stroke="#1d1d3a" stroke-width="3.5" stroke-linejoin="round"/>
-                <path d="M60 38 C76 38 90 30 86 20 C82 10 64 20 60 38 Z" fill="#fff" stroke="#1d1d3a" stroke-width="3.5" stroke-linejoin="round"/>
+            <svg class="gift" viewBox="0 0 200 190" width="200" height="190">
+              <defs>
+                <radialGradient id="gGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="0.45" stop-color="#fff6c2" stop-opacity="0.75"/><stop offset="1" stop-color="#ffd23f" stop-opacity="0"/></radialGradient>
+                <linearGradient id="gBeam" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0.95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+                <linearGradient id="gBody" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#f25a4d"/><stop offset="0.55" stop-color="#e8453c"/><stop offset="1" stop-color="#c8312a"/></linearGradient>
+              </defs>
+              <ellipse class="gift-shadow" cx="100" cy="176" rx="52" ry="8" fill="#1d1d3a" opacity="0.22"/>
+              <g class="gift-fx">
+                <circle class="gift-glow" cx="100" cy="96" r="70" fill="url(#gGlow)"/>
+                <polygon class="gift-beam" points="100,100 38,-20 162,-20" fill="url(#gBeam)"/>
+                <g transform="translate(100 96)"><g class="pt p1"><polygon points="0,-9 3,-3 9,0 3,3 0,9 -3,3 -9,0 -3,-3" fill="#fff" stroke="#1d1d3a" stroke-width="2" stroke-linejoin="round"/></g>
+                <g class="pt p2"><polygon points="0,-7 2.5,-2.5 7,0 2.5,2.5 0,7 -2.5,2.5 -7,0 -2.5,-2.5" fill="#fff" stroke="#1d1d3a" stroke-width="2" stroke-linejoin="round"/></g>
+                <g class="pt p3"><circle r="4.5" fill="#2a7de1" stroke="#1d1d3a" stroke-width="2"/></g>
+                <g class="pt p4"><circle r="4.5" fill="#e8453c" stroke="#1d1d3a" stroke-width="2"/></g>
+                <g class="pt p5"><polygon points="0,-8 2.8,-2.8 8,0 2.8,2.8 0,8 -2.8,2.8 -8,0 -2.8,-2.8" fill="#fff" stroke="#1d1d3a" stroke-width="2" stroke-linejoin="round"/></g>
+                <g class="pt p6"><rect x="-4" y="-4" width="8" height="8" rx="1.5" fill="#fff" stroke="#1d1d3a" stroke-width="2" transform="rotate(20)"/></g></g>
               </g>
-              <rect x="20" y="60" width="80" height="52" rx="6" fill="#e8453c" stroke="#1d1d3a" stroke-width="3.5"/>
-              <rect x="53" y="38" width="14" height="74" fill="#fff" stroke="#1d1d3a" stroke-width="3.5"/>
-              <text x="36" y="96" text-anchor="middle" class="gift-q">?</text>
-              <text x="84" y="96" text-anchor="middle" class="gift-q">?</text>
+              <g class="gift-all">
+                <rect x="40" y="96" width="120" height="76" rx="9" fill="url(#gBody)" stroke="#1d1d3a" stroke-width="4"/>
+                <rect x="44" y="98" width="9" height="70" rx="4" fill="#fff" opacity="0.22"/>
+                <rect x="44" y="96" width="112" height="14" fill="#7a1f2b"/>
+                <rect x="40" y="96" width="120" height="14" rx="4" fill="none"/>
+                <rect x="91" y="96" width="18" height="76" fill="#fff" stroke="#1d1d3a" stroke-width="4"/>
+                <text class="gift-q" x="66" y="152" text-anchor="middle">?</text>
+                <text class="gift-q" x="134" y="152" text-anchor="middle">?</text>
+                <g class="gift-lid">
+                  <rect x="32" y="72" width="136" height="30" rx="9" fill="#ff6b5e" stroke="#1d1d3a" stroke-width="4"/>
+                  <rect x="36" y="75" width="128" height="7" rx="3.5" fill="#fff" opacity="0.28"/>
+                  <rect x="91" y="72" width="18" height="30" fill="#fff" stroke="#1d1d3a" stroke-width="4"/>
+                  <path d="M100 72 C74 74 52 62 60 46 C68 32 94 46 100 72 Z" fill="#fff" stroke="#1d1d3a" stroke-width="4" stroke-linejoin="round"/>
+                  <path d="M100 72 C126 74 148 62 140 46 C132 32 106 46 100 72 Z" fill="#fff" stroke="#1d1d3a" stroke-width="4" stroke-linejoin="round"/>
+                  <circle cx="100" cy="70" r="7" fill="#ffd23f" stroke="#1d1d3a" stroke-width="3.5"/>
+                </g>
+                <text class="gift-q2" x="100" y="46" text-anchor="middle">?</text>
+              </g>
             </svg>
-            <span class="spark s1"></span><span class="spark s2"></span><span class="spark s3"></span><span class="spark s4"></span>
           </div>
           <h3 class="xp-title">One lucky winner</h3>
           <p>Members of the winning team then compete against each other in one final challenge. Only one person goes home with a mystery gift.</p>
@@ -1667,20 +1758,22 @@
 
     // ---------- What to Expect: the two little crowds ----------
     (function buildCrowds() {
-      const fig = (delay, scale) =>
-        '<svg class="fg" viewBox="0 0 40 64" style="animation-delay:' + delay + 's;transform:scale(' + scale + ')" aria-hidden="true">' +
+      const fig = (pose, delay, scale) =>
+        '<svg class="fg p-' + pose + '" viewBox="0 0 40 64" style="--d:-' + delay + 's;scale:' + scale + '" aria-hidden="true">' +
         '<g class="arm l"><line class="ink" x1="14" y1="29" x2="5" y2="14" stroke-width="9"/><line class="tm" x1="14" y1="29" x2="5" y2="14" stroke-width="5"/></g>' +
         '<g class="arm r"><line class="ink" x1="26" y1="29" x2="35" y2="14" stroke-width="9"/><line class="tm" x1="26" y1="29" x2="35" y2="14" stroke-width="5"/></g>' +
-        '<line class="ink" x1="16" y1="46" x2="15" y2="60" stroke-width="9"/><line class="tm" x1="16" y1="46" x2="15" y2="60" stroke-width="5"/>' +
-        '<line class="ink" x1="24" y1="46" x2="25" y2="60" stroke-width="9"/><line class="tm" x1="24" y1="46" x2="25" y2="60" stroke-width="5"/>' +
+        '<g class="leg l"><line class="ink" x1="16" y1="46" x2="15" y2="60" stroke-width="9"/><line class="tm" x1="16" y1="46" x2="15" y2="60" stroke-width="5"/></g>' +
+        '<g class="leg r"><line class="ink" x1="24" y1="46" x2="25" y2="60" stroke-width="9"/><line class="tm" x1="24" y1="46" x2="25" y2="60" stroke-width="5"/></g>' +
         '<rect x="10" y="24" width="20" height="26" rx="9" fill="var(--team)" stroke="#1d1d3a" stroke-width="2.5"/>' +
         '<circle cx="20" cy="13" r="10" fill="var(--team)" stroke="#1d1d3a" stroke-width="2.5"/>' +
         '<circle cx="16.5" cy="12" r="1.7" fill="#fff"/><circle cx="23.5" cy="12" r="1.7" fill="#fff"/>' +
         '<path d="M16 16.5 Q20 20 24 16.5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>';
-      const scales = [1, 0.88, 1.06, 0.94, 1.02, 0.9];
+      const scales = [1, 0.9, 1.06, 0.95, 1.02];
+      const poses = { red: ["jack", "wave", "squat", "stretch", "dance"], blue: ["stretch", "dance", "hop", "jack", "wave"] };
       document.querySelectorAll(".crowd").forEach((el) => {
+        const team = el.dataset.team;
         let html = "";
-        for (let i = 0; i < 5; i++) html += fig(((i * 0.23) % 0.9).toFixed(2), scales[i]);
+        for (let i = 0; i < 5; i++) html += fig(poses[team][i], (i * 0.37).toFixed(2), scales[i]);
         el.innerHTML = html;
       });
     })();
