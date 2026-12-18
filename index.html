@@ -721,6 +721,8 @@
     .acc-chev { border: 2px solid var(--ink); color: var(--ink); background: var(--gold); }
     .acc-head:hover .acc-chev, section.card.open .acc-chev { background: var(--coral); color: #fff; }
 
+    .share-note { margin: 10px 0 8px; font-size: 0.92rem; line-height: 1.4; color: var(--ink); opacity: 0.8; }
+    .share-btn { display: inline-block; }
     /* pulsing rings on the plus until a section has been opened, so it is clear the cards expand */
     .acc-chev::before, .acc-chev::after {
       content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 3px solid var(--coral);
@@ -1198,6 +1200,8 @@
         <div class="field" id="plusOneNameWrap" hidden>
           <label for="plusOneName">Your +1's name</label>
           <input id="plusOneName" name="plusOneName" type="text" placeholder="First and last name">
+          <p class="share-note">Or send them this link so they can sign up themselves.</p>
+          <button type="button" class="pill-btn share-btn" id="copyInvite">Copy invite link</button>
         </div>
 
         <div class="field">
@@ -2088,6 +2092,20 @@
     const errorEl = document.getElementById("formError");
     const submitBtn = document.getElementById("submitBtn");
     const plusOneWrap = document.getElementById("plusOneNameWrap");
+    const copyBtn = document.getElementById("copyInvite");
+    copyBtn.addEventListener("click", async () => {
+      const url = location.origin + location.pathname;
+      const done = (msg) => { copyBtn.textContent = msg; setTimeout(() => { copyBtn.textContent = "Copy invite link"; }, 2200); };
+      try {
+        if (navigator.share) { await navigator.share({ title: "Minute to Win It Game Night", url }); return; }
+      } catch (e) { if (e && e.name === "AbortError") return; }
+      try { await navigator.clipboard.writeText(url); done("Link copied!"); }
+      catch (e) {
+        const t = document.createElement("textarea"); t.value = url; document.body.appendChild(t); t.select();
+        try { document.execCommand("copy"); done("Link copied!"); } catch (e2) { done(url); }
+        t.remove();
+      }
+    });
     document.querySelectorAll('input[name="plusOne"]').forEach((el) => {
       el.addEventListener("change", () => {
         plusOneWrap.hidden = !document.getElementById("plusOneYes").checked;
@@ -2117,11 +2135,6 @@
       }
       const plusOne = data.get("plusOne") === "yes";
       const plusOneName = (data.get("plusOneName") || "").toString().trim();
-      if (plusOne && !plusOneName) {
-        errorEl.textContent = "Please add your +1's name, or choose No.";
-        document.getElementById("plusOneName").focus();
-        return;
-      }
       if (!(data.get("favoriteFemaleArtist") || "").toString().trim()) {
         errorEl.textContent = "Please answer the last question. Who's your pick for greatest female music artist?";
         document.getElementById("favoriteArtist").focus();
