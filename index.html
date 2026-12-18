@@ -357,26 +357,108 @@
       text-align: center;
       margin-top: 10px;
     }
-    .tap-btn {
-      width: min(260px, 70vw);
-      aspect-ratio: 1;
-      border-radius: 50%;
-      border: none;
-      cursor: pointer;
-      font-family: var(--display);
-      font-size: 1.6rem;
-      color: #1b0930;
-      background: radial-gradient(circle at 30% 30%, #fff8c4, var(--gold) 45%, var(--pink) 100%);
-      box-shadow: 0 0 0 8px rgba(255, 200, 61, 0.15), 0 20px 60px rgba(255, 61, 139, 0.45);
-      transition: transform 0.08s ease;
+    .pop-field {
+      position: relative;
+      width: min(520px, 100%);
+      aspect-ratio: 5 / 4;
+      border-radius: 22px;
+      border: 2px solid var(--line);
+      background:
+        radial-gradient(circle at 50% 40%, rgba(255, 255, 255, 0.06), rgba(0, 0, 0, 0.45)),
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 32px),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 32px);
+      box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.5), 0 20px 50px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+      touch-action: manipulation;
       user-select: none;
-      -webkit-tap-highlight-color: transparent;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
     }
-    .tap-btn:active { transform: scale(0.94); }
-    .tap-btn:focus-visible { outline: 3px solid var(--cyan); outline-offset: 6px; }
+    .pop-field.playing { touch-action: none; }
+    .pop-field.miss { animation: missFlash 0.25s ease-out; }
+    .pop-field.shake { animation: shake 0.32s ease-out; }
+    @keyframes missFlash { from { border-color: var(--pink); } to { border-color: var(--line); } }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-9px); }
+      40% { transform: translateX(9px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+    .pop-start {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 3;
+      font-family: var(--display);
+      font-size: 1.3rem;
+      letter-spacing: 0.06em;
+      color: #1a0a2e;
+      background: linear-gradient(90deg, var(--gold), var(--pink));
+      border: none;
+      border-radius: 999px;
+      padding: 18px 38px;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: 0 12px 34px rgba(255, 61, 139, 0.45);
+      transition: scale 0.15s ease;
+    }
+    .pop-start:hover { scale: 1.05; }
+    .pop-start:active { scale: 0.97; }
+    .pop-start[hidden] { display: none; }
+    .pop-start:focus-visible { outline: 3px solid var(--cyan); outline-offset: 4px; }
+    .tgt {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 1.7rem;
+      cursor: pointer;
+      touch-action: manipulation;
+      animation: tgtIn 0.14s ease-out;
+    }
+    .tgt.c0 { color: var(--gold); background: radial-gradient(circle at 35% 30%, #fff8c4, var(--gold) 45%, var(--pink) 100%); box-shadow: 0 0 22px rgba(255, 200, 61, 0.55); }
+    .tgt.c1 { color: var(--cyan); background: radial-gradient(circle at 35% 30%, #d9fbff, var(--cyan) 45%, var(--violet) 100%); box-shadow: 0 0 22px rgba(61, 224, 255, 0.5); }
+    .tgt.c2 { color: var(--lime); background: radial-gradient(circle at 35% 30%, #f0ffd9, var(--lime) 45%, var(--cyan) 100%); box-shadow: 0 0 22px rgba(141, 255, 90, 0.45); }
+    .tgt.bomb { color: #ff4d4d; background: radial-gradient(circle at 35% 30%, #4a4a58, #14141c 70%); box-shadow: 0 0 22px rgba(255, 77, 77, 0.5); }
+    .tgt::after {
+      /* approach ring: shrinks onto the target as time runs out */
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border: 3px solid currentColor;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: tgtRing var(--life, 1000ms) linear forwards;
+    }
+    @keyframes tgtIn {
+      from { transform: translate(-50%, -50%) scale(0.3); opacity: 0; }
+      to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    }
+    @keyframes tgtRing {
+      from { transform: scale(1.9); opacity: 0.25; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .pop-float {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      font-family: var(--display);
+      font-size: 1.5rem;
+      pointer-events: none;
+      animation: floatUp 0.7s ease-out forwards;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+    }
+    .pop-float.good { color: var(--lime); }
+    .pop-float.bad { color: var(--pink); }
+    @keyframes floatUp {
+      from { opacity: 1; transform: translate(-50%, -50%); }
+      to { opacity: 0; transform: translate(-50%, -150%); }
+    }
     .tap-stats {
       display: flex;
-      gap: 26px;
+      gap: 22px;
       justify-content: center;
       flex-wrap: wrap;
       font-family: var(--display);
@@ -392,6 +474,11 @@
     }
     .tap-stats strong { font-size: 2rem; font-weight: 400; color: var(--lime); }
     .tap-stats #tapTime { color: var(--cyan); }
+    @media (max-width: 560px) { .pop-field { aspect-ratio: 1 / 1; } }
+    @media (max-width: 420px) {
+      .tap-stats { gap: 14px; }
+      .tap-stats strong { font-size: 1.6rem; }
+    }
     .tap-msg { min-height: 1.4em; font-weight: 600; color: var(--gold); margin: 0; }
     .pill-btn {
       font-family: var(--display);
@@ -619,20 +706,23 @@
 
     <section class="card" id="warmup">
       <span class="kicker">Warm-up Round</span>
-      <h2>How fast are your fingers?</h2>
-      <p>You get 10 seconds. Tap the button as fast as you can and see who's the real champion.</p>
+      <h2>How sharp are your reflexes?</h2>
+      <p>You get 10 seconds. Pop the glowing circles as fast as you can. Chain hits for a combo multiplier, but dodge the bombs 💣</p>
       <div class="arena">
         <div class="name-field" id="nameField" hidden>
           <label for="playerName">Your name for the leaderboard</label>
           <input id="playerName" type="text" maxlength="20" autocomplete="nickname" placeholder="First name or nickname">
         </div>
-        <button class="tap-btn" id="tapBtn" type="button">TAP ME</button>
         <div class="tap-stats">
           <div><span>Score</span><strong id="tapScore">0</strong></div>
           <div><span>Time</span><strong id="tapTime">10.0</strong></div>
+          <div><span>Combo</span><strong id="tapCombo">x1</strong></div>
           <div><span>Best</span><strong id="tapBest">0</strong></div>
         </div>
-        <p class="tap-msg" id="tapMsg" aria-live="polite">Tap to start the clock.</p>
+        <div class="pop-field" id="popField" role="application" aria-label="Pop the targets game">
+          <button class="pop-start" id="popStart" type="button">START</button>
+        </div>
+        <p class="tap-msg" id="tapMsg" aria-live="polite">Pop the glowing circles. Dodge the bombs!</p>
       </div>
       <div class="board" id="board" hidden>
         <h3>Leaderboard</h3>
@@ -1011,7 +1101,9 @@
     });
 
     // ---------- Warm-up tap challenge + public leaderboard ----------
-    const tapBtn = document.getElementById("tapBtn");
+    const popField = document.getElementById("popField");
+    const popStart = document.getElementById("popStart");
+    const tapComboEl = document.getElementById("tapCombo");
     const tapScoreEl = document.getElementById("tapScore");
     const tapTimeEl = document.getElementById("tapTime");
     const tapBestEl = document.getElementById("tapBest");
@@ -1093,21 +1185,21 @@
 
     // Post a score only when it beats this player's best that we already posted from this device.
     async function submitScore(name, score, baseMsg) {
-      const posted = readJSON("tapPosted");
+      const posted = readJSON("popPosted");
       const key = nameKey(name);
-      if (score <= (posted[key] || 0)) { tapMsg.textContent = baseMsg + " Your best on the board is " + (posted[key] || 0) + ". Tap to play again."; return; }
+      if (score <= (posted[key] || 0)) { tapMsg.textContent = baseMsg + " Your best on the board is " + (posted[key] || 0) + ". Play again!"; return; }
       tapMsg.textContent = baseMsg + " Posting your score...";
       try {
         await postScore(name, Math.min(score, MAX_SCORE));
         posted[key] = score;
-        writeJSON("tapPosted", posted);
+        writeJSON("popPosted", posted);
         await loadBoard();
         const rank = lbRows.findIndex((r) => nameKey(r.name) === key) + 1;
         tapMsg.textContent = rank
-          ? "Score posted! You're #" + rank + " on the leaderboard. Tap to play again."
-          : "Score posted! Tap to play again.";
+          ? "Score posted! You're #" + rank + " on the leaderboard. Play again!"
+          : "Score posted! Play again!";
       } catch (e) {
-        tapMsg.textContent = baseMsg + " Couldn't post your score, but it counts. Tap to play again.";
+        tapMsg.textContent = baseMsg + " Couldn't post your score, but it counts. Play again!";
       }
     }
 
@@ -1120,65 +1212,168 @@
       setInterval(() => { if (!document.hidden) loadBoard(); }, 20000);
     }
 
-    let best = Number(localStorage.getItem("bestTap") || 0);
+    // ---------- Pop the Targets: 10 seconds, combos, bombs ----------
+    let best = Number(localStorage.getItem("bestPop") || 0);
     tapBestEl.textContent = best;
-    let tapScore = 0, tapStart = 0, tapRaf = null, tapActive = false, tapName = "";
 
-    function tapFrame(now) {
-      const left = Math.max(0, 10 - (now - tapStart) / 1000);
-      tapTimeEl.textContent = left.toFixed(1);
-      if (left <= 0) return endTap();
-      tapRaf = requestAnimationFrame(tapFrame);
+    const ROUND_MS = 10000;
+    const MAX_ON_SCREEN = 4;
+    let popRunning = false, popRaf = null, popT0 = 0, nextSpawn = 0;
+    let popScore = 0, popCombo = 0, popName = "";
+    let targets = [];
+
+    const rand = (a, b) => a + Math.random() * (b - a);
+    const multiplier = () => Math.min(5, 1 + Math.floor(popCombo / 4));   // x2 after 4 hits, up to x5
+    const showCombo = () => { tapComboEl.textContent = "x" + multiplier(); };
+    function setScore(v) { popScore = Math.max(0, v); tapScoreEl.textContent = popScore; }
+    function restart(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+
+    function floatText(x, y, text, cls) {
+      const el = document.createElement("span");
+      el.className = "pop-float " + cls;
+      el.textContent = text;
+      el.style.left = x + "px";
+      el.style.top = y + "px";
+      popField.appendChild(el);
+      setTimeout(() => el.remove(), 750);
     }
-    function startTap() {
-      tapActive = true;
-      tapScore = 0;
+    function removeTarget(t) {
+      t.el.remove();
+      targets = targets.filter((x) => x !== t);
+    }
+
+    function spawnTarget(now, elapsed) {
+      const fw = popField.clientWidth, fh = popField.clientHeight;
+      const size = Math.max(54, Math.min(84, fw * 0.17));
+      const bomb = elapsed > 1000 && Math.random() < 0.2;          // no bombs in the first second
+      const life = 1150 - 500 * (elapsed / ROUND_MS);               // targets get quicker as the round goes on
+      let x = 0, y = 0;
+      for (let tries = 0; tries < 10; tries++) {                    // keep targets from overlapping
+        x = rand(size / 2 + 6, fw - size / 2 - 6);
+        y = rand(size / 2 + 6, fh - size / 2 - 6);
+        if (targets.every((t) => Math.hypot(t.x - x, t.y - y) > size * 1.15)) break;
+      }
+      const el = document.createElement("div");
+      el.className = "tgt " + (bomb ? "bomb" : "c" + ((Math.random() * 3) | 0));
+      el.style.cssText = "left:" + x + "px;top:" + y + "px;width:" + size + "px;height:" + size + "px;--life:" + Math.round(life) + "ms";
+      if (bomb) el.textContent = "💣";
+      const t = { el, x, y, bomb, expires: now + life };
+      el.addEventListener("pointerdown", (e) => { e.preventDefault(); e.stopPropagation(); hitTarget(t); });
+      popField.appendChild(el);
+      targets.push(t);
+    }
+
+    function hitTarget(t) {
+      if (!popRunning || targets.indexOf(t) === -1) return;
+      const r = t.el.getBoundingClientRect();
+      removeTarget(t);
+      if (t.bomb) {
+        setScore(popScore - 5);
+        popCombo = 0;
+        floatText(t.x, t.y, "-5", "bad");
+        restart(popField, "shake");
+      } else {
+        const m = multiplier();
+        popCombo++;
+        setScore(popScore + m);
+        floatText(t.x, t.y, "+" + m, "good");
+        burst(r.left + r.width / 2, r.top + r.height / 2, 10);
+      }
+      showCombo();
+    }
+
+    // Tapping empty space breaks the combo, which stops button mashing.
+    popField.addEventListener("pointerdown", (e) => {
+      if (!popRunning || e.target.closest(".tgt")) return;
+      popCombo = 0;
+      showCombo();
+      restart(popField, "miss");
+    });
+    popField.addEventListener("contextmenu", (e) => e.preventDefault());
+
+    function popLoop() {
+      if (!popRunning) return;
+      const now = performance.now();
+      const elapsed = now - popT0;
+      const left = Math.max(0, ROUND_MS - elapsed);
+      tapTimeEl.textContent = (left / 1000).toFixed(1);
+      if (left <= 0) return endPop();
+
+      targets.slice().forEach((t) => {
+        if (now >= t.expires) {
+          removeTarget(t);
+          if (!t.bomb) { popCombo = 0; showCombo(); }              // a missed target breaks the combo
+        }
+      });
+      if (now >= nextSpawn) {
+        if (targets.length < MAX_ON_SCREEN) {
+          spawnTarget(now, elapsed);
+          nextSpawn = now + (540 - 240 * (elapsed / ROUND_MS)) * rand(0.8, 1.2);
+        } else {
+          nextSpawn = now + 120;
+        }
+      }
+      popRaf = requestAnimationFrame(popLoop);
+    }
+
+    function startPop() {
+      popRunning = true;
+      popScore = 0;
+      popCombo = 0;
       tapScoreEl.textContent = "0";
-      tapMsg.textContent = "GO! Keep tapping!";
-      tapStart = performance.now();
-      tapRaf = requestAnimationFrame(tapFrame);
+      showCombo();
+      popStart.hidden = true;
+      popField.scrollIntoView({ block: "center" });       // keep every part of the field on screen
+      popField.classList.add("playing");
+      tapMsg.textContent = "GO! Pop the circles, dodge the bombs!";
+      popT0 = performance.now();
+      nextSpawn = popT0 + 250;
+      popRaf = requestAnimationFrame(popLoop);
     }
-    function endTap() {
-      tapActive = false;
-      cancelAnimationFrame(tapRaf);
+
+    function endPop() {
+      popRunning = false;
+      popField.classList.remove("playing");
+      cancelAnimationFrame(popRaf);
+      targets.slice().forEach(removeTarget);
       tapTimeEl.textContent = "0.0";
+      popCombo = 0;
+      showCombo();
+      popStart.hidden = false;
+      popStart.textContent = "PLAY AGAIN";
+
       let msg;
-      if (tapScore > best) {
-        best = tapScore;
-        localStorage.setItem("bestTap", String(best));
+      if (popScore > best) {
+        best = popScore;
+        localStorage.setItem("bestPop", String(best));
         tapBestEl.textContent = best;
         msg = "NEW RECORD! You're the champ.";
-        const r = tapBtn.getBoundingClientRect();
+        const r = popField.getBoundingClientRect();
         burst(r.left + r.width / 2, r.top + r.height / 2, 120);
-      } else if (tapScore >= 60) {
-        msg = "Monster speed. Hands of a 2027 legend.";
-      } else if (tapScore >= 35) {
-        msg = "Solid! Try to beat " + best + ".";
+      } else if (popScore >= 60) {
+        msg = "Unreal! Reflexes of a 2027 legend.";
+      } else if (popScore >= 35) {
+        msg = "Sharp! Try to beat " + best + ".";
       } else {
-        msg = "Warm-up complete. The real minute is coming.";
+        msg = "Warm-up complete. Watch out for those bombs.";
       }
-      if (lbOn && tapScore > 0 && tapName) submitScore(tapName, tapScore, msg);
-      else tapMsg.textContent = msg + " Tap to play again.";
+      if (lbOn && popScore > 0 && popName) submitScore(popName, popScore, msg);
+      else tapMsg.textContent = msg + " Play again!";
     }
-    tapBtn.addEventListener("click", () => {
-      if (!tapActive) {
-        if (lbOn) {
-          tapName = cleanName(playerName.value);
-          if (!tapName) {
-            tapMsg.textContent = "Type your name above first so you land on the leaderboard.";
-            playerName.focus();
-            return;
-          }
-          try { localStorage.setItem("tapName", tapName); } catch (e) {}
-          renderBoard();
+
+    popStart.addEventListener("click", () => {
+      if (popRunning) return;
+      if (lbOn) {
+        popName = cleanName(playerName.value);
+        if (!popName) {
+          tapMsg.textContent = "Type your name above first so you land on the leaderboard.";
+          playerName.focus();
+          return;
         }
-        // Start on first tap, and count that tap
-        startTap();
+        try { localStorage.setItem("tapName", popName); } catch (e) {}
+        renderBoard();
       }
-      if (tapActive) {
-        tapScore++;
-        tapScoreEl.textContent = tapScore;
-      }
+      startPop();
     });
 
     // ---------- RSVP ----------
