@@ -258,34 +258,6 @@
       font-weight: 600;
       color: var(--ink);
     }
-    .countdown {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin: 26px 0 0;
-    }
-    .countdown .unit {
-      background: var(--glass);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 14px 16px;
-      min-width: 88px;
-      backdrop-filter: blur(8px);
-      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
-    }
-    .countdown .num {
-      font-family: var(--display);
-      font-size: clamp(1.7rem, 5vw, 2.5rem);
-      display: block;
-      font-variant-numeric: tabular-nums;
-    }
-    .countdown .label {
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.2em;
-      color: var(--muted);
-    }
     .scroll-cue {
       position: absolute;
       bottom: 22px;
@@ -707,10 +679,6 @@
     @media (max-width: 560px) {
       .choice-row { gap: 16px; }
       .choice span { padding: 16px 6px; font-size: 1.08rem; }
-      .countdown { gap: 8px; flex-wrap: nowrap; }
-      .countdown .unit { min-width: 0; flex: 1 1 0; padding: 10px 4px; border-radius: 14px; }
-      .countdown .num { font-size: 1.5rem; }
-      .countdown .label { font-size: 0.58rem; letter-spacing: 0.12em; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -747,7 +715,6 @@
     .hero .sub { color: var(--coral); font-size: min(2.4rem, 5vw); white-space: nowrap; letter-spacing: 0; line-height: 1.1; text-wrap: balance; margin-top: 22px; }
     .hero .lede strong { color: var(--ink); }
     .when .time { color: var(--coral); }
-    .countdown .unit { background: #fff; border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); backdrop-filter: none; }
     section.card { background: #fff; border: 2px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); backdrop-filter: none; }
     section.card h2 { color: var(--ink); }
     .kicker { color: var(--coral); }
@@ -1061,12 +1028,6 @@
         <span class="time" id="heroTime"></span>
         <span class="date" id="heroDate"></span>
       </div>
-      <div class="countdown" aria-live="off">
-        <div class="unit"><span class="num" data-k="d">--</span><span class="label">Days</span></div>
-        <div class="unit"><span class="num" data-k="h">--</span><span class="label">Hours</span></div>
-        <div class="unit"><span class="num" data-k="m">--</span><span class="label">Minutes</span></div>
-        <div class="unit"><span class="num" data-k="s">--</span><span class="label">Seconds</span></div>
-      </div>
     </div>
   </header>
 
@@ -1276,20 +1237,6 @@
       document.getElementById("thanksText").textContent = PARTY.rsvpThanks;
     }
 
-    // ---------- Countdown ----------
-    const target = new Date(PARTY.startsAt[0], PARTY.startsAt[1], PARTY.startsAt[2], PARTY.startsAt[3], PARTY.startsAt[4]);
-    function tick() {
-      let diff = Math.max(0, target - new Date());
-      const d = Math.floor(diff / 86400000); diff %= 86400000;
-      const h = Math.floor(diff / 3600000); diff %= 3600000;
-      const m = Math.floor(diff / 60000); diff %= 60000;
-      const s = Math.floor(diff / 1000);
-      document.querySelector('[data-k="d"]').textContent = d;
-      document.querySelector('[data-k="h"]').textContent = String(h).padStart(2, "0");
-      document.querySelector('[data-k="m"]').textContent = String(m).padStart(2, "0");
-      document.querySelector('[data-k="s"]').textContent = String(s).padStart(2, "0");
-    }
-
     // ---------- Particle effects on a full-screen canvas ----------
     const fx = document.getElementById("fx");
     const ctx = fx.getContext("2d");
@@ -1364,7 +1311,6 @@
       l2: document.querySelector(".hero .h1-l2"),
       sub: document.querySelector(".hero .sub"),
       when: document.querySelector(".hero .when"),
-      count: document.querySelector(".hero .countdown"),
       rest: document.querySelector("main")
     };
     // EDIT ME: what spins by on the left, oldest first (Jan to Dec). Long ones wrap onto two lines. The last one is where the reel lands.
@@ -1742,7 +1688,6 @@
       reveal(heroEls.l2, t, FLY_END - 150, 400, 0);
       reveal(heroEls.sub, t, FLY_START + 350, 450, 14);
       reveal(heroEls.when, t, FLY_START + 550, 450, 14);
-      reveal(heroEls.count, t, FLY_START + 650, 450, 14);
       reveal(heroEls.rest, t, FLY_START + 650, 450, 0);
 
       if (!burstDone && t >= FLY_END && fly) { burstDone = true; burst(fly.tx, fly.ty, 110); }
@@ -2230,8 +2175,6 @@
 
     // ---------- Start up ----------
     fillDetails();
-    tick();
-    setInterval(tick, 1000);
   </script>
 </body>
 </html>
