@@ -1065,14 +1065,14 @@
       rest: document.querySelector("main")
     };
     // EDIT ME: what spins by on the left, oldest first (Jan to Dec). Keep each under about 18 letters. The last one is where the reel lands.
-    const MONTHS = ["Maduro Raid", "ICE Out Protests", "Fall-Off Drops", "Bad Bunny Halftime", "Iran War", "Artemis Moon Loop", "Iceman", "SpaceX IPO", "Knicks Win It", "The Odyssey", "World Cup", "iPhone Duo", "Blue Wave", "Spotify Wrapped"];
+    const MONTHS = ["Maduro Raid", "ICE Out Protests", "Fall-Off Drops", "Bad Bunny Halftime", "Iran War", "Punch the Monkey", "Artemis Moon Loop", "Iceman", "SpaceX IPO", "Knicks Win It", "The Odyssey", "World Cup", "Foldable iPhone", "Blue Wave", "New James Bond", "GTA 6 Drops", "Spotify Wrapped"];
     const LAST = MONTHS.length - 1;
 
     const GAP = 0.3;            // em between the month reel and the year reel
     const YEAR_SCALE = 1.3;     // the year reel is a little bigger than the months
     const MONTH_SCALE = 0.72;   // the event reel is smaller than the stage text
     const CENTER_ROW = 2;       // reels show 5 rows; the highlighted row is the 3rd
-    const SPIN = 5500;          // how long the events scroll by (ms)
+    const SPIN = 6200;          // how long the events scroll by (ms)
     const S = 250 + SPIN;       // the worker arrives as the reel lands
     const FLY_START = S + 4250; // 2027 leaves the centre and flies up into the title
     const FLY_DUR = 800;
