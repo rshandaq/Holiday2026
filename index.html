@@ -986,6 +986,21 @@
     #rsvp-section form.rsvp { margin-top: -6px; }
     .choice span { padding: 11px 12px; font-size: 0.95rem; border-radius: 14px; }
     @media (max-width: 560px) { .choice span { padding: 10px 6px; font-size: 0.9rem; } }
+
+    /* callout under the plan */
+    .xp-note {
+      display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 22px; padding: 16px 20px;
+      background: #fff8ec; border: 3px dashed #e8453c; border-radius: 22px; text-align: left;
+    }
+    .note-ic { flex: none; overflow: visible; }
+    .note-cup { transform-box: fill-box; transform-origin: 50% 100%; animation: noteCup 2.6s ease-in-out infinite; }
+    .note-cookie { transform-box: fill-box; transform-origin: 50% 100%; animation: noteCookie 2.6s ease-in-out infinite .4s; }
+    @keyframes noteCup { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg) translateY(-2px); } }
+    @keyframes noteCookie { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px) rotate(8deg); } }
+    .note-copy h3 { font-family: var(--display); font-size: 1.05rem; line-height: 1.2; margin: 0 0 4px; color: var(--ink); }
+    .note-copy p { margin: 0; font-size: 0.98rem; line-height: 1.45; color: var(--ink); }
+    @media (max-width: 420px) { .xp-note { gap: 12px; padding: 14px; } .note-ic { width: 66px; height: auto; } }
+    @media (prefers-reduced-motion: reduce) { .note-cup, .note-cookie { animation: none; } }
   </style>
 </head>
 <body>
@@ -1126,6 +1141,25 @@
         </article>
 
       </div>
+
+      <aside class="xp-note">
+        <svg class="note-ic" viewBox="0 0 84 64" width="84" height="64" aria-hidden="true">
+          <g class="note-cup">
+            <path d="M44 6 L50 2 L52 12" fill="none" stroke="#1d1d3a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M32 14 H62 L58 58 Q58 61 55 61 H39 Q36 61 36 58 Z" fill="#fff" stroke="#1d1d3a" stroke-width="3.5" stroke-linejoin="round"/>
+            <path d="M34 28 H60 L58 58 Q58 61 55 61 H39 Q36 61 36 58 Z" fill="#e8453c" stroke="#1d1d3a" stroke-width="3.5" stroke-linejoin="round"/>
+            <rect x="29" y="10" width="36" height="7" rx="3.5" fill="#fff" stroke="#1d1d3a" stroke-width="3.5"/>
+          </g>
+          <g class="note-cookie">
+            <circle cx="16" cy="46" r="13" fill="#e9b96e" stroke="#1d1d3a" stroke-width="3.5"/>
+            <circle cx="11" cy="42" r="2.2" fill="#6b3f1d"/><circle cx="20" cy="40" r="2.2" fill="#6b3f1d"/><circle cx="17" cy="50" r="2.2" fill="#6b3f1d"/><circle cx="9" cy="51" r="1.8" fill="#6b3f1d"/>
+          </g>
+        </svg>
+        <div class="note-copy">
+          <h3>There will be food and drinks</h3>
+          <p>Eat before, but leave room for snacks and good vibes.</p>
+        </div>
+      </aside>
     </div></div>
     </section>
 
