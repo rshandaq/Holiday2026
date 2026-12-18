@@ -889,6 +889,11 @@
       .fg, .fg .arm, .vs-badge, .clock .ring-fg, .pips i, .xp-gift::before, .gift, .gift-lid, .spark { animation: none !important; }
       .pips i { background: var(--c); }
     }
+
+    /* RSVP: tighter top gap and smaller yes/no choices */
+    #rsvp-section form.rsvp { margin-top: -6px; }
+    .choice span { padding: 11px 12px; font-size: 0.95rem; border-radius: 14px; }
+    @media (max-width: 560px) { .choice span { padding: 10px 6px; font-size: 0.9rem; } }
   </style>
 </head>
 <body>
