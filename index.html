@@ -823,52 +823,94 @@
     .fg .arm.r { transform-origin: 26px 29px; }
     .fg .leg.l { transform-origin: 16px 46px; }
     .fg .leg.r { transform-origin: 24px 46px; }
-    /* every figure has its own move; --d staggers them so nobody syncs up */
-    .fg, .fg .arm, .fg .leg { animation-delay: var(--d, 0s); animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
-    /* hop: jump with arms flung up */
-    .p-hop { animation-name: mvHop; animation-duration: 0.9s; }
-    .p-hop .arm.l { animation-name: hopL; animation-duration: 0.9s; } .p-hop .arm.r { animation-name: hopR; animation-duration: 0.9s; }
+    .fg .up { transform-origin: 20px 48px; }
+    /* ten figures, ten different moves; --d staggers them so nobody syncs up */
+    .fg, .fg .up, .fg .arm, .fg .leg { animation-delay: var(--d, 0s); animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+
+    /* push-ups: plank at an angle, body dips, arms follow */
+    .p-pushup { margin-left: 22px !important; margin-right: 18px !important; animation-name: puBody; animation-duration: 1.3s; }
+    .p-pushup .arm.l { animation-name: puL; animation-duration: 1.3s; } .p-pushup .arm.r { animation-name: puR; animation-duration: 1.3s; }
+    @keyframes puBody { 0%, 100% { transform: rotate(58deg); } 50% { transform: rotate(76deg); } }
+    @keyframes puL { 0%, 100% { transform: rotate(153deg); } 50% { transform: rotate(135deg); } }
+    @keyframes puR { 0%, 100% { transform: rotate(91deg); } 50% { transform: rotate(73deg); } }
+
+    /* handstand: upside down, legs scissoring */
+    .crowd .fg.p-handstand { transform-origin: 50% 50%; animation-name: hsBody; animation-duration: 2.4s; }
+    .p-handstand .leg.l { animation-name: hsLegL; animation-duration: 0.9s; } .p-handstand .leg.r { animation-name: hsLegR; animation-duration: 0.9s; }
+    @keyframes hsBody { 0%, 100% { transform: translateY(0) rotate(174deg); } 50% { transform: translateY(0) rotate(186deg); } }
+    @keyframes hsLegL { 0%, 100% { transform: rotate(-16deg); } 50% { transform: rotate(20deg); } }
+    @keyframes hsLegR { 0%, 100% { transform: rotate(16deg); } 50% { transform: rotate(-20deg); } }
+
+    /* flip: crouch, then a full somersault */
+    .crowd .fg.p-flip { transform-origin: 50% 55%; animation-name: flip; animation-duration: 2.8s; }
+    .p-flip .arm.l { animation-name: flipArmL; animation-duration: 2.8s; } .p-flip .arm.r { animation-name: flipArmR; animation-duration: 2.8s; }
+    @keyframes flip {
+      0%, 40% { transform: translateY(0) scaleY(1) rotate(0); } 48% { transform: translateY(2px) scaleY(0.84) rotate(0); }
+      60% { transform: translateY(-18px) scaleY(1) rotate(-110deg); } 72% { transform: translateY(-28px) rotate(-230deg); }
+      84% { transform: translateY(-8px) rotate(-330deg); } 92% { transform: translateY(1px) scaleY(0.9) rotate(-360deg); } 97%, 100% { transform: translateY(0) scaleY(1) rotate(-360deg); }
+    }
+    @keyframes flipArmL { 0%, 40% { transform: rotate(8deg); } 55%, 85% { transform: rotate(-95deg); } 95%, 100% { transform: rotate(8deg); } }
+    @keyframes flipArmR { 0%, 40% { transform: rotate(-8deg); } 55%, 85% { transform: rotate(95deg); } 95%, 100% { transform: rotate(-8deg); } }
+
+    /* toe touches: fold forward, hands reach down */
+    .p-toe .up { animation-name: toeUp; animation-duration: 2s; }
+    .p-toe .arm.l { animation-name: toeL; animation-duration: 2s; } .p-toe .arm.r { animation-name: toeR; animation-duration: 2s; }
+    @keyframes toeUp { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.55); } }
+    @keyframes toeL { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(-150deg) scale(1.5); } }
+    @keyframes toeR { 0%, 100% { transform: rotate(4deg); } 50% { transform: rotate(150deg) scale(1.5); } }
+
     /* jumping jacks */
     .p-jack { animation-name: mvJack; animation-duration: 0.7s; }
     .p-jack .arm.l { animation-name: jackL; animation-duration: 0.7s; } .p-jack .arm.r { animation-name: jackR; animation-duration: 0.7s; }
     .p-jack .leg.l { animation-name: jackLegL; animation-duration: 0.7s; } .p-jack .leg.r { animation-name: jackLegR; animation-duration: 0.7s; }
-    /* wave: one arm up and waving, body sways */
-    .p-wave { animation-name: mvSway; animation-duration: 1.6s; }
-    .p-wave .arm.l { transform: rotate(-125deg); }
-    .p-wave .arm.r { animation-name: waveR; animation-duration: 0.5s; }
-    /* squats */
-    .p-squat { animation-name: mvSquat; animation-duration: 1.1s; }
-    .p-squat .arm.l { animation-name: squatL; animation-duration: 1.1s; } .p-squat .arm.r { animation-name: squatR; animation-duration: 1.1s; }
-    .p-squat .leg.l { animation-name: squatLegL; animation-duration: 1.1s; } .p-squat .leg.r { animation-name: squatLegR; animation-duration: 1.1s; }
-    /* side stretch: hands together overhead, big lean */
-    .p-stretch { animation-name: mvLean; animation-duration: 2.4s; }
-    .p-stretch .arm.l { transform: rotate(34deg); } .p-stretch .arm.r { transform: rotate(-34deg); }
-    .p-stretch .leg.l { transform: rotate(9deg); } .p-stretch .leg.r { transform: rotate(-9deg); }
-    /* dance: hip sway, arms pump, feet tap */
-    .p-dance { animation-name: mvDance; animation-duration: 0.8s; }
-    .p-dance .arm.l { animation-name: danceL; animation-duration: 0.8s; } .p-dance .arm.r { animation-name: danceR; animation-duration: 0.8s; }
-    .p-dance .leg.l { animation-name: danceLegL; animation-duration: 0.8s; } .p-dance .leg.r { animation-name: danceLegR; animation-duration: 0.8s; }
-    @keyframes mvHop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-11px); } }
-    @keyframes hopL { 0%, 100% { transform: rotate(14deg); } 50% { transform: rotate(-24deg); } }
-    @keyframes hopR { 0%, 100% { transform: rotate(-14deg); } 50% { transform: rotate(24deg); } }
     @keyframes mvJack { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
     @keyframes jackL { 0%, 100% { transform: rotate(-135deg); } 50% { transform: rotate(8deg); } }
     @keyframes jackR { 0%, 100% { transform: rotate(135deg); } 50% { transform: rotate(-8deg); } }
     @keyframes jackLegL { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(22deg); } }
     @keyframes jackLegR { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-22deg); } }
+
+    /* wave: one arm up and waving, body sways */
+    .p-wave { animation-name: mvSway; animation-duration: 1.6s; }
+    .p-wave .arm.l { transform: rotate(-125deg); }
+    .p-wave .arm.r { animation-name: waveR; animation-duration: 0.5s; }
     @keyframes mvSway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
     @keyframes waveR { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(32deg); } }
+
+    /* squats */
+    .p-squat { animation-name: mvSquat; animation-duration: 1.1s; }
+    .p-squat .arm.l { animation-name: squatL; animation-duration: 1.1s; } .p-squat .arm.r { animation-name: squatR; animation-duration: 1.1s; }
+    .p-squat .leg.l { animation-name: squatLegL; animation-duration: 1.1s; } .p-squat .leg.r { animation-name: squatLegR; animation-duration: 1.1s; }
     @keyframes mvSquat { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.78); } }
     @keyframes squatL { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(-100deg); } }
     @keyframes squatR { 0%, 100% { transform: rotate(6deg); } 50% { transform: rotate(100deg); } }
     @keyframes squatLegL { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(26deg); } }
     @keyframes squatLegR { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-26deg); } }
-    @keyframes mvLean { 0%, 100% { transform: rotate(-11deg); } 50% { transform: rotate(11deg); } }
-    @keyframes mvDance { 0%, 100% { transform: rotate(-6deg) translateX(-2px); } 50% { transform: rotate(6deg) translateX(2px); } }
-    @keyframes danceL { 0%, 100% { transform: rotate(-70deg); } 50% { transform: rotate(10deg); } }
-    @keyframes danceR { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(70deg); } }
-    @keyframes danceLegL { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(26deg); } }
-    @keyframes danceLegR { 0%, 100% { transform: rotate(-26deg); } 50% { transform: rotate(0); } }
+
+    /* side stretch: hands together overhead, big lean */
+    .p-stretch { animation-name: mvLean; animation-duration: 2.4s; }
+    .p-stretch .arm.l { transform: rotate(34deg); } .p-stretch .arm.r { transform: rotate(-34deg); }
+    .p-stretch .leg.l { transform: rotate(9deg); } .p-stretch .leg.r { transform: rotate(-9deg); }
+    @keyframes mvLean { 0%, 100% { transform: rotate(-12deg); } 50% { transform: rotate(12deg); } }
+
+    /* disco: point up, point down, hips swing, feet tap */
+    .p-disco { animation-name: discoBody; animation-duration: 0.9s; }
+    .p-disco .arm.l { animation-name: discoL; animation-duration: 0.9s; } .p-disco .arm.r { animation-name: discoR; animation-duration: 0.9s; }
+    .p-disco .leg.l { animation-name: discoLegL; animation-duration: 0.9s; } .p-disco .leg.r { animation-name: discoLegR; animation-duration: 0.9s; }
+    @keyframes discoBody { 0%, 100% { transform: rotate(-5deg) translateX(-2px); } 50% { transform: rotate(5deg) translateX(2px); } }
+    @keyframes discoL { 0%, 100% { transform: rotate(-140deg); } 50% { transform: rotate(-4deg); } }
+    @keyframes discoR { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(140deg); } }
+    @keyframes discoLegL { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(24deg); } }
+    @keyframes discoLegR { 0%, 100% { transform: rotate(-24deg); } 50% { transform: rotate(0); } }
+
+    /* run in place: fast legs, pumping arms */
+    .p-run { animation-name: runBob; animation-duration: 0.36s; }
+    .p-run .arm.l { animation-name: runAL; animation-duration: 0.36s; } .p-run .arm.r { animation-name: runAR; animation-duration: 0.36s; }
+    .p-run .leg.l { animation-name: runLegL; animation-duration: 0.36s; } .p-run .leg.r { animation-name: runLegR; animation-duration: 0.36s; }
+    @keyframes runBob { 0%, 100% { transform: translateY(0) rotate(4deg); } 50% { transform: translateY(-3px) rotate(4deg); } }
+    @keyframes runAL { 0%, 100% { transform: rotate(-105deg); } 50% { transform: rotate(-165deg); } }
+    @keyframes runAR { 0%, 100% { transform: rotate(165deg); } 50% { transform: rotate(105deg); } }
+    @keyframes runLegL { 0%, 100% { transform: rotate(-38deg); } 50% { transform: rotate(38deg); } }
+    @keyframes runLegR { 0%, 100% { transform: rotate(38deg); } 50% { transform: rotate(-38deg); } }
     .vs-badge {
       position: absolute; left: 50%; top: 2px; transform: translateX(-50%) rotate(-6deg);
       width: 58px; height: 58px; display: grid; place-items: center; border-radius: 50%;
@@ -953,7 +995,7 @@
     @keyframes shadowAct { 0%, 100% { transform: scale(1); opacity: 0.22; } 12% { transform: scale(0.88); opacity: 0.15; } 24% { transform: scale(1); } 56% { transform: scale(0.8); opacity: 0.12; } 66% { transform: scale(1); opacity: 0.22; } }
 
     @media (prefers-reduced-motion: reduce) {
-      .fg, .fg .arm, .fg .leg, .vs-badge, .clock .ring-fg, .pips i, .xp-gift::before, .gift-all, .gift-lid, .gift-q2, .gift-beam, .gift-glow, .pt, .gift-shadow { animation: none !important; }
+      .fg, .fg .up, .fg .arm, .fg .leg, .vs-badge, .clock .ring-fg, .pips i, .xp-gift::before, .gift-all, .gift-lid, .gift-q2, .gift-beam, .gift-glow, .pt, .gift-shadow { animation: none !important; }
       .pips i { background: var(--c); }
     }
 
@@ -1760,16 +1802,18 @@
     (function buildCrowds() {
       const fig = (pose, delay, scale) =>
         '<svg class="fg p-' + pose + '" viewBox="0 0 40 64" style="--d:-' + delay + 's;scale:' + scale + '" aria-hidden="true">' +
-        '<g class="arm l"><line class="ink" x1="14" y1="29" x2="5" y2="14" stroke-width="9"/><line class="tm" x1="14" y1="29" x2="5" y2="14" stroke-width="5"/></g>' +
-        '<g class="arm r"><line class="ink" x1="26" y1="29" x2="35" y2="14" stroke-width="9"/><line class="tm" x1="26" y1="29" x2="35" y2="14" stroke-width="5"/></g>' +
         '<g class="leg l"><line class="ink" x1="16" y1="46" x2="15" y2="60" stroke-width="9"/><line class="tm" x1="16" y1="46" x2="15" y2="60" stroke-width="5"/></g>' +
         '<g class="leg r"><line class="ink" x1="24" y1="46" x2="25" y2="60" stroke-width="9"/><line class="tm" x1="24" y1="46" x2="25" y2="60" stroke-width="5"/></g>' +
+        '<g class="up">' +
+        '<g class="arm l"><line class="ink" x1="14" y1="29" x2="' + (pose === "handstand" ? -2 : 5) + '" y2="' + (pose === "handstand" ? 2 : 14) + '" stroke-width="9"/><line class="tm" x1="14" y1="29" x2="' + (pose === "handstand" ? -2 : 5) + '" y2="' + (pose === "handstand" ? 2 : 14) + '" stroke-width="5"/></g>' +
+        '<g class="arm r"><line class="ink" x1="26" y1="29" x2="' + (pose === "handstand" ? 42 : 35) + '" y2="' + (pose === "handstand" ? 2 : 14) + '" stroke-width="9"/><line class="tm" x1="26" y1="29" x2="' + (pose === "handstand" ? 42 : 35) + '" y2="' + (pose === "handstand" ? 2 : 14) + '" stroke-width="5"/></g>' +
         '<rect x="10" y="24" width="20" height="26" rx="9" fill="var(--team)" stroke="#1d1d3a" stroke-width="2.5"/>' +
         '<circle cx="20" cy="13" r="10" fill="var(--team)" stroke="#1d1d3a" stroke-width="2.5"/>' +
         '<circle cx="16.5" cy="12" r="1.7" fill="#fff"/><circle cx="23.5" cy="12" r="1.7" fill="#fff"/>' +
-        '<path d="M16 16.5 Q20 20 24 16.5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>';
-      const scales = [1, 0.9, 1.06, 0.95, 1.02];
-      const poses = { red: ["jack", "wave", "squat", "stretch", "dance"], blue: ["stretch", "dance", "hop", "jack", "wave"] };
+        '<path d="M16 16.5 Q20 20 24 16.5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></g></svg>';
+      const scales = [1, 0.94, 1.04, 0.96, 1.02];
+      // ten figures, ten different moves
+      const poses = { red: ["pushup", "jack", "toe", "flip", "wave"], blue: ["stretch", "run", "squat", "handstand", "disco"] };
       document.querySelectorAll(".crowd").forEach((el) => {
         const team = el.dataset.team;
         let html = "";
