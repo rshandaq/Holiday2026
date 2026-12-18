@@ -587,6 +587,32 @@
     .xbox .red { color: #ff5a5a; }
     .xbox .blue { color: #4da3ff; }
 
+    /* Accordion */
+    section.card[data-acc] { padding: 0; margin: 14px 0; transition: border-color 0.25s ease; }
+    section.card[data-acc].open { border-color: rgba(255, 200, 61, 0.45); }
+    .acc-head {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px;
+      padding: clamp(18px, 3vw, 28px) clamp(20px, 4vw, 40px);
+      padding-right: calc(clamp(20px, 4vw, 40px) + 48px);
+      cursor: pointer; position: relative; -webkit-tap-highlight-color: transparent; user-select: none;
+    }
+    .acc-head .kicker { flex: 0 0 100%; margin-bottom: 4px; }
+    .acc-head h2 { margin: 0; }
+    .acc-head:focus-visible { outline: 3px solid var(--cyan); outline-offset: -3px; border-radius: 28px; }
+    .acc-chev {
+      position: absolute; right: clamp(16px, 3.5vw, 32px); top: 50%; width: 36px; height: 36px; margin-top: -18px;
+      border-radius: 50%; border: 2px solid var(--gold); color: var(--gold);
+      display: grid; place-items: center; font-size: 1.4rem; font-weight: 800; line-height: 1;
+      transition: transform 0.3s ease, background 0.25s ease, color 0.25s ease;
+    }
+    .acc-head:hover .acc-chev, section.card.open .acc-chev { background: var(--gold); color: #1b1230; }
+    section.card.open .acc-chev { transform: rotate(45deg); }
+    .acc-body { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 0.4s ease, visibility 0s linear 0.4s; }
+    section.card.open .acc-body { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows 0.4s ease, visibility 0s; }
+    .acc-inner { overflow: hidden; min-height: 0; padding: 0 clamp(24px, 4vw, 44px); }
+    section.card.open .acc-inner { padding-bottom: clamp(24px, 4vw, 44px); }
+    @media (prefers-reduced-motion: reduce) { .acc-body, .acc-chev { transition: none; } }
+
     /* RSVP form */
     form.rsvp { display: grid; gap: 18px; margin-top: 18px; }
     .field label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.95rem; }
@@ -739,9 +765,13 @@
 
   <main class="wrap">
 
-    <section class="card" id="warmup">
-      <span class="kicker">Warm-up Round</span>
-      <h2>How sharp are your reflexes?</h2>
+    <section class="card" id="warmup" data-acc>
+      <div class="acc-head" role="button" tabindex="0" aria-expanded="false" aria-controls="acc-warmup">
+        <span class="kicker">Warm-up Round</span>
+        <h2>How sharp are your reflexes?</h2>
+        <span class="acc-chev" aria-hidden="true">+</span>
+      </div>
+      <div class="acc-body" id="acc-warmup"><div class="acc-inner">
       <p>You get 10 seconds. Pop the glowing circles as fast as you can. Chain hits for a combo multiplier. Dodge 💣 or you'll lose points.</p>
       <div class="arena">
         <div class="name-field" id="nameField" hidden>
@@ -765,35 +795,31 @@
         <ol id="boardList"></ol>
         <p class="board-note" id="boardNote" aria-live="polite"></p>
       </div>
+    </div></div>
     </section>
 
-    <section class="card" id="expect">
-      <span class="kicker">What to Expect</span>
-      <h2>Here's the plan</h2>
+    <section class="card" id="expect" data-acc>
+      <div class="acc-head" role="button" tabindex="0" aria-expanded="false" aria-controls="acc-expect">
+        <span class="kicker">What to Expect</span>
+        <h2>Here's the plan</h2>
+        <span class="acc-chev" aria-hidden="true">+</span>
+      </div>
+      <div class="acc-body" id="acc-expect"><div class="acc-inner">
       <div class="expect">
         <div class="xbox"><div class="emoji">⚔️</div><h3>Two teams</h3><p>Team <strong class="red">Red</strong> vs. Team <strong class="blue">Blue</strong>. Pick a side and rep it.</p></div>
         <div class="xbox"><div class="emoji">⏱️</div><h3>10 games</h3><p>10 Minute to Win It challenges. 60 seconds each, no mercy.</p></div>
         <div class="xbox"><div class="emoji">🎁</div><h3>Mystery gift</h3><p>The winner takes home a mystery gift.</p></div>
       </div>
+    </div></div>
     </section>
 
-    <section class="card" id="games">
-      <span class="kicker">The Games</span>
-      <h2>Six minutes. Six chances to embarrass yourself.</h2>
-      <p>Each game is a single minute on the clock. Think fast, move faster.</p>
-      <ul class="games">
-        <li><div class="emoji">🥄</div><h3>Cotton Ball Spoon Run</h3><p>Move cotton balls from one bowl to another using only a spoon. Hands off!</p></li>
-        <li><div class="emoji">🥤</div><h3>Cup Stack Frenzy</h3><p>Stack and unstack cups in a pyramid faster than everyone else.</p></li>
-        <li><div class="emoji">🍬</div><h3>Mint Mouth Mash</h3><p>Move a mint from your forehead to your mouth without using your hands.</p></li>
-        <li><div class="emoji">🎈</div><h3>Balloon Pop Balance</h3><p>Keep a balloon in the air using only your body. No hands. No mercy.</p></li>
-        <li><div class="emoji">🧻</div><h3>Toilet Paper Wrap</h3><p>Wrap your partner as a mummy with toilet paper. Most creative wins.</p></li>
-        <li><div class="emoji">🏆</div><h3>The Final Minute</h3><p>The big one. One last challenge decides the winner of the surprise gift.</p></li>
-      </ul>
-    </section>
-
-    <section class="card" id="rsvp-section">
-      <span class="kicker">RSVP</span>
-      <h2>Count me in</h2>
+    <section class="card" id="rsvp-section" data-acc>
+      <div class="acc-head" role="button" tabindex="0" aria-expanded="false" aria-controls="acc-rsvp-section">
+        <span class="kicker">RSVP</span>
+        <h2>Count me in</h2>
+        <span class="acc-chev" aria-hidden="true">+</span>
+      </div>
+      <div class="acc-body" id="acc-rsvp-section"><div class="acc-inner">
       <p>Let us know so we can plan the snacks, the games, and the prizes.</p>
 
       <form class="rsvp" id="rsvpForm" novalidate>
@@ -854,6 +880,7 @@
         <p class="big">You're on the list! 🎉</p>
         <p id="thanksText"></p>
       </div>
+    </div></div>
     </section>
 
   </main>
@@ -1352,6 +1379,23 @@
         frame();
       });
     }
+
+    // ---------- Accordion ----------
+    const accCards = Array.from(document.querySelectorAll("section.card[data-acc]"));
+    function setAcc(card, open) {
+      card.classList.toggle("open", open);
+      card.querySelector(".acc-head").setAttribute("aria-expanded", open);
+    }
+    function toggleAcc(card) {
+      const open = !card.classList.contains("open");
+      accCards.forEach((c) => setAcc(c, c === card && open));
+      if (open) setTimeout(() => card.scrollIntoView({ behavior: "smooth", block: "start" }), 120);
+    }
+    accCards.forEach((card) => {
+      const head = card.querySelector(".acc-head");
+      head.addEventListener("click", () => toggleAcc(card));
+      head.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleAcc(card); } });
+    });
 
     // ---------- Easter egg ----------
     let easterClicks = 0;
