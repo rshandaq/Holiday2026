@@ -570,6 +570,23 @@
     .games h3 { margin: 8px 0 6px; font-size: 1.05rem; }
     .games p { margin: 0; font-size: 0.95rem; color: var(--muted); line-height: 1.5; }
 
+    /* What to expect */
+    .expect { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-top: 18px; }
+    .xbox {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 22px 20px;
+      text-align: center;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .xbox:hover { transform: translateY(-5px); border-color: var(--gold); }
+    .xbox .emoji { font-size: 2.2rem; }
+    .xbox h3 { font-family: var(--display); font-size: 1.15rem; margin: 10px 0 6px; color: #fff; line-height: 1.2; }
+    .xbox p { margin: 0; font-size: 0.95rem; color: var(--muted); line-height: 1.5; }
+    .xbox .red { color: #ff5a5a; }
+    .xbox .blue { color: #4da3ff; }
+
     /* RSVP form */
     form.rsvp { display: grid; gap: 18px; margin-top: 18px; }
     .field label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.95rem; }
@@ -747,6 +764,16 @@
         <h3>Leaderboard</h3>
         <ol id="boardList"></ol>
         <p class="board-note" id="boardNote" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="card" id="expect">
+      <span class="kicker">What to Expect</span>
+      <h2>Here's the plan</h2>
+      <div class="expect">
+        <div class="xbox"><div class="emoji">⚔️</div><h3>Two teams</h3><p>Team <strong class="red">Red</strong> vs. Team <strong class="blue">Blue</strong>. Pick a side and rep it.</p></div>
+        <div class="xbox"><div class="emoji">⏱️</div><h3>10 games</h3><p>10 Minute to Win It challenges. 60 seconds each, no mercy.</p></div>
+        <div class="xbox"><div class="emoji">🎁</div><h3>Mystery gift</h3><p>The winner takes home a mystery gift.</p></div>
       </div>
     </section>
 
