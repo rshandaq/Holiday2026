@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Welcome to 2027 · Minute to Win It</title>
-  <meta name="description" content="You're invited to a Minute to Win It party to ring in 2027.">
+  <title>Help us push in 2027 · Minute to Win It</title>
+  <meta name="description" content="You made the Habibi list! Come help us push in 2027 at a Minute to Win It party.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
@@ -699,6 +699,73 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
     }
+
+    /* ---------- Bright and playful theme ---------- */
+    :root {
+      --bg: #fff8ec; --ink: #1d1d3a; --muted: #5a5a78;
+      --coral: #e8453c; --gold: #ffd23f; --cyan: #0e9bc4; --lime: #5fc92f; --violet: #7a4de8;
+      --glass: #ffffff; --line: rgba(29, 29, 58, 0.18);
+    }
+    body::before {
+      background:
+        radial-gradient(40% 35% at 15% 20%, rgba(255, 210, 63, 0.35), transparent 70%),
+        radial-gradient(35% 30% at 85% 15%, rgba(232, 69, 60, 0.18), transparent 70%),
+        radial-gradient(45% 40% at 70% 90%, rgba(14, 155, 196, 0.2), transparent 70%),
+        radial-gradient(40% 35% at 8% 85%, rgba(122, 77, 232, 0.14), transparent 70%);
+    }
+    body::after {
+      background-image: radial-gradient(circle, #1d1d3a 1.3px, transparent 1.8px);
+      background-size: 28px 28px;
+      opacity: 0.07; animation: none;
+    }
+    .eyebrow { color: #fff; background: var(--coral); border: 2px solid var(--ink); letter-spacing: 0.16em; box-shadow: 3px 3px 0 var(--ink); }
+    .hero h1 { filter: none; }
+    .hero h1 span { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--ink); animation: none; }
+    .hero h1 .h1-l1 { font-size: 0.5em; line-height: 1.15; margin-bottom: 0.14em; }
+    .hero h1 .h1-l2 {
+      display: table; margin: 0 auto; background: var(--gold); padding: 0.02em 0.16em 0.07em;
+      border: 3px solid var(--ink); border-radius: 0.1em; box-shadow: 0.05em 0.05em 0 var(--ink); transform: rotate(-2deg);
+    }
+    .hero .sub { color: var(--coral); }
+    .hero .lede strong { color: var(--ink); }
+    .when .time { color: var(--coral); }
+    .countdown .unit { background: #fff; border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); backdrop-filter: none; }
+    section.card { background: #fff; border: 2px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); backdrop-filter: none; }
+    section.card h2 { color: var(--ink); }
+    .kicker { color: var(--coral); }
+    section.card[data-acc].open { border-color: var(--ink); box-shadow: 5px 5px 0 var(--gold), 5px 5px 0 2px var(--ink); }
+    .acc-chev { border: 2px solid var(--ink); color: var(--ink); background: var(--gold); }
+    .acc-head:hover .acc-chev, section.card.open .acc-chev { background: var(--coral); color: #fff; }
+    .pop-field {
+      border-color: var(--ink); background-color: #1d1d3a;
+      box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.4), 4px 4px 0 var(--ink);
+    }
+    .pop-idle { color: #cfc8f0; }
+    .tap-stats strong { color: var(--ink); }
+    .tap-stats #tapTime { color: var(--coral); }
+    .tap-msg { color: var(--coral); }
+    .pop-start, .btn { border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+    .pop-start:disabled { box-shadow: none; }
+    .btn:hover { box-shadow: 6px 6px 0 var(--ink); }
+    .pill-btn { border-color: var(--ink); color: var(--ink); }
+    .pill-btn:hover { background: var(--gold); color: var(--ink); }
+    .name-field input, .field input { background: #fff; border: 2px solid var(--ink); color: var(--ink); }
+    .name-field input:focus, .field input:focus { border-color: var(--coral); box-shadow: 3px 3px 0 var(--gold); }
+    .board h3 { color: var(--ink); }
+    .board li { background: #fff; border: 1.5px solid var(--line); }
+    .board li.me { background: #fff3b8; border-color: var(--ink); }
+    .board .sc { color: var(--coral); }
+    .xbox { background: var(--bg); border: 2px solid var(--ink); }
+    .xbox:hover { border-color: var(--coral); }
+    .xbox h3 { color: var(--ink); }
+    .xbox .red { color: #d62828; }
+    .xbox .blue { color: #1565c0; }
+    .choice span { background: #fff; border: 2px solid var(--ink); color: var(--ink); }
+    .choice:hover span { border-color: var(--coral); }
+    .choice input:checked + span.yes { border-color: var(--ink); background: #c9f2b0; color: var(--ink); }
+    .choice input:checked + span.no { border-color: var(--ink); background: #ffd0d9; color: var(--ink); }
+    .error { color: #d62828; }
+    .thanks .big { color: var(--ink); }
   </style>
 </head>
 <body>
@@ -728,7 +795,7 @@
   <div id="intro" aria-hidden="true">
     <div class="intro-bg" id="introBg"><div class="skip">Tap anywhere to skip</div></div>
     <div class="stage" id="stage">
-      <div class="label-pos"><div class="welcome-label" id="welcomeLabel">Welcome to</div></div>
+      <div class="label-pos"><div class="welcome-label" id="welcomeLabel">Help us push in</div></div>
       <div class="reels" id="reels">
         <div class="reel reel-month" id="reelMonth"><div class="strip" id="monthStrip"></div></div>
         <div class="year-col" id="yearCol">
@@ -743,12 +810,12 @@
 
   <header class="hero" id="top">
     <div class="wrap">
-      <span class="eyebrow">You're Invited</span>
-      <h1><span class="h1-l1">Welcome to</span><span class="h1-l2">2027</span></h1>
+      <span class="eyebrow">You made the Habibi list</span>
+      <h1><span class="h1-l1">Help us push in</span><span class="h1-l2">2027</span></h1>
       <p class="sub">A Minute to Win It Party</p>
       <p class="lede">
         <strong>1 minute. Silly challenges. 0 chill.</strong><br>
-        Come ring in the new year with us and see if you have what it takes to win it.
+        Come help us shove 2027 in and see if you've got what it takes to win it.
       </p>
       <div class="when">
         <span class="time" id="heroTime"></span>
