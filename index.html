@@ -127,7 +127,7 @@
       -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.08) 10%, rgba(0,0,0,.30) 30%, #000 42%, #000 58%, rgba(0,0,0,.30) 70%, rgba(0,0,0,.08) 90%, transparent 100%);
       mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.08) 10%, rgba(0,0,0,.30) 30%, #000 42%, #000 58%, rgba(0,0,0,.30) 70%, rgba(0,0,0,.08) 90%, transparent 100%);
     }
-    .reel-month { text-align: right; }
+    .reel-month { text-align: right; font-size: 0.72em; }   /* event names are longer, so a bit smaller */
     .reel-year { text-align: left; font-size: 1.3em; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.08) 10%, rgba(0,0,0,.30) 30%, #000 42%, #000 100%); mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.08) 10%, rgba(0,0,0,.30) 30%, #000 42%, #000 100%); }   /* the year is a little bigger than the months; rows below stay visible for the worker */
     .year-col { position: relative; }
     #pusher { position: absolute; left: 50%; top: 50%; overflow: visible; pointer-events: none; z-index: 3; }
@@ -1060,12 +1060,13 @@
       count: document.querySelector(".hero .countdown"),
       rest: document.querySelector("main")
     };
-    // EDIT ME: what spins by on the left, oldest first (Jan to Dec). Keep each under about 11 letters. The last one is where the reel lands.
-    const MONTHS = ["Maduro Raid", "Super Bowl", "Iran War", "Oscars", "Artemis II", "Eurovision", "SpaceX IPO", "Knicks Win", "World Cup", "iPhone Duo", "Emmys", "Nobel Prize", "Blue Wave", "Wrapped"];
+    // EDIT ME: what spins by on the left, oldest first (Jan to Dec). Keep each under about 18 letters. The last one is where the reel lands.
+    const MONTHS = ["Maduro Raid", "ICE Out Protests", "Fall-Off Drops", "Bad Bunny Halftime", "Iran War", "Artemis Moon Loop", "Drake Drops Iceman", "Musk Trillionaire", "Knicks Win Title", "Nolan's Odyssey", "World Cup Final", "Apple iPhone Duo", "Blue Wave", "Spotify Wrapped"];
     const LAST = MONTHS.length - 1;
 
     const GAP = 0.3;            // em between the month reel and the year reel
     const YEAR_SCALE = 1.3;     // the year reel is a little bigger than the months
+    const MONTH_SCALE = 0.72;   // the event reel is smaller than the stage text
     const CENTER_ROW = 2;       // reels show 5 rows; the highlighted row is the 3rd
     const SPIN = 3650;          // how long the events scroll by (ms)
     const S = 250 + SPIN;       // the worker arrives as the reel lands
@@ -1105,7 +1106,7 @@
       probe.remove();
     }
     function fit() {
-      const total = monthEm + GAP + yearEm * YEAR_SCALE;
+      const total = monthEm * MONTH_SCALE + GAP + yearEm * YEAR_SCALE;
       emPx = Math.min(104, (innerWidth * 0.9) / total, innerHeight * 0.1);   // keeps the worker's feet on screen
       stage.style.fontSize = emPx + "px";
       reelYear.style.width = yearEm + "em";
@@ -1353,7 +1354,7 @@
         mp = LAST + 3.5 * easeIO(ep);
         mv = (3.5 * easeIOd(ep)) / 1.2;
       }
-      setReel(monthStrip, mp, mv, emPx);
+      setReel(monthStrip, mp, mv, emPx * MONTH_SCALE);
       reelMonth.style.opacity = 1 - clamp01((r - 2900) / 700);
 
       // 2027 waits below, gets shoved up a bit at a time, then heaved into the middle.
