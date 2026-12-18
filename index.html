@@ -714,7 +714,6 @@
     }
     .hero .sub { color: var(--coral); font-size: min(2.4rem, 5vw); white-space: nowrap; letter-spacing: 0; line-height: 1.1; text-wrap: balance; margin-top: 22px; }
     .hero .lede strong { color: var(--ink); }
-    .when .time { color: var(--coral); }
     section.card { background: #fff; border: 2px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); backdrop-filter: none; }
     section.card h2 { color: var(--ink); }
     .kicker { color: var(--coral); }
@@ -774,7 +773,7 @@
       text-wrap: balance; max-width: 92%; color: var(--ink); background: var(--gold); border: 3px solid var(--ink);
       border-radius: 18px; padding: 14px 24px; box-shadow: 5px 5px 0 var(--ink); transform: rotate(1deg);
     }
-    .when .time { font-size: clamp(1.6rem, 5.4vw, 2.4rem); }
+    .when .date #heroDate, .when .date #heroTime { display: block; }
 
     /* ---------- What to Expect: stickers with little animated people ---------- */
     .xp-list { display: grid; grid-auto-rows: 1fr; gap: 22px; margin-top: 18px; }
@@ -1025,8 +1024,7 @@
       <h1><span class="h1-l1">Come put 2026 to bed and say hello to</span><span class="h1-l2">2027</span></h1>
       <p class="sub">A Minute to Win It Game Night</p>
       <div class="when">
-        <span class="time" id="heroTime"></span>
-        <span class="date" id="heroDate"></span>
+        <span class="date"><span id="heroDate"></span><span id="heroTime"></span></span>
       </div>
     </div>
   </header>
