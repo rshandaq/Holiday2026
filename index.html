@@ -558,6 +558,13 @@
     .board .rk { font-family: var(--display); color: var(--muted); text-align: center; }
     .board .nm { font-weight: 600; overflow-wrap: anywhere; }
     .board .sc { font-family: var(--display); color: var(--lime); font-size: 1.2rem; }
+    .board-toggle {
+      display: block; margin: 12px auto 0; padding: 9px 18px; border-radius: 999px; cursor: pointer;
+      font: inherit; font-weight: 700; font-size: 0.9rem; color: var(--ink); background: #fff;
+      border: 2px solid var(--ink); box-shadow: 2px 2px 0 var(--ink);
+    }
+    .board-toggle[hidden] { display: none; }
+    .board-toggle:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink); }
     .board-note { text-align: center; color: var(--muted); font-size: 0.9rem; margin: 12px 0 0; }
 
     /* Games */
@@ -876,6 +883,7 @@
       <div class="board" id="board" hidden>
         <h3>Leaderboard</h3>
         <ol id="boardList"></ol>
+        <button class="board-toggle" id="boardToggle" type="button" hidden aria-expanded="false"></button>
         <p class="board-note" id="boardNote" aria-live="polite"></p>
       </div>
     </div></div>
@@ -1537,6 +1545,11 @@
       return h;
     };
     let lbRows = [];
+    let boardOpen = false;
+    const boardToggle = document.getElementById("boardToggle");
+    // Preview with sample scores: add ?mock=1 to the page address. Nothing is sent anywhere in this mode.
+    const MOCK = /[?&]mock\b/.test(location.search);
+    const MOCK_ROWS = [["Maya", 47], ["Omar", 44], ["Leila", 41], ["Sam", 38], ["Dina", 35], ["Karim", 33], ["Noor", 29], ["Zaid", 24], ["Hana", 21], ["Tariq", 17], ["Yara", 12]];
 
     function readJSON(key) { try { return JSON.parse(localStorage.getItem(key) || "{}") || {}; } catch (e) { return {}; } }
     function writeJSON(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
@@ -1554,18 +1567,25 @@
         li.append(rk, nm, sc);
         boardList.appendChild(li);
       };
-      lbRows.slice(0, 10).forEach((row, i) => addRow(row, i, me && nameKey(row.name) === me));
+      const shown = boardOpen ? 10 : 3;   // top 3 by default, the full top 10 when expanded
+      lbRows.slice(0, shown).forEach((row, i) => addRow(row, i, me && nameKey(row.name) === me));
       const myIndex = me ? lbRows.findIndex((r) => nameKey(r.name) === me) : -1;
-      if (myIndex >= 10) {
+      if (myIndex >= shown) {
         const gap = document.createElement("li"); gap.className = "gap"; gap.textContent = "...";
         boardList.appendChild(gap);
         addRow(lbRows[myIndex], myIndex, true);
       }
+      boardToggle.hidden = lbRows.length <= 3;
+      boardToggle.setAttribute("aria-expanded", boardOpen ? "true" : "false");
+      boardToggle.textContent = boardOpen ? "Show top 3" : "See the full board (" + Math.min(lbRows.length, 10) + ")";
       boardNote.textContent = lbRows.length ? "" : "No scores yet. Be the first on the board!";
     }
 
+    boardToggle.addEventListener("click", () => { boardOpen = !boardOpen; renderBoard(); });
+
     async function loadBoard() {
       if (!lbOn) return;
+      if (MOCK) { lbRows = MOCK_ROWS.map((r) => ({ name: r[0], score: r[1] })); renderBoard(); return; }
       try {
         const res = await fetch(lbBase + "/rest/v1/scores?select=name,score&order=score.desc,created_at.asc&limit=500", { headers: lbHeaders() });
         if (!res.ok) throw new Error("status " + res.status);
@@ -1597,6 +1617,14 @@
     async function submitScore(name, score, baseMsg) {
       const posted = readJSON("popPosted");
       const key = nameKey(name);
+      if (MOCK) {   // preview mode: add the score to the sample board only
+        const at = MOCK_ROWS.findIndex((r) => nameKey(r[0]) === key);
+        if (at >= 0) { if (score > MOCK_ROWS[at][1]) MOCK_ROWS[at][1] = score; } else MOCK_ROWS.push([name, score]);
+        MOCK_ROWS.sort((a, b) => b[1] - a[1]);
+        await loadBoard();
+        tapMsg.textContent = baseMsg + " (Preview mode, score not saved.) Play again!";
+        return;
+      }
       if (score <= (posted[key] || 0)) { tapMsg.textContent = baseMsg + " Your best on the board is " + (posted[key] || 0) + ". Play again!"; return; }
       tapMsg.textContent = baseMsg + " Posting your score...";
       try {
