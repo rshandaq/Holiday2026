@@ -170,6 +170,7 @@
       color: var(--cyan);
       opacity: 0;
     }
+    @media (max-width: 700px) { .skip { display: none; } }
     .skip {
       position: absolute;
       bottom: 6vh;
@@ -1068,14 +1069,14 @@
       rest: document.querySelector("main")
     };
     // EDIT ME: what spins by on the left, oldest first (Jan to Dec). Long ones wrap onto two lines. The last one is where the reel lands.
-    const MONTHS = ["Maduro Raid", "ICE Out Protests", "Fall-Off Drops", "Bad Bunny Halftime", "Sports Betting Everywhere", "Iran War", "Punch the Monkey", "Artemis Moon Loop", "Iceman", "Data Centers Everywhere", "Knicks Win It", "The Odyssey", "World Cup", "Messi Retires", "Foldable iPhone", "You Can See Everything", "Olivia Dean Obsession", "Brewers Win It All", "Jensen's First Affair", "Jensen's Second Affair", "Jensen's Third Affair", "Nvidia Tanks", "Blue Wave", "New James Bond", "Where's Kendrick?", "Anthropic Goes Public", "GTA 6 Drops", "Drake In Your Wrapped", "Still No Green Card"];
+    const MONTHS = ["Maduro Raid", "ICE Out Protests", "Fall-Off Drops", "Bad Bunny Halftime", "Sports Betting Everywhere", "Iran War", "Punch the Monkey", "Artemis Moon Loop", "Iceman", "Data Centers Everywhere", "Knicks Win It", "The Odyssey", "World Cup", "Messi Retires", "We Got a Foldable iPhone", "You Can See Everything", "Olivia Dean Obsession", "Brewers Win It All", "Jensen's First Affair", "Jensen's Second Affair", "Jensen's Third Affair", "Nvidia Tanks", "Blue Wave", "New James Bond", "Where's Kendrick?", "Anthropic Goes Public", "GTA 6 Drops", "Drake In Your Wrapped", "Still No Green Card"];
     const LAST = MONTHS.length - 1;
 
     const GAP = 0.3;            // em between the month reel and the year reel
     const YEAR_SCALE = 1.45;    // the year reel is a little bigger than the months
     const MONTH_SCALE = 0.72;   // the event reel is smaller than the stage text
     const MONTH_ROW = 1.3;      // row height of the event reel (long names wrap onto two lines)
-    const isLong = (txt) => txt.length > 24;   // long names are set smaller and wrap onto two lines
+    const isLong = (txt) => txt.length > 25;   // long names are set smaller and wrap onto two lines
     const CENTER_ROW = 2;       // reels show 5 rows; the highlighted row is the 3rd
     const SPIN = 12920;          // how long the events scroll by (ms)
     const S = 250 + SPIN;       // the worker arrives as the reel lands
