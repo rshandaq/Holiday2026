@@ -812,11 +812,11 @@
 
     /* 01 teams */
     .xp-teams { background: linear-gradient(100deg, #ffd9d4 0 50%, #cfe6ff 50% 100%); }
-    .vs-stage { position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 6px; height: 122px; max-width: 460px; margin: 0 auto; padding: 0 2px; border-bottom: 3px solid var(--ink); }
+    .vs-stage { position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; height: 122px; max-width: 460px; margin: 0 auto; padding: 0 2px; border-bottom: 3px solid var(--ink); }
     .crowd { display: flex; align-items: flex-end; flex: 1 1 0; min-width: 0; }
     .crowd.red { justify-content: flex-start; --team: #e8453c; }
     .crowd.blue { justify-content: flex-end; --team: #2a7de1; }
-    .crowd .fg { width: clamp(22px, 6.6vw, 32px); height: auto; aspect-ratio: 40 / 64; margin: 0 -1px -3px; overflow: visible; flex: none; transform-origin: 50% 100%; }
+    .crowd .fg { width: clamp(19px, 5.4vw, 32px); height: auto; aspect-ratio: 40 / 64; margin: 0 -1px -3px; overflow: visible; flex: none; transform-origin: 50% 100%; }
     .fg .ink { stroke: var(--ink); fill: none; stroke-linecap: round; }
     .fg .tm { stroke: var(--team); fill: none; stroke-linecap: round; }
     .fg .arm.l { transform-origin: 14px 29px; }
@@ -828,7 +828,7 @@
     .fg, .fg .up, .fg .arm, .fg .leg { animation-delay: var(--d, 0s); animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
 
     /* push-ups: plank at an angle, body dips, arms follow */
-    .p-pushup { margin-left: 22px !important; margin-right: 18px !important; animation-name: puBody; animation-duration: 1.3s; }
+    .p-pushup { margin-left: clamp(4px, 1.6vw, 22px) !important; margin-right: clamp(6px, 2.6vw, 18px) !important; animation-name: puBody; animation-duration: 1.3s; }
     .p-pushup .arm.l { animation-name: puL; animation-duration: 1.3s; } .p-pushup .arm.r { animation-name: puR; animation-duration: 1.3s; }
     @keyframes puBody { 0%, 100% { transform: rotate(58deg); } 50% { transform: rotate(76deg); } }
     @keyframes puL { 0%, 100% { transform: rotate(153deg); } 50% { transform: rotate(135deg); } }
@@ -1145,7 +1145,7 @@
             </svg>
           </div>
           <h3 class="xp-title">One lucky winner</h3>
-          <p>Members of the winning team then compete against each other in one final challenge. Only one person goes home with a mystery gift.</p>
+          <p>Members of the winning team then face off against each other in one final challenge. Only one person goes home with a mystery gift.</p>
         </article>
 
       </div>
