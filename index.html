@@ -967,9 +967,6 @@
 
   </main>
 
-  <footer>
-    <p>Made with glitter and a countdown. Psst, click <button class="easter" id="easter" type="button">2027</button> for a surprise.</p>
-  </footer>
 
   <script>
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1509,13 +1506,6 @@
       const head = card.querySelector(".acc-head");
       head.addEventListener("click", () => toggleAcc(card));
       head.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleAcc(card); } });
-    });
-
-    // ---------- Easter egg ----------
-    let easterClicks = 0;
-    document.getElementById("easter").addEventListener("click", () => {
-      easterClicks++;
-      if (easterClicks >= 3) { fireworks(8); easterClicks = 0; }
     });
 
     // ---------- Warm-up tap challenge + public leaderboard ----------
