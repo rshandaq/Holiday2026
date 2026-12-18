@@ -16,3 +16,10 @@ Open `index.html` and change the values in the `PARTY` block near the top of the
 
 ## RSVPs
 By default, RSVPs are saved only in the browser that submitted them. To receive responses, set `rsvpEndpoint` in the `PARTY` block to a form or backend URL that accepts JSON POST requests.
+
+## Tap game leaderboard (Supabase)
+1. Create a free project at https://supabase.com.
+2. In **SQL Editor**, run the contents of `supabase-setup.sql`.
+3. In **Project Settings -> API**, copy the **Project URL** and the **anon public** key.
+4. Paste both into `PARTY.leaderboard` in `index.html`. The anon key is meant to be public; the table's rules only let guests read scores and add scores within limits.
+5. To remove a bad score, open **Table Editor -> scores** in Supabase and delete the row.
