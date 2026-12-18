@@ -502,6 +502,7 @@
       .tap-stats strong { font-size: 1.6rem; }
     }
     .tap-msg { min-height: 1.4em; font-weight: 600; color: var(--gold); margin: 0; }
+    .tap-msg:empty { display: none; }
     .pill-btn {
       font-family: var(--display);
       font-size: 0.95rem;
@@ -870,7 +871,7 @@
         <div class="pop-field" id="popField" role="application" aria-label="Pop the targets game">
           <div class="pop-idle" id="popIdle">Press START to play</div>
         </div>
-        <p class="tap-msg" id="tapMsg" aria-live="polite">Hit START, then pop the circles and dodge 💣</p>
+        <p class="tap-msg" id="tapMsg" aria-live="polite"></p>
       </div>
       <div class="board" id="board" hidden>
         <h3>Leaderboard</h3>
