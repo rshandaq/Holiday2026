@@ -795,11 +795,11 @@
     .when .time { font-size: clamp(1.6rem, 5.4vw, 2.4rem); }
 
     /* ---------- What to Expect: stickers with little animated people ---------- */
-    .xp-list { display: grid; gap: 22px; margin-top: 18px; }
+    .xp-list { display: grid; grid-auto-rows: 1fr; gap: 22px; margin-top: 18px; }
     .xp {
       position: relative; overflow: hidden; text-align: center;
       border: 3px solid var(--ink); border-radius: 26px; box-shadow: 6px 6px 0 var(--ink);
-      padding: 44px 20px 24px;
+      padding: 44px 20px 24px; display: flex; flex-direction: column; justify-content: center;
     }
     .xp-tag {
       position: absolute; top: 0; left: 0; padding: 7px 16px 7px 14px;
@@ -951,53 +951,34 @@
     @keyframes pipOn { 0%, 3% { background: #fff; transform: scale(1); } 7% { transform: scale(1.35); } 11%, 82% { background: var(--c); transform: scale(1); } 92%, 100% { background: #fff; } }
 
     /* 03 prize */
-    .xp-gift { background: linear-gradient(165deg, #8f62f2 0%, #6a3ddb 100%); }
-    .xp-gift .xp-title { color: #fff; text-shadow: 2px 2px 0 var(--ink); }
-    .xp.xp-gift p { color: #fff; opacity: 1; }
+    .xp-gift { background: #fff; }
     .xp-gift::before {
-      content: ""; position: absolute; left: 50%; top: 80px; width: 520px; height: 520px; margin: -260px 0 0 -260px; pointer-events: none; opacity: 0.55;
-      background: repeating-conic-gradient(from 0deg, rgba(255, 255, 255, 0.55) 0 10deg, transparent 10deg 20deg);
-      -webkit-mask-image: radial-gradient(circle, #000 0 28%, transparent 68%); mask-image: radial-gradient(circle, #000 0 28%, transparent 68%);
-      animation: rays 30s linear infinite;
+      content: ""; position: absolute; left: 50%; top: 96px; width: 460px; height: 460px; margin: -230px 0 0 -230px; pointer-events: none;
+      background: repeating-conic-gradient(from 0deg, rgba(232, 69, 60, 0.11) 0 10deg, transparent 10deg 20deg);
+      -webkit-mask-image: radial-gradient(circle, #000 0 26%, transparent 66%); mask-image: radial-gradient(circle, #000 0 26%, transparent 66%);
+      animation: rays 40s linear infinite;
     }
     @keyframes rays { to { transform: rotate(360deg); } }
     .xp-gift > * { position: relative; }
     .xp-gift > .xp-tag { position: absolute; }
-    .xp-gift { padding-top: 84px; }
-    .gift-wrap { position: relative; width: 200px; height: 190px; margin: 4px auto -2px; }
+    .gift-wrap { position: relative; width: 170px; height: 150px; margin: 0 auto; }
     .gift { position: absolute; inset: 0; overflow: visible; }
-    .gift-q { font-family: var(--display); font-size: 34px; fill: #fff; stroke: var(--ink); stroke-width: 2.5px; paint-order: stroke fill; }
-    .gift-q2 { font-family: var(--display); font-size: 58px; fill: #fff; stroke: var(--ink); stroke-width: 5px; paint-order: stroke fill; opacity: 0; transform-box: fill-box; transform-origin: 50% 100%; animation: qPop 4.6s ease-in-out infinite; }
-    .gift-all, .gift-lid, .gift-glow, .gift-beam, .pt, .gift-shadow { transform-box: fill-box; }
-    .gift-all { transform-origin: 50% 100%; animation: boxAct 4.6s ease-in-out infinite; }
-    .gift-lid { transform-origin: 15% 100%; animation: lidAct 4.6s cubic-bezier(.3, 1.4, .5, 1) infinite; }
-    .gift-glow { transform-origin: 50% 50%; opacity: 0; animation: glowAct 4.6s ease-in-out infinite; }
-    .gift-beam { transform-origin: 50% 100%; opacity: 0; animation: beamAct 4.6s ease-in-out infinite; }
-    .gift-shadow { transform-origin: 50% 50%; animation: shadowAct 4.6s ease-in-out infinite; }
-    .pt { opacity: 0; transform-origin: 50% 50%; animation: burst 4.6s ease-out infinite; }
-    .pt.p1 { --x: -78px; --y: -92px; } .pt.p2 { --x: 80px; --y: -100px; animation-delay: .04s; } .pt.p3 { --x: -58px; --y: -128px; animation-delay: .08s; }
-    .pt.p4 { --x: 60px; --y: -132px; animation-delay: .02s; } .pt.p5 { --x: 0px; --y: -150px; animation-delay: .06s; } .pt.p6 { --x: 100px; --y: -60px; animation-delay: .1s; }
-    /* 4.6s loop: idle bob, wiggle, lid pops, light + confetti burst, ? floats up, lid slams shut */
-    @keyframes boxAct {
-      0% { transform: translateY(0) rotate(0) scale(1, 1); } 12% { transform: translateY(-6px) rotate(0) scale(1, 1); } 24% { transform: translateY(0) rotate(0) scale(1, 1); }
-      30% { transform: translateY(0) rotate(-5deg); } 33% { transform: rotate(5deg); } 36% { transform: rotate(-6deg); } 39% { transform: rotate(6deg); } 42% { transform: rotate(-4deg); } 45% { transform: rotate(3deg); } 47% { transform: rotate(0) scale(1, 1); }
-      50% { transform: rotate(0) scale(1.08, 0.9); } 56% { transform: translateY(-10px) scale(0.97, 1.05); } 64%, 80% { transform: translateY(0) scale(1, 1); } 90% { transform: translateY(0) scale(1, 1); } 92% { transform: scale(1.06, 0.92); } 96%, 100% { transform: translateY(0) rotate(0) scale(1, 1); }
-    }
-    @keyframes lidAct {
-      0%, 49% { transform: translate(0, 0) rotate(0); } 58% { transform: translate(-14px, -46px) rotate(-28deg); } 66%, 80% { transform: translate(-20px, -42px) rotate(-24deg); }
-      90% { transform: translate(-6px, -14px) rotate(-6deg); } 92%, 100% { transform: translate(0, 0) rotate(0); }
-    }
-    @keyframes glowAct { 0%, 49% { opacity: 0; transform: scale(0.3); } 56% { opacity: 1; transform: scale(1.15); } 70%, 80% { opacity: 0.85; transform: scale(1); } 90%, 100% { opacity: 0; transform: scale(0.4); } }
-    @keyframes beamAct { 0%, 49% { opacity: 0; transform: scaleY(0.2); } 57% { opacity: 1; transform: scaleY(1); } 74%, 80% { opacity: 0.65; transform: scaleY(0.94); } 88%, 100% { opacity: 0; transform: scaleY(0.4); } }
-    @keyframes qPop {
-      0%, 50% { opacity: 0; transform: translateY(36px) scale(0.2); } 62% { opacity: 1; transform: translateY(-66px) scale(1.2) rotate(-6deg); } 68% { transform: translateY(-58px) scale(1) rotate(4deg); }
-      74% { transform: translateY(-66px) scale(1.04) rotate(-3deg); } 80% { opacity: 1; transform: translateY(-60px) scale(1) rotate(3deg); } 88%, 100% { opacity: 0; transform: translateY(10px) scale(0.4); }
-    }
-    @keyframes burst { 0%, 50% { opacity: 0; transform: translate(0, 0) scale(0.2) rotate(0); } 54% { opacity: 1; } 70% { opacity: 1; transform: translate(var(--x), var(--y)) scale(1) rotate(140deg); } 84%, 100% { opacity: 0; transform: translate(calc(var(--x) * 1.12), calc(var(--y) * 1.12 + 26px)) scale(0.6) rotate(220deg); } }
-    @keyframes shadowAct { 0%, 100% { transform: scale(1); opacity: 0.22; } 12% { transform: scale(0.88); opacity: 0.15; } 24% { transform: scale(1); } 56% { transform: scale(0.8); opacity: 0.12; } 66% { transform: scale(1); opacity: 0.22; } }
+    .gift-q { font-family: var(--display); font-size: 26px; fill: #e8453c; }
+    .gift-all, .gift-bow, .gift-badge, .gift-shadow, .tw { transform-box: fill-box; }
+    .gift-all { transform-origin: 50% 100%; animation: giftBob 2.8s ease-in-out infinite; }
+    .gift-bow { transform-origin: 50% 90%; animation: bowWiggle 2.8s ease-in-out infinite; }
+    .gift-badge { transform-origin: 50% 50%; animation: badgePulse 2.8s ease-in-out infinite; }
+    .gift-shadow { transform-origin: 50% 50%; animation: shadowBob 2.8s ease-in-out infinite; }
+    .tw { transform-origin: 50% 50%; animation: twinkle2 2s ease-in-out infinite; }
+    .tw2 { animation-delay: .5s; } .tw3 { animation-delay: 1s; } .tw4 { animation-delay: 1.4s; }
+    @keyframes giftBob { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-7px) rotate(1.5deg); } }
+    @keyframes bowWiggle { 0%, 100% { transform: rotate(-3deg) scale(1); } 50% { transform: rotate(3deg) scale(1.05); } }
+    @keyframes badgePulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+    @keyframes shadowBob { 0%, 100% { transform: scale(1); opacity: 0.2; } 50% { transform: scale(0.86); opacity: 0.13; } }
+    @keyframes twinkle2 { 0%, 100% { transform: scale(0.35) rotate(0); opacity: 0.35; } 50% { transform: scale(1) rotate(45deg); opacity: 1; } }
 
     @media (prefers-reduced-motion: reduce) {
-      .fg, .fg .up, .fg .arm, .fg .leg, .vs-badge, .clock .ring-fg, .pips i, .xp-gift::before, .gift-all, .gift-lid, .gift-q2, .gift-beam, .gift-glow, .pt, .gift-shadow { animation: none !important; }
+      .fg, .fg .up, .fg .arm, .fg .leg, .vs-badge, .clock .ring-fg, .pips i, .xp-gift::before, .gift-all, .gift-bow, .gift-badge, .gift-shadow, .tw { animation: none !important; }
       .pips i { background: var(--c); }
     }
 
@@ -1109,41 +1090,35 @@
         <article class="xp xp-gift">
           <span class="xp-tag">03 &middot; Mystery prize</span>
           <div class="gift-wrap" aria-hidden="true">
-            <svg class="gift" viewBox="0 0 200 190" width="200" height="190">
+            <svg class="gift" viewBox="0 0 170 150" width="170" height="150">
               <defs>
-                <radialGradient id="gGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="0.45" stop-color="#efe4ff" stop-opacity="0.75"/><stop offset="1" stop-color="#b79bff" stop-opacity="0"/></radialGradient>
-                <linearGradient id="gBeam" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0.95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-                <linearGradient id="gBody" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#f25a4d"/><stop offset="0.55" stop-color="#e8453c"/><stop offset="1" stop-color="#c8312a"/></linearGradient>
+                <linearGradient id="gPaper" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#f4655a"/><stop offset="0.6" stop-color="#e8453c"/><stop offset="1" stop-color="#cc352e"/></linearGradient>
+                <linearGradient id="gRib" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#ffe27a"/><stop offset="0.5" stop-color="#ffd23f"/><stop offset="1" stop-color="#f0b823"/></linearGradient>
               </defs>
-              <ellipse class="gift-shadow" cx="100" cy="176" rx="52" ry="8" fill="#1d1d3a" opacity="0.22"/>
-              <g class="gift-fx">
-                <circle class="gift-glow" cx="100" cy="96" r="70" fill="url(#gGlow)"/>
-                <polygon class="gift-beam" points="100,100 38,-20 162,-20" fill="url(#gBeam)"/>
-                <g transform="translate(100 96)"><g class="pt p1"><polygon points="0,-9 3,-3 9,0 3,3 0,9 -3,3 -9,0 -3,-3" fill="#fff" stroke="#1d1d3a" stroke-width="2" stroke-linejoin="round"/></g>
-                <g class="pt p2"><polygon points="0,-7 2.5,-2.5 7,0 2.5,2.5 0,7 -2.5,2.5 -7,0 -2.5,-2.5" fill="#fff" stroke="#1d1d3a" stroke-width="2" stroke-linejoin="round"/></g>
-                <g class="pt p3"><circle r="4.5" fill="#2a7de1" stroke="#1d1d3a" stroke-width="2"/></g>
-                <g class="pt p4"><circle r="4.5" fill="#e8453c" stroke="#1d1d3a" stroke-width="2"/></g>
-                <g class="pt p5"><polygon points="0,-8 2.8,-2.8 8,0 2.8,2.8 0,8 -2.8,2.8 -8,0 -2.8,-2.8" fill="#fff" stroke="#1d1d3a" stroke-width="2" stroke-linejoin="round"/></g>
-                <g class="pt p6"><rect x="-4" y="-4" width="8" height="8" rx="1.5" fill="#fff" stroke="#1d1d3a" stroke-width="2" transform="rotate(20)"/></g></g>
-              </g>
+              <ellipse class="gift-shadow" cx="85" cy="142" rx="54" ry="7" fill="#1d1d3a" opacity="0.2"/>
               <g class="gift-all">
-                <rect x="40" y="96" width="120" height="76" rx="9" fill="url(#gBody)" stroke="#1d1d3a" stroke-width="4"/>
-                <rect x="44" y="98" width="9" height="70" rx="4" fill="#fff" opacity="0.22"/>
-                <rect x="44" y="96" width="112" height="14" fill="#7a1f2b"/>
-                <rect x="40" y="96" width="120" height="14" rx="4" fill="none"/>
-                <rect x="91" y="96" width="18" height="76" fill="#fff" stroke="#1d1d3a" stroke-width="4"/>
-                <text class="gift-q" x="66" y="152" text-anchor="middle">?</text>
-                <text class="gift-q" x="134" y="152" text-anchor="middle">?</text>
-                <g class="gift-lid">
-                  <rect x="32" y="72" width="136" height="30" rx="9" fill="#ff6b5e" stroke="#1d1d3a" stroke-width="4"/>
-                  <rect x="36" y="75" width="128" height="7" rx="3.5" fill="#fff" opacity="0.28"/>
-                  <rect x="91" y="72" width="18" height="30" fill="#fff" stroke="#1d1d3a" stroke-width="4"/>
-                  <path d="M100 72 C74 74 52 62 60 46 C68 32 94 46 100 72 Z" fill="#fff" stroke="#1d1d3a" stroke-width="4" stroke-linejoin="round"/>
-                  <path d="M100 72 C126 74 148 62 140 46 C132 32 106 46 100 72 Z" fill="#fff" stroke="#1d1d3a" stroke-width="4" stroke-linejoin="round"/>
-                  <circle cx="100" cy="70" r="7" fill="#ffd23f" stroke="#1d1d3a" stroke-width="3.5"/>
+                <rect x="30" y="68" width="110" height="70" rx="9" fill="url(#gPaper)" stroke="#1d1d3a" stroke-width="4"/>
+                <rect x="34" y="72" width="8" height="62" rx="4" fill="#fff" opacity="0.2"/>
+                <g fill="#fff" opacity="0.32"><circle cx="48" cy="92" r="3.2"/><circle cx="56" cy="118" r="3.2"/><circle cx="46" cy="126" r="2.4"/><circle cx="120" cy="86" r="3.2"/><circle cx="126" cy="112" r="3.2"/><circle cx="116" cy="128" r="2.4"/></g>
+                <rect x="75" y="68" width="20" height="70" fill="url(#gRib)" stroke="#1d1d3a" stroke-width="4"/>
+                <rect x="24" y="48" width="122" height="28" rx="9" fill="#f4655a" stroke="#1d1d3a" stroke-width="4"/>
+                <rect x="30" y="52" width="110" height="7" rx="3.5" fill="#fff" opacity="0.28"/>
+                <rect x="75" y="48" width="20" height="28" fill="url(#gRib)" stroke="#1d1d3a" stroke-width="4"/>
+                <g class="gift-bow">
+                  <path d="M85 48 C62 52 40 40 48 24 C56 10 80 24 85 48 Z" fill="url(#gRib)" stroke="#1d1d3a" stroke-width="4" stroke-linejoin="round"/>
+                  <path d="M85 48 C108 52 130 40 122 24 C114 10 90 24 85 48 Z" fill="url(#gRib)" stroke="#1d1d3a" stroke-width="4" stroke-linejoin="round"/>
+                  <path d="M80 50 L68 70 L78 66 Z M90 50 L102 70 L92 66 Z" fill="#ffd23f" stroke="#1d1d3a" stroke-width="3.5" stroke-linejoin="round"/>
+                  <circle cx="85" cy="46" r="9" fill="url(#gRib)" stroke="#1d1d3a" stroke-width="4"/>
                 </g>
-                <text class="gift-q2" x="100" y="46" text-anchor="middle">?</text>
+                <g class="gift-badge">
+                  <circle cx="85" cy="106" r="19" fill="#fff" stroke="#1d1d3a" stroke-width="4"/>
+                  <text x="85" y="115" text-anchor="middle" class="gift-q">?</text>
+                </g>
               </g>
+              <g class="tw tw1"><polygon points="0,-9 3,-3 9,0 3,3 0,9 -3,3 -9,0 -3,-3" transform="translate(18 46)" fill="#ffd23f" stroke="#1d1d3a" stroke-width="2.5" stroke-linejoin="round"/></g>
+              <g class="tw tw2"><polygon points="0,-7 2.5,-2.5 7,0 2.5,2.5 0,7 -2.5,2.5 -7,0 -2.5,-2.5" transform="translate(156 40)" fill="#fff" stroke="#1d1d3a" stroke-width="2.5" stroke-linejoin="round"/></g>
+              <g class="tw tw3"><polygon points="0,-8 2.8,-2.8 8,0 2.8,2.8 0,8 -2.8,2.8 -8,0 -2.8,-2.8" transform="translate(150 100)" fill="#2a7de1" stroke="#1d1d3a" stroke-width="2.5" stroke-linejoin="round"/></g>
+              <g class="tw tw4"><polygon points="0,-6 2.2,-2.2 6,0 2.2,2.2 0,6 -2.2,2.2 -6,0 -2.2,-2.2" transform="translate(14 104)" fill="#e8453c" stroke="#1d1d3a" stroke-width="2.5" stroke-linejoin="round"/></g>
             </svg>
           </div>
           <h3 class="xp-title">One lucky winner</h3>
