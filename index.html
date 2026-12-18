@@ -1369,7 +1369,7 @@
       rest: document.querySelector("main")
     };
     // EDIT ME: what spins by on the left, oldest first (Jan to Dec). Long ones wrap onto two lines. The last one is where the reel lands.
-    const MONTHS = ["Maduro in Nike Tech", "Mamdani Happened", "ICE", "Epstein Files", "Doom Scrolling", "J Cole Fell Off", "Bad Bunny Halftime", "Kalshi", "Agents and AI Slop", "Hormuz Strait No More", "Gas Prices Said High", "Punch the Monkey", "Artemis Moon Loop", "Janice STFU", "Data Centers", "Maxxing Pandemic", "Knicks in 5", "Real or AI?", "The Odyssey", "World Cup", "Cape Verde", "Messi Retires Argentina", "Saxophones Got Louder", "Foldable iPhones", "You Can See Everything", "Brewers Win the Series", "Jensen Loves Asians", "Nvidia Tanks", "Olivia Dean Obsession", "Texas Is Blue", "Still Doom Scrolling", "New James Bond", "Where's Kendrick?", "Anthropic Goes Public", "GTA 6", "Drake In Your Wrapped", "Choosin' Texas", "Still No Green Card"];
+    const MONTHS = ["Maduro in Nike Tech", "Mamdani Happened", "ICE", "Epstein Files", "Doom Scrolling", "J Cole Fell Off", "Bad Bunny Halftime", "Kalshi", "Agents and AI Slop", "Hormuz Strait No More", "Gas Prices Said High", "Punch the Monkey", "Artemis Moon Loop", "Janice STFU", "Data Centers", "Maxxing Pandemic", "Knicks in 5", "Real or AI?", "The Odyssey", "World Cup", "Cape Verde", "Messi Retires Argentina", "Saxophones Got Louder", "Foldable iPhones", "You Can See Everything", "Brewers Win the Series", "Jensen Loves Asians", "Nvidia Tanks", "Olivia Dean Obsession", "Texas Is Blue", "Still Doom Scrolling", "New James Bond", "Where's Kendrick?", "Anthropic Goes Public", "GTA 6", "Choosin' Texas", "Drake In Your Wrapped", "Still No Green Card"];
     const LAST = MONTHS.length - 1;
 
     const GAP = 0.3;            // em between the month reel and the year reel
@@ -1465,7 +1465,7 @@
 
     // ----- The little worker. All drawing is in units of one year-row height (k). -----
     const SVGNS = "http://www.w3.org/2000/svg";
-    const SKIN = "#ffd3b0", SHIRT = "#46e3b4", PANTS = "#3d86ff", SHOE = "#ff5a4d", INK = "#1a1030", HAIR = "#9a4a2b", CAP = "#ffd23f", STRING = "#ffffff";
+    const SKIN = "#9a6340", SHIRT = "#19c6ff", PANTS = "#ff3d8b", SHOE = "#ffffff", INK = "#1a1020", HAIR = "#15101c";
     const G = 3.35, LEG = 0.45, ARM = 0.45, TORSO = 0.52, NECK = 0.32, HEAD = 0.26;
     const pk = {};
     (function buildPusher() {
@@ -1483,79 +1483,36 @@
       pk.root = mk("g", {});
       mk("rect", { x: -1.3, y: G + 0.02, width: 2.6, height: 0.035, fill: "url(#gndG)" }, pk.root);
       pk.dust = [0, 1, 2, 3].map(() => mk("circle", { r: 0.1, fill: "#fff", opacity: 0 }, pk.root));
-      const limb = (stroke, w) => mk("path", { fill: "none", stroke, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round" }, pk.body);
-      // anime line art: every limb is an ink outline with the colour drawn on top
-      const pair = (stroke, w, extra) => {
-        const o = limb(INK, w + 0.06), f = limb(stroke, w), z = extra ? limb(extra.c, extra.w) : null;
-        if (z) z.setAttribute("opacity", extra.o);
-        return { setAttribute(n, v) { o.setAttribute(n, v); f.setAttribute(n, v); if (z) z.setAttribute(n, v); } };
-      };
-      const fs = { fill: "none", stroke: INK, "stroke-width": 0.04, "stroke-linecap": "round", "stroke-linejoin": "round" };
-      const gr2 = mk("radialGradient", { id: "irisG", cx: 0.5, cy: 0.35, r: 0.8 }, defs);
-      mk("stop", { offset: "0", "stop-color": "#fff6b8" }, gr2);
-      mk("stop", { offset: "0.45", "stop-color": "#3fd18a" }, gr2);
-      mk("stop", { offset: "1", "stop-color": "#146b4c" }, gr2);
-      // speed lines trail behind him as he skids in
-      pk.speed = [0, 1, 2, 3, 4, 5].map(() => mk("line", { stroke: "#fff", "stroke-width": 0.03, "stroke-linecap": "round", opacity: 0 }, pk.root));
       pk.body = mk("g", {}, pk.root);
-      pk.scarfT = pair(STRING, 0.045);
-      pk.scarfU = pair(STRING, 0.045);
-      pk.legL = pair(PANTS, 0.15); pk.legR = pair(PANTS, 0.15);
-      pk.shoeL = mk("ellipse", { rx: 0.15, ry: 0.075, fill: SHOE, stroke: INK, "stroke-width": 0.035 }, pk.body);
-      pk.shoeR = mk("ellipse", { rx: 0.15, ry: 0.075, fill: SHOE, stroke: INK, "stroke-width": 0.035 }, pk.body);
-      pk.torso = pair(SHIRT, 0.36);
-      pk.scarfN = pair("#2bbf93", 0.13);
-      pk.armL = pair(SHIRT, 0.12); pk.armR = pair(SHIRT, 0.12);
-      pk.handL = mk("circle", { r: 0.085, fill: SKIN, stroke: INK, "stroke-width": 0.035 }, pk.body);
-      pk.handR = mk("circle", { r: 0.085, fill: SKIN, stroke: INK, "stroke-width": 0.035 }, pk.body);
+      const limb = (stroke, w) => mk("path", { fill: "none", stroke, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round" }, pk.body);
+      pk.legL = limb(PANTS, 0.15); pk.legR = limb(PANTS, 0.15);
+      pk.shoeL = mk("ellipse", { rx: 0.14, ry: 0.07, fill: SHOE }, pk.body);
+      pk.shoeR = mk("ellipse", { rx: 0.14, ry: 0.07, fill: SHOE }, pk.body);
+      pk.torso = limb(SHIRT, 0.36);
+      pk.armL = limb(SHIRT, 0.12); pk.armR = limb(SHIRT, 0.12);
+      pk.handL = mk("circle", { r: 0.08, fill: SKIN }, pk.body);
+      pk.handR = mk("circle", { r: 0.08, fill: SKIN }, pk.body);
       pk.head = mk("g", {}, pk.body);
-      const FACE = "M-0.24,-0.1 Q-0.27,0.16 0,0.27 Q0.27,0.16 0.24,-0.1 Q0,-0.28 -0.24,-0.1 Z";
-      const outl = { stroke: INK, "stroke-width": 0.03, "stroke-linejoin": "round" };
-      // curly hair puffs behind the face
-      [[-0.27, -0.12, 0.14], [-0.34, 0.03, 0.13], [-0.25, 0.15, 0.11], [0.27, -0.1, 0.12], [0.28, 0.06, 0.1]].forEach((c) => mk("circle", Object.assign({ cx: c[0], cy: c[1], r: c[2], fill: HAIR }, outl), pk.head));
-      mk("path", Object.assign({ d: FACE, fill: SKIN, "stroke-width": 0.035 }, outl), pk.head);
-      pk.red = mk("path", { d: FACE, fill: "#ff4d4d", opacity: 0 }, pk.head);
-      // curls peeking out under the cap
-      [[-0.15, -0.1], [-0.05, -0.12], [0.06, -0.12], [0.16, -0.1]].forEach((c) => mk("circle", Object.assign({ cx: c[0], cy: c[1], r: 0.065, fill: HAIR }, outl), pk.head));
-      // backwards cap: brim pointing out the back
-      mk("path", Object.assign({ d: "M-0.22,-0.2 L-0.52,-0.16 Q-0.58,-0.1 -0.5,-0.07 L-0.22,-0.1 Z", fill: "#ff5a4d" }, outl), pk.head);
-      mk("path", Object.assign({ d: "M-0.27,-0.17 Q-0.28,-0.43 0,-0.43 Q0.28,-0.43 0.27,-0.17 Q0,-0.23 -0.27,-0.17 Z", fill: CAP }, outl), pk.head);
-      mk("path", { d: "M0,-0.42 Q-0.1,-0.3 -0.07,-0.2 M0,-0.42 Q0.1,-0.3 0.07,-0.2", fill: "none", stroke: "#e0a800", "stroke-width": 0.025, "stroke-linecap": "round" }, pk.head);
-      mk("circle", { cx: 0, cy: -0.43, r: 0.025, fill: "#ff5a4d", stroke: INK, "stroke-width": 0.02 }, pk.head);
-      mk("circle", { cx: 0.0, cy: -0.33, r: 0.04, fill: "#fff", opacity: 0.9 }, pk.head);
-      const eye = (cx, flip) => {
-        const g = mk("g", { transform: "translate(" + cx + " 0.06) scale(" + flip + " 1)" }, pk.fDet);
-        mk("ellipse", { cx: 0, cy: 0, rx: 0.075, ry: 0.088, fill: "#fff" }, g);
-        mk("ellipse", { cx: 0.004, cy: 0.006, rx: 0.058, ry: 0.078, fill: "url(#irisG)" }, g);
-        mk("ellipse", { cx: 0.004, cy: 0.01, rx: 0.024, ry: 0.04, fill: INK }, g);
-        mk("circle", { cx: -0.02, cy: -0.03, r: 0.02, fill: "#fff" }, g);
-        mk("circle", { cx: 0.024, cy: 0.035, r: 0.01, fill: "#fff" }, g);
-        mk("path", Object.assign({ d: "M-0.09,-0.01 Q0,-0.11 0.085,-0.02", "stroke-width": 0.04 }, fs), g);
-      };
+      mk("circle", { r: HEAD, fill: SKIN }, pk.head);
+      pk.red = mk("circle", { r: HEAD, fill: "#ff4d4d", opacity: 0 }, pk.head);
+      mk("path", { d: "M-0.27,-0.02 Q-0.3,-0.2 -0.2,-0.26 L-0.25,-0.44 L-0.12,-0.31 L-0.08,-0.52 L0,-0.33 L0.1,-0.52 L0.14,-0.29 L0.27,-0.42 L0.22,-0.2 Q0.3,-0.1 0.27,-0.02 Q0.2,-0.14 0,-0.17 Q-0.2,-0.14 -0.27,-0.02 Z", fill: HAIR }, pk.head);
+      mk("path", { d: "M-0.265,-0.15 Q0,-0.25 0.265,-0.15 L0.26,-0.09 Q0,-0.19 -0.26,-0.09 Z", fill: "#2a4bd7" }, pk.head);
+      mk("rect", { x: -0.09, y: -0.205, width: 0.18, height: 0.095, rx: 0.015, fill: "#d5dde8" }, pk.head);
+      mk("circle", { cx: 0, cy: -0.158, r: 0.02, fill: "#2a4bd7" }, pk.head);
+      const fs = { fill: "none", stroke: INK, "stroke-width": 0.04, "stroke-linecap": "round", "stroke-linejoin": "round" };
       pk.fDet = mk("g", {}, pk.head);
-      eye(-0.105, 1); eye(0.105, -1);
-      mk("path", Object.assign({ d: "M-0.18,-0.075 Q-0.11,-0.115 -0.04,-0.085 M0.18,-0.075 Q0.11,-0.115 0.04,-0.085", "stroke-width": 0.03 }, fs), pk.fDet);
-      mk("path", { d: "M-0.06,0.17 Q0,0.27 0.06,0.17 Z", fill: "#8a1f33", stroke: INK, "stroke-width": 0.025, "stroke-linejoin": "round" }, pk.fDet);
-      mk("ellipse", { cx: -0.18, cy: 0.14, rx: 0.045, ry: 0.025, fill: "#ff7aa0", opacity: 0.65 }, pk.fDet);
-      mk("ellipse", { cx: 0.18, cy: 0.14, rx: 0.045, ry: 0.025, fill: "#ff7aa0", opacity: 0.65 }, pk.fDet);
+      mk("circle", { cx: -0.09, cy: 0, r: 0.055, fill: "#fff" }, pk.fDet);
+      mk("circle", { cx: 0.09, cy: 0, r: 0.055, fill: "#fff" }, pk.fDet);
+      mk("circle", { cx: -0.075, cy: 0, r: 0.03, fill: INK }, pk.fDet);
+      mk("circle", { cx: 0.105, cy: 0, r: 0.03, fill: INK }, pk.fDet);
+      mk("path", Object.assign({ d: "M-0.15,-0.08 L-0.04,-0.05 M0.15,-0.08 L0.04,-0.05" }, fs), pk.fDet);
+      mk("path", Object.assign({ d: "M-0.05,0.11 L0.05,0.11" }, fs), pk.fDet);
       pk.fStrain = mk("g", {}, pk.head);
-      mk("path", Object.assign({ d: "M-0.17,0.0 L-0.05,0.06 L-0.17,0.11 M0.17,0.0 L0.05,0.06 L0.17,0.11", "stroke-width": 0.05 }, fs), pk.fStrain);
-      mk("path", Object.assign({ d: "M-0.2,-0.08 Q-0.11,-0.12 -0.04,-0.05 M0.2,-0.08 Q0.11,-0.12 0.04,-0.05", "stroke-width": 0.04 }, fs), pk.fStrain);
-      mk("path", { d: "M-0.095,0.17 L0.095,0.17 L0.075,0.235 L-0.075,0.235 Z", fill: "#fff", stroke: INK, "stroke-width": 0.03, "stroke-linejoin": "round" }, pk.fStrain);
-      mk("path", Object.assign({ d: "M-0.03,0.17 L-0.03,0.235 M0.03,0.17 L0.03,0.235", "stroke-width": 0.018 }, fs), pk.fStrain);
-      mk("ellipse", { cx: -0.19, cy: 0.14, rx: 0.045, ry: 0.025, fill: "#ff7aa0", opacity: 0.7 }, pk.fStrain);
-      mk("ellipse", { cx: 0.19, cy: 0.14, rx: 0.045, ry: 0.025, fill: "#ff7aa0", opacity: 0.7 }, pk.fStrain);
+      mk("path", Object.assign({ d: "M-0.15,-0.08 L-0.05,-0.03 L-0.15,0.02 M0.15,-0.08 L0.05,-0.03 L0.15,0.02" }, fs), pk.fStrain);
+      mk("path", Object.assign({ d: "M-0.1,0.1 L-0.05,0.14 L0,0.1 L0.05,0.14 L0.1,0.1" }, fs), pk.fStrain);
       pk.fJoy = mk("g", {}, pk.head);
-      mk("path", Object.assign({ d: "M-0.18,0.08 Q-0.105,-0.05 -0.03,0.08 M0.03,0.08 Q0.105,-0.05 0.18,0.08", "stroke-width": 0.05 }, fs), pk.fJoy);
-      mk("path", Object.assign({ d: "M-0.2,-0.09 Q-0.11,-0.14 -0.04,-0.1 M0.2,-0.09 Q0.11,-0.14 0.04,-0.1", "stroke-width": 0.03 }, fs), pk.fJoy);
-      mk("path", { d: "M-0.11,0.13 Q0,0.31 0.11,0.13 Z", fill: "#8a1f33", stroke: INK, "stroke-width": 0.03, "stroke-linejoin": "round" }, pk.fJoy);
-      mk("path", { d: "M-0.04,0.21 Q0,0.17 0.04,0.21 Q0,0.26 -0.04,0.21 Z", fill: "#ff8aa0" }, pk.fJoy);
-      mk("ellipse", { cx: -0.19, cy: 0.14, rx: 0.05, ry: 0.028, fill: "#ff7aa0", opacity: 0.8 }, pk.fJoy);
-      mk("ellipse", { cx: 0.19, cy: 0.14, rx: 0.05, ry: 0.028, fill: "#ff7aa0", opacity: 0.8 }, pk.fJoy);
-      mk("path", { d: "M0.3,-0.2 L0.32,-0.14 L0.38,-0.12 L0.32,-0.1 L0.3,-0.04 L0.28,-0.1 L0.22,-0.12 L0.28,-0.14 Z", fill: "#fff35c", stroke: INK, "stroke-width": 0.015 }, pk.fJoy);
-      // impact starburst where his hands meet 2027
-      pk.burst = mk("path", { d: (function () { let d = ""; for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8, q = i % 2 ? 0.55 : 1; d += (i ? "L" : "M") + (Math.cos(a) * q).toFixed(3) + "," + (Math.sin(a) * q).toFixed(3); } return d + "Z"; })(), fill: "#ffe14a", stroke: INK, "stroke-width": 0.05, "stroke-linejoin": "round", opacity: 0 }, pk.root);
-      pk.root.insertBefore(pk.burst, pk.body);   // the burst sits behind him
+      mk("path", Object.assign({ d: "M-0.15,0 Q-0.1,-0.09 -0.05,0 M0.05,0 Q0.1,-0.09 0.15,0" }, fs), pk.fJoy);
+      mk("path", { d: "M-0.1,0.07 Q0,0.22 0.1,0.07 Z", fill: "#7a1f2b", stroke: INK, "stroke-width": 0.03, "stroke-linejoin": "round" }, pk.fJoy);
       pk.sweat = [0, 1].map(() => mk("path", { d: "M0,-0.05 Q0.04,0.01 0,0.04 Q-0.04,0.01 0,-0.05 Z", fill: "#9fe6ff", opacity: 0 }, pk.root));
       pk.say = mk("text", { "text-anchor": "end", "font-size": 0.4, fill: "#ffc83d", stroke: "#000", "stroke-width": 0.06, "paint-order": "stroke", "font-family": "Bungee, Poppins, sans-serif" }, pk.root);
     })();
@@ -1672,31 +1629,6 @@
       pk.fJoy.style.display = face === 2 ? "" : "none";
       const red = r < 500 ? 0 : r < 2800 ? Math.min(0.5, 0.05 + (r - 500) / 1800 * 0.45) : r < 3350 ? 0.5 : 0.5 * (1 - easeIO(clamp01((r - 3350) / 400)));
       pk.red.setAttribute("opacity", red);
-
-      // hoodie: the hood bunches at the neck and the drawstrings swing
-      const nx = shX, ny = shY - 0.02;
-      const flow = 0.12 + 0.2 * runW + 0.05 * w, fl1 = 0.06 * Math.sin(r / 90), fl2 = 0.07 * Math.sin(r / 70 + 1.5);
-      const up = 0.22 * w + 0.1 * c * (r < 2850 ? 1 : 0);
-      const t1 = "M" + (nx - 0.08) + "," + ny + " Q" + (nx - 0.3 - flow * 0.3) + "," + (ny + 0.02 + fl1 - up * 0.3) + " " + (nx - 0.2 - flow) + "," + (ny + 0.08 + fl2 * 2 - up);
-      const t2 = "M" + (nx - 0.06) + "," + (ny + 0.04) + " Q" + (nx - 0.24 - flow * 0.25) + "," + (ny + 0.12 + fl2 - up * 0.2) + " " + (nx - 0.1 - flow * 0.75) + "," + (ny + 0.24 + fl1 * 2 - up * 0.6);
-      pk.scarfT.setAttribute("d", t1); pk.scarfU.setAttribute("d", t2);
-      pk.scarfN.setAttribute("d", "M" + (nx - 0.13) + "," + (ny - 0.01) + " L" + (nx + 0.13) + "," + (ny - 0.03));
-
-      // speed lines while he skids in
-      const spd = r < 520 ? runW * (1 - easeOut(clamp01((r + 450) / 900))) ** 0.5 : 0;
-      pk.speed.forEach((e, i) => {
-        const y = G - 0.22 - i * 0.2 - (i % 2) * 0.05, len = 0.35 + 0.3 * ((i * 7) % 5) / 4;
-        const x2 = xoff - 0.5 - i * 0.03, x1 = x2 - len * (0.6 + spd);
-        e.setAttribute("x1", x1); e.setAttribute("x2", x2); e.setAttribute("y1", y); e.setAttribute("y2", y);
-        e.setAttribute("opacity", 0.75 * spd);
-      });
-
-      // impact starburst on each big shove
-      let bp2 = 0;
-      [[930, 260], [2830, 380]].forEach((b) => { if (r >= b[0] && r < b[0] + b[1]) bp2 = (r - b[0]) / b[1]; });
-      const bs = bp2 ? 0.14 + 0.34 * easeOut(bp2) : 0;
-      pk.burst.setAttribute("transform", "translate(" + (shX + 0.05) + " " + (Math.max(contact, topReach) + 0.02) + ") rotate(" + (bp2 * 25) + ") scale(" + bs + ")");
-      pk.burst.setAttribute("opacity", bp2 ? 0.95 * (1 - bp2 * bp2) : 0);
 
       // sweat flicks off while straining
       const sw = r > 1250 && r < 2900 ? 1 : 0;
