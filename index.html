@@ -386,28 +386,38 @@
       80% { transform: translateX(5px); }
     }
     .pop-start {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      z-index: 3;
+      width: min(320px, 100%);
       font-family: var(--display);
-      font-size: 1.3rem;
+      font-size: 1.2rem;
       letter-spacing: 0.06em;
+      white-space: nowrap;
       color: #1a0a2e;
       background: linear-gradient(90deg, var(--gold), var(--pink));
       border: none;
       border-radius: 999px;
-      padding: 18px 38px;
-      white-space: nowrap;
+      padding: 16px 30px;
       cursor: pointer;
-      box-shadow: 0 12px 34px rgba(255, 61, 139, 0.45);
-      transition: scale 0.15s ease;
+      box-shadow: 0 12px 34px rgba(255, 61, 139, 0.4);
+      transition: scale 0.15s ease, opacity 0.2s ease;
     }
-    .pop-start:hover { scale: 1.05; }
-    .pop-start:active { scale: 0.97; }
-    .pop-start[hidden] { display: none; }
+    .pop-start:hover:not(:disabled) { scale: 1.03; }
+    .pop-start:active:not(:disabled) { scale: 0.97; }
+    .pop-start:disabled { opacity: 0.45; cursor: default; box-shadow: none; }
     .pop-start:focus-visible { outline: 3px solid var(--cyan); outline-offset: 4px; }
+    .pop-idle {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      text-align: center;
+      font-family: var(--display);
+      font-size: 1.15rem;
+      line-height: 1.3;
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .pop-idle[hidden] { display: none; }
     .tgt {
       position: absolute;
       transform: translate(-50%, -50%);
@@ -636,7 +646,10 @@
 
     @media (max-width: 560px) {
       .choice-row { grid-template-columns: 1fr; }
-      .countdown .unit { min-width: 72px; padding: 12px; }
+      .countdown { gap: 8px; flex-wrap: nowrap; }
+      .countdown .unit { min-width: 0; flex: 1 1 0; padding: 10px 4px; border-radius: 14px; }
+      .countdown .num { font-size: 1.5rem; }
+      .countdown .label { font-size: 0.58rem; letter-spacing: 0.12em; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -707,12 +720,13 @@
     <section class="card" id="warmup">
       <span class="kicker">Warm-up Round</span>
       <h2>How sharp are your reflexes?</h2>
-      <p>You get 10 seconds. Pop the glowing circles as fast as you can. Chain hits for a combo multiplier, but dodge the bombs 💣</p>
+      <p>You get 10 seconds. Pop the glowing circles as fast as you can. Chain hits for a combo multiplier. Dodge 💣 or you'll lose points.</p>
       <div class="arena">
         <div class="name-field" id="nameField" hidden>
           <label for="playerName">Your name for the leaderboard</label>
           <input id="playerName" type="text" maxlength="20" autocomplete="nickname" placeholder="First name or nickname">
         </div>
+        <button class="pop-start" id="popStart" type="button">START</button>
         <div class="tap-stats">
           <div><span>Score</span><strong id="tapScore">0</strong></div>
           <div><span>Time</span><strong id="tapTime">10.0</strong></div>
@@ -720,9 +734,9 @@
           <div><span>Best</span><strong id="tapBest">0</strong></div>
         </div>
         <div class="pop-field" id="popField" role="application" aria-label="Pop the targets game">
-          <button class="pop-start" id="popStart" type="button">START</button>
+          <div class="pop-idle" id="popIdle">Press START to play</div>
         </div>
-        <p class="tap-msg" id="tapMsg" aria-live="polite">Pop the glowing circles. Dodge the bombs!</p>
+        <p class="tap-msg" id="tapMsg" aria-live="polite">Hit START, then pop the circles and dodge 💣</p>
       </div>
       <div class="board" id="board" hidden>
         <h3>Leaderboard</h3>
@@ -1103,6 +1117,7 @@
     // ---------- Warm-up tap challenge + public leaderboard ----------
     const popField = document.getElementById("popField");
     const popStart = document.getElementById("popStart");
+    const popIdle = document.getElementById("popIdle");
     const tapComboEl = document.getElementById("tapCombo");
     const tapScoreEl = document.getElementById("tapScore");
     const tapTimeEl = document.getElementById("tapTime");
@@ -1322,10 +1337,12 @@
       popCombo = 0;
       tapScoreEl.textContent = "0";
       showCombo();
-      popStart.hidden = true;
+      popStart.disabled = true;               // stays in place, so nothing on the page shifts mid-round
+      popStart.textContent = "PLAYING...";
+      popIdle.hidden = true;
       popField.scrollIntoView({ block: "center" });       // keep every part of the field on screen
       popField.classList.add("playing");
-      tapMsg.textContent = "GO! Pop the circles, dodge the bombs!";
+      tapMsg.textContent = "GO! Pop the circles, dodge 💣";
       popT0 = performance.now();
       nextSpawn = popT0 + 250;
       popRaf = requestAnimationFrame(popLoop);
@@ -1339,8 +1356,10 @@
       tapTimeEl.textContent = "0.0";
       popCombo = 0;
       showCombo();
-      popStart.hidden = false;
+      popStart.disabled = false;
       popStart.textContent = "PLAY AGAIN";
+      popIdle.textContent = "Time's up! You scored " + popScore;
+      popIdle.hidden = false;
 
       let msg;
       if (popScore > best) {
