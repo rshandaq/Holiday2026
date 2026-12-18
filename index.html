@@ -1202,7 +1202,7 @@
         </div>
 
         <div class="field">
-          <label for="favoriteArtist">Who do you think is the greatest female music artist? <span style="color:var(--pink)">*</span></label>
+          <label for="favoriteArtist">Who do you think is the greatest female artist alive today? <span style="color:var(--pink)">*</span></label>
           <input id="favoriteArtist" name="favoriteFemaleArtist" type="text" placeholder="Your answer">
         </div>
 
@@ -2131,7 +2131,7 @@
       const plusOne = data.get("plusOne") === "yes";
       const plusOneName = (data.get("plusOneName") || "").toString().trim();
       if (!(data.get("favoriteFemaleArtist") || "").toString().trim()) {
-        errorEl.textContent = "Please answer the last question. Who's your pick for greatest female music artist?";
+        errorEl.textContent = "Please answer the last question. Who's your pick for greatest female artist alive today?";
         document.getElementById("favoriteArtist").focus();
         return;
       }
