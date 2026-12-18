@@ -951,7 +951,9 @@
     @keyframes pipOn { 0%, 3% { background: #fff; transform: scale(1); } 7% { transform: scale(1.35); } 11%, 82% { background: var(--c); transform: scale(1); } 92%, 100% { background: #fff; } }
 
     /* 03 prize */
-    .xp-gift { background: #ffd23f; }
+    .xp-gift { background: linear-gradient(165deg, #8f62f2 0%, #6a3ddb 100%); }
+    .xp-gift .xp-title { color: #fff; text-shadow: 2px 2px 0 var(--ink); }
+    .xp.xp-gift p { color: #fff; opacity: 1; }
     .xp-gift::before {
       content: ""; position: absolute; left: 50%; top: 80px; width: 520px; height: 520px; margin: -260px 0 0 -260px; pointer-events: none; opacity: 0.55;
       background: repeating-conic-gradient(from 0deg, rgba(255, 255, 255, 0.55) 0 10deg, transparent 10deg 20deg);
@@ -1109,7 +1111,7 @@
           <div class="gift-wrap" aria-hidden="true">
             <svg class="gift" viewBox="0 0 200 190" width="200" height="190">
               <defs>
-                <radialGradient id="gGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="0.45" stop-color="#fff6c2" stop-opacity="0.75"/><stop offset="1" stop-color="#ffd23f" stop-opacity="0"/></radialGradient>
+                <radialGradient id="gGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="0.45" stop-color="#efe4ff" stop-opacity="0.75"/><stop offset="1" stop-color="#b79bff" stop-opacity="0"/></radialGradient>
                 <linearGradient id="gBeam" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0.95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
                 <linearGradient id="gBody" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#f25a4d"/><stop offset="0.55" stop-color="#e8453c"/><stop offset="1" stop-color="#c8312a"/></linearGradient>
               </defs>
