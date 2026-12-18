@@ -82,21 +82,26 @@
 
     .wrap { width: min(980px, 92vw); margin: 0 auto; }
 
-    /* ---------- Intro: slot-machine months, 2026 rolls up to 2027 ---------- */
+    /* ---------- Intro: slot-machine months, 2026 rolls up to 2027, then flies into the title ---------- */
     #intro {
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: #000;
       display: grid;
       place-items: center;
       overflow: hidden;
       cursor: pointer;
+      touch-action: none;
       transition: opacity 0.6s ease, visibility 0.6s;
-      --glow: 0;
     }
     #intro.done { opacity: 0; visibility: hidden; }
-    #intro::before {
+    .intro-bg {
+      position: absolute;
+      inset: 0;
+      background: #000;
+      --glow: 0;
+    }
+    .intro-bg::before {
       content: "";
       position: absolute;
       inset: 0;
@@ -105,6 +110,7 @@
     }
     .stage {
       position: relative;
+      z-index: 1;
       font-size: clamp(2.2rem, 9.5vw, 6rem);
       opacity: 0;
     }
@@ -122,7 +128,7 @@
       mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.08) 10%, rgba(0,0,0,.30) 30%, #000 42%, #000 58%, rgba(0,0,0,.30) 70%, rgba(0,0,0,.08) 90%, transparent 100%);
     }
     .reel-month { text-align: right; }
-    .reel-year { text-align: left; }
+    .reel-year { text-align: left; font-size: 1.3em; }   /* the year is a little bigger than the months */
     .strip {
       font-family: var(--display);
       will-change: transform, filter;
@@ -141,7 +147,7 @@
     .label-pos {
       position: absolute;
       left: 50%;
-      bottom: calc(50% + 0.56em);
+      bottom: calc(50% + 0.7em);
       transform: translateX(-50%);
       z-index: 2;
     }
@@ -192,13 +198,17 @@
       line-height: 0.95;
       margin: 0;
       letter-spacing: 0.01em;
+      filter: drop-shadow(0 6px 30px rgba(255, 61, 139, 0.25));
+    }
+    /* The gradient lives on each line, so the intro can fade the lines in one by one. */
+    .hero h1 span {
+      display: block;
       background: linear-gradient(90deg, var(--pink), var(--gold), var(--lime), var(--cyan), var(--violet), var(--pink));
       background-size: 300% 100%;
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
       animation: shimmer 7s linear infinite;
-      filter: drop-shadow(0 6px 30px rgba(255, 61, 139, 0.25));
     }
     @keyframes shimmer { to { background-position: 300% 0; } }
     .hero .sub {
@@ -604,8 +614,9 @@
     };
   </script>
 
-  <!-- Intro: slot-machine months roll beside 2026, then the year rolls up to 2027 -->
+  <!-- Intro: slot-machine months beside 2026, the year rolls up to 2027, then it flies into the page title -->
   <div id="intro" aria-hidden="true">
+    <div class="intro-bg" id="introBg"><div class="skip">Tap anywhere to skip</div></div>
     <div class="stage" id="stage">
       <div class="label-pos"><div class="welcome-label" id="welcomeLabel">Welcome to</div></div>
       <div class="reels" id="reels">
@@ -613,7 +624,6 @@
         <div class="reel reel-year" id="reelYear"><div class="strip" id="yearStrip"></div></div>
       </div>
     </div>
-    <div class="skip">Tap anywhere to skip</div>
   </div>
 
   <canvas id="fx" aria-hidden="true"></canvas>
@@ -621,7 +631,7 @@
   <header class="hero" id="top">
     <div class="wrap">
       <span class="eyebrow">You're Invited</span>
-      <h1>Welcome to 2027</h1>
+      <h1><span class="h1-l1">Welcome to</span><span class="h1-l2">2027</span></h1>
       <p class="sub">A Minute to Win It Party</p>
       <p class="lede">
         <strong>1 minute. Silly challenges. 0 chill.</strong><br>
@@ -849,8 +859,9 @@
       else { running = false; ctx.clearRect(0, 0, innerWidth, innerHeight); }
     }
 
-    // ---------- Intro: slot-machine months, then 2026 rolls up to 2027 ----------
+    // ---------- Intro: slot-machine months, 2026 rolls up to 2027, then 2027 flies into the title ----------
     const intro = document.getElementById("intro");
+    const introBg = document.getElementById("introBg");
     const stage = document.getElementById("stage");
     const reels = document.getElementById("reels");
     const reelMonth = document.getElementById("reelMonth");
@@ -858,13 +869,28 @@
     const monthStrip = document.getElementById("monthStrip");
     const yearStrip = document.getElementById("yearStrip");
     const welcomeLabel = document.getElementById("welcomeLabel");
+    const h1El = document.querySelector(".hero h1");
+    const heroEls = {
+      eyebrow: document.querySelector(".hero .eyebrow"),
+      l1: document.querySelector(".hero .h1-l1"),
+      l2: document.querySelector(".hero .h1-l2"),
+      sub: document.querySelector(".hero .sub"),
+      lede: document.querySelector(".hero .lede"),
+      when: document.querySelector(".hero .when"),
+      count: document.querySelector(".hero .countdown"),
+      rest: document.querySelector("main")
+    };
     const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
-    const GAP = 0.3;          // em between the month reel and the year reel
-    const CENTER_ROW = 2;     // reels show 5 rows; the highlighted row is the 3rd
-    const END = 4900;         // ms until the intro hands over to the invite
-    let introDone = false, introRaf = null, introFailsafe = null;
-    let emPx = 64, monthEm = 6, yearEm = 3, lastT = 0;
+    const GAP = 0.3;            // em between the month reel and the year reel
+    const YEAR_SCALE = 1.3;     // the year reel is a little bigger than the months
+    const CENTER_ROW = 2;       // reels show 5 rows; the highlighted row is the 3rd
+    const FLY_START = 4250;     // 2027 leaves the centre and flies up into the title
+    const FLY_DUR = 800;
+    const FLY_END = FLY_START + FLY_DUR;
+    const END = FLY_START + 1100;   // the page is fully revealed
+    let introDone = false, introRaf = null, introFailsafe = null, burstDone = false;
+    let emPx = 64, monthEm = 6, yearEm = 3, lastT = 0, fly = null;
 
     const clamp01 = (x) => Math.max(0, Math.min(1, x));
     const easeIO = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
@@ -891,23 +917,45 @@
       probe.remove();
     }
     function fit() {
-      const total = monthEm + GAP + yearEm;
-      emPx = Math.min(104, (innerWidth * 0.9) / total, innerHeight * 0.15);
+      const total = monthEm + GAP + yearEm * YEAR_SCALE;
+      emPx = Math.min(104, (innerWidth * 0.9) / total, innerHeight * 0.12);
       stage.style.fontSize = emPx + "px";
       reelYear.style.width = yearEm + "em";
+      fly = null;                    // re-measure the flight path on the next frame
+      stage.style.transform = "";
     }
-    function setReel(strip, pos, speed) {
-      strip.style.transform = "translate3d(0," + ((CENTER_ROW - pos) * emPx) + "px,0)";
+    function setReel(strip, pos, speed, rowPx) {
+      strip.style.transform = "translate3d(0," + ((CENTER_ROW - pos) * rowPx) + "px,0)";
       const blur = speed > 2 ? Math.min(5, (speed - 2) * 0.45) : 0;
       strip.style.filter = blur > 0.2 ? "blur(" + blur.toFixed(2) + "px)" : "none";
+    }
+
+    // Work out where 2027 must fly so it lands exactly on the page title's second line.
+    function prepareFly() {
+      stage.style.transform = "";
+      const a = reelYear.getBoundingClientRect();
+      const b = heroEls.l2.getBoundingClientRect();
+      const hp = parseFloat(getComputedStyle(h1El).fontSize) || emPx * YEAR_SCALE;
+      const tx = b.left + b.width / 2, ty = b.top + b.height / 2;
+      fly = {
+        dx: tx - (a.left + a.width / 2),
+        dy: ty - (a.top + a.height / 2),
+        s: hp / (emPx * YEAR_SCALE),
+        tx, ty
+      };
+    }
+
+    function reveal(el, t, start, dur, rise) {
+      const p = easeIO(clamp01((t - start) / dur));
+      el.style.opacity = p;
+      el.style.transform = rise ? "translateY(" + (1 - p) * rise + "px)" : "";
     }
 
     // Everything is a pure function of elapsed time, so the sequence is smooth and repeatable.
     function render(t) {
       lastT = t;
-      stage.style.opacity = clamp01(t / 300);
 
-      // Months spin like a slot reel and slow down as they land on December,
+      // Months spin like a slot reel, slow down as they land on December,
       // then keep rolling out of view.
       let mp, mv = 0;
       if (t < 2700) {
@@ -919,13 +967,16 @@
         mp = 11 + 3.5 * easeIO(ep);
         mv = (3.5 * easeIOd(ep)) / 1.2;
       }
-      setReel(monthStrip, mp, mv);
+      setReel(monthStrip, mp, mv, emPx);
       reelMonth.style.opacity = 1 - clamp01((t - 2900) / 700);
 
-      // 2026 rolls up to 2027, slowly, as December leaves.
+      // 2027 stays hidden, peeks up as December lands, then 2026 rolls up to 2027, slowly.
+      const peek = easeIO(clamp01((t - 1900) / 700));
       const yq = clamp01((t - 2800) / 1100);
-      setReel(yearStrip, easeIO(yq), (easeIOd(yq) / 1.1) * (yq > 0 && yq < 1 ? 1 : 0));
-      yearStrip.children[0].style.opacity = 1 - clamp01((easeIO(yq) - 0.35) / 0.4);
+      const yp = 0.12 * peek + 0.88 * easeIO(yq);
+      setReel(yearStrip, yp, (0.88 * easeIOd(yq) / 1.1) * (yq > 0 && yq < 1 ? 1 : 0), emPx * YEAR_SCALE);
+      yearStrip.children[0].style.opacity = 1 - clamp01((yp - 0.35) / 0.4);
+      yearStrip.children[1].style.opacity = 0.35 * peek + 0.65 * easeIO(clamp01((t - 2800) / 700));
 
       // The month reel closes up so 2027 settles in the middle.
       const q = easeIO(clamp01((t - 3500) / 500));
@@ -933,10 +984,30 @@
       reels.style.gap = GAP * (1 - q) + "em";
 
       // Welcome label and glow.
-      const lp = easeIO(clamp01((t - 3800) / 450));
-      welcomeLabel.style.opacity = lp;
+      const lp = easeIO(clamp01((t - 3700) / 400));
+      welcomeLabel.style.opacity = lp * (1 - easeIO(clamp01((t - FLY_START) / 350)));
       welcomeLabel.style.transform = "translateY(" + (1 - lp) * -10 + "px)";
-      intro.style.setProperty("--glow", easeIO(clamp01((t - 3700) / 600)));
+      introBg.style.setProperty("--glow", easeIO(clamp01((t - 3700) / 600)));
+
+      // 2027 flies up into the title while the black fades away and the page appears.
+      if (t >= FLY_START && !fly) prepareFly();
+      const fp = easeIO(clamp01((t - FLY_START) / FLY_DUR));
+      if (fly) {
+        stage.style.transform = "translate(" + fly.dx * fp + "px," + fly.dy * fp + "px) scale(" + (1 + (fly.s - 1) * fp) + ")";
+      }
+      stage.style.opacity = clamp01(t / 300) * (1 - easeIO(clamp01((t - (FLY_END - 150)) / 350)));
+      introBg.style.opacity = 1 - easeIO(clamp01((t - FLY_START) / 700));
+
+      reveal(heroEls.eyebrow, t, FLY_START + 100, 450, 14);
+      reveal(heroEls.l1, t, FLY_START + 250, 450, 12);
+      reveal(heroEls.l2, t, FLY_END - 150, 400, 0);
+      reveal(heroEls.sub, t, FLY_START + 350, 450, 14);
+      reveal(heroEls.lede, t, FLY_START + 450, 450, 14);
+      reveal(heroEls.when, t, FLY_START + 550, 450, 14);
+      reveal(heroEls.count, t, FLY_START + 650, 450, 14);
+      reveal(heroEls.rest, t, FLY_START + 650, 450, 0);
+
+      if (!burstDone && t >= FLY_END && fly) { burstDone = true; burst(fly.tx, fly.ty, 110); }
     }
 
     function endIntro() {
@@ -944,18 +1015,21 @@
       introDone = true;
       cancelAnimationFrame(introRaf);
       clearTimeout(introFailsafe);
-      document.body.style.overflow = "";
+      Object.keys(heroEls).forEach((k) => { heroEls[k].style.opacity = ""; heroEls[k].style.transform = ""; });
+      if (!burstDone) { burstDone = true; burst(innerWidth / 2, innerHeight / 3, 120); }
       intro.classList.add("done");
-      burst(innerWidth / 2, innerHeight / 2, 140);
       setTimeout(() => intro.remove(), 800);
     }
 
     if (reduceMotion) {
       intro.remove();
     } else {
-      document.body.style.overflow = "hidden";
+      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+      window.scrollTo(0, 0);
       introFailsafe = setTimeout(endIntro, 12000);   // never leave guests stuck on the intro
       intro.addEventListener("click", endIntro);
+      intro.addEventListener("wheel", (e) => e.preventDefault(), { passive: false });
+      intro.addEventListener("touchmove", (e) => e.preventDefault(), { passive: false });
       addEventListener("keydown", (e) => { if (e.key === "Escape") endIntro(); });
       addEventListener("resize", () => { if (!introDone) { fit(); render(lastT); } });
       if (document.fonts && document.fonts.addEventListener) {
