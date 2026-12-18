@@ -114,12 +114,14 @@
       font-size: clamp(2.2rem, 9.5vw, 6rem);
       opacity: 0;
     }
-    .reels {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.3em;
+    /* The stage is a zero-size anchor; 2026, the events, the worker and 2027 are placed around it by script. */
+    .reels { position: relative; width: 0; height: 0; }
+    .year-col { position: absolute; left: 0; top: 0; }
+    .reels .reel-year {
+      position: absolute; left: 0; top: 0; width: 0; height: 0; overflow: visible; font-size: 1.45em; -webkit-mask-image: none;
+      -webkit-mask-image: none; mask-image: none;
     }
+    .reel-year .strip span { position: absolute; left: 0; top: 0; width: max-content; text-align: center; will-change: transform; }
     .reel {
       position: relative;
       height: 5em;
@@ -127,16 +129,16 @@
       -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.08) 10%, rgba(0,0,0,.30) 30%, #000 42%, #000 58%, rgba(0,0,0,.30) 70%, rgba(0,0,0,.08) 90%, transparent 100%);
       mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.08) 10%, rgba(0,0,0,.30) 30%, #000 42%, #000 58%, rgba(0,0,0,.30) 70%, rgba(0,0,0,.08) 90%, transparent 100%);
     }
-    .reel-month {
-      text-align: right; font-size: 0.72em; height: 9.1em;
-      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.08) 10%, rgba(0,0,0,.3) 26%, #000 40%, #000 60%, rgba(0,0,0,.3) 74%, rgba(0,0,0,.08) 90%, transparent 100%);
-      mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.08) 10%, rgba(0,0,0,.3) 26%, #000 40%, #000 60%, rgba(0,0,0,.3) 74%, rgba(0,0,0,.08) 90%, transparent 100%);
+    .reels .reel-month {
+      position: absolute; left: 0; top: 0; text-align: center;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 12%, rgba(0,0,0,.12) 24%, rgba(0,0,0,.5) 38%, #000 50%, #000 60%, rgba(0,0,0,.3) 76%, rgba(0,0,0,.08) 90%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, transparent 12%, rgba(0,0,0,.12) 24%, rgba(0,0,0,.5) 38%, #000 50%, #000 60%, rgba(0,0,0,.3) 76%, rgba(0,0,0,.08) 90%, transparent 100%);
     }
     .reel-month .strip span {
-      font-size: 1em; height: 1.3em; line-height: 1; white-space: nowrap;
-      display: flex; align-items: center; justify-content: flex-end; text-align: right;
+      font-size: 1em; height: 1.38em; line-height: 1; white-space: nowrap;
+      display: flex; align-items: center; justify-content: center; text-align: center;
     }
-    .reel-month .strip span.long { font-size: 0.62em; height: 2.097em; white-space: normal; text-wrap: balance; }
+    .reel-month .strip span.long { font-size: 0.62em; height: 2.226em; white-space: normal; text-wrap: balance; }
     #pusher { position: absolute; left: 50%; top: 50%; overflow: visible; pointer-events: none; z-index: 3; }
     .strip {
       font-family: var(--display);
@@ -156,7 +158,7 @@
     .label-pos {
       position: absolute;
       left: 50%;
-      bottom: calc(50% + 0.7em);
+      bottom: 0.85em;
       transform: translateX(-50%);
       z-index: 2;
     }
@@ -1074,7 +1076,7 @@
     const LAST = MONTHS.length - 1;
 
     const GAP = 0.3;            // em between the month reel and the year reel
-    const YEAR_SCALE = 1.45;    // the year reel is a little bigger than the months
+    let YEAR_SCALE = 1.45;      // how much bigger the year is than the base text (grows on tall, narrow phones)
     const MONTH_SCALE = 0.8;    // the event reel is smaller than the stage text
     const MONTH_ROW = 1.38;     // row height of the event reel (long names wrap onto two lines)
     const isLong = (txt) => txt.length > 25;   // long names are set smaller and wrap onto two lines
@@ -1118,10 +1120,21 @@
       probe.remove();
     }
     function fit() {
-      const total = monthEm * MONTH_SCALE + GAP + yearEm * YEAR_SCALE;
-      emPx = Math.min(104, (innerWidth * 0.94) / total, innerHeight * 0.1 * 1.3 / YEAR_SCALE);   // keeps the worker's feet on screen
+      emPx = Math.min(104, (innerWidth * 0.94) / (monthEm * MONTH_SCALE), innerHeight * 0.13 / 1.45);   // keeps the worker's feet on screen
+      YEAR_SCALE = Math.min(2.6, innerHeight * 0.13 / emPx, (innerWidth * 0.9) / (yearEm * emPx));   // on a phone the year and worker grow into the spare height
+      YEAR_SCALE = Math.max(1.0, YEAR_SCALE);
+      reelYear.style.fontSize = YEAR_SCALE + "em";
       stage.style.fontSize = emPx + "px";
-      reelYear.style.width = yearEm + "em";
+      reelMonth.style.fontSize = emPx * MONTH_SCALE + "px";
+      reelMonth.style.width = (monthEm + 0.1) + "em";
+      reelMonth.style.left = -(monthEm + 0.1) / 2 + "em";
+      reelMonth.style.height = 7 * MONTH_ROW + "em";
+      reelMonth.style.top = -3.5 * MONTH_ROW + "em";
+      {
+        const u = emPx * YEAR_SCALE, row = emPx * MONTH_SCALE * MONTH_ROW;
+        const y26 = 0.64 * u - emPx - 3.4 * row - 0.36 * (u - 1.45 * emPx);
+        stage.style.top = -((y26 - 0.36 * u) + 3.42 * u) / 2 + "px";   // centre the whole picture (2026 on top, worker below)
+      }
       fly = null;                    // re-measure the flight path on the next frame
       stage.style.transform = "";
     }
@@ -1219,9 +1232,9 @@
     // How far 2027 has risen. 0 = waiting one row below the middle, 1 = centred.
     // It shoves up, slips back, shoves again, sticks, then gets heaved all the way.
     function blockPos(r) {
-      if (r < -800) return 0;
-      if (r < -450) return 0.07 * easeIO((r + 800) / 350);      // 2027 tries to rise on its own...
-      if (r < -50) return 0.07 * (1 - easeIO((r + 450) / 400)); // ...and sinks back
+      if (r < -200) return 0;
+      if (r < 100) return 0.07 * easeIO((r + 200) / 300);       // 2027 tries to rise on its own...
+      if (r < 450) return 0.07 * (1 - easeIO((r - 100) / 350)); // ...and sinks back
       if (r < 500) return 0;
       if (r < 950) return 0.10 * easeOut((r - 500) / 450);
       if (r < 1250) return 0.10 - 0.06 * easeIO((r - 950) / 300);
@@ -1346,7 +1359,12 @@
       if (pk.say.textContent !== say) pk.say.textContent = say;
       pk.say.setAttribute("opacity", say ? 1 : 0);
       const pulse = 1 + 0.3 * Math.max(0, 1 - sp) + (say === "UNNNGH!" ? 0.04 * Math.sin(r / 30) : 0);
-      pk.say.setAttribute("transform", "translate(-0.78 " + (G - 1.45) + ") rotate(-7) scale(" + pulse + ")");
+      let fitS = 1;
+      if (say) {
+        const tw = (pk.say.getComputedTextLength() || 1) , avail = (rc.left + rc.width / 2) / k - 0.95;
+        fitS = Math.max(0.35, Math.min(1, avail / (tw * pulse * 1.05)));
+      }
+      pk.say.setAttribute("transform", "translate(-0.78 " + (G - 1.45) + ") rotate(-7) scale(" + pulse * fitS + ")");
     }
 
     // Everything is a pure function of elapsed time, so the sequence is smooth and repeatable.
@@ -1373,15 +1391,25 @@
         mv = (3.5 * easeIOd(ep)) / 1.2;
       }
       setReel(monthStrip, mp, mv, emPx * MONTH_SCALE * MONTH_ROW, 0, 0, 3);
-      reelMonth.style.opacity = 1 - clamp01((r - 2900) / 700);
+      reelMonth.style.opacity = 1 - clamp01((r - 3300) / 800);
 
-      // 2027 waits below, gets shoved up a bit at a time, then heaved into the middle.
+      // 2026 sits on top, the events scroll up into it and the last one gets stuck beneath it.
+      // 2027 waits below; the worker shoves it up into the pile a bit at a time, then heaves the whole pile off the top.
       const bp = blockPos(r);
-      const sp = Math.abs(blockPos(r + 8) - blockPos(r - 8)) / 0.016;
-      const sh = shakeAt(r), rowPx = emPx * YEAR_SCALE;
-      setReel(yearStrip, bp, sp, rowPx, sh * rowPx * Math.sin(r * 0.09), sh * rowPx * 0.7 * Math.sin(r * 0.13 + 1));
-      yearStrip.children[0].style.opacity = 1 - clamp01((bp - 0.35) / 0.4);
-      yearStrip.children[1].style.opacity = 0.22 * clamp01((r + 900) / 400) + 0.78 * clamp01((bp - 0.12) / 0.6);
+      const u = emPx * YEAR_SCALE;
+      const sh = shakeAt(r);
+      const shx = sh * u * Math.sin(r * 0.09), shy = sh * u * 0.7 * Math.sin(r * 0.13 + 1);
+      const pileBp = r < 3350 ? bp : 1.08;
+      const exit = 2.6 * u * easeIO(clamp01((r - 3300) / 900));
+      const row = emPx * MONTH_SCALE * MONTH_ROW;
+      const pileY = (0.64 * u - emPx) - pileBp * u - exit + shy;      // where the last event rests
+      reelMonth.style.transform = "translate(" + shx + "px," + pileY + "px)";
+      const place = (el, x, y) => { el.style.transform = "translate(-50%,-50%) translate(" + x + "px," + y + "px)"; };
+      place(yearStrip.children[0], shx, pileY - 3.4 * row - 0.36 * (u - 1.45 * emPx));
+      place(yearStrip.children[1], shx, (1 - bp) * u + shy);
+      const pileFade = 1 - clamp01((r - 3300) / 800);
+      yearStrip.children[0].style.opacity = pileFade;
+      yearStrip.children[1].style.opacity = 0.22 * clamp01((r + 250) / 400) + 0.78 * clamp01((bp - 0.12) / 0.6);
       drawPusher(r, bp);
 
       // a little screen kick on the heave
@@ -1392,11 +1420,6 @@
         const a = reelYear.getBoundingClientRect();
         burst(a.left + a.width / 2, a.top + a.height / 2, 55);
       }
-
-      // The month reel closes up so 2027 settles in the middle.
-      const q = easeIO(clamp01((r - 3500) / 500));
-      reelMonth.style.width = monthEm * (1 - q) + "em";
-      reels.style.gap = GAP * (1 - q) + "em";
 
       // Welcome label and glow.
       const lp = easeIO(clamp01((r - 3700) / 400));
