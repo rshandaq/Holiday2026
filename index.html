@@ -1361,7 +1361,7 @@
     const MONTH_ROW = 1.38;     // row height of the event reel (long names wrap onto two lines)
     const isLong = (txt) => txt.length > 25;   // long names are set smaller and wrap onto two lines
     const CENTER_ROW = 2;       // reels show 5 rows; the highlighted row is the 3rd
-    const SPIN = 21780;          // how long the events scroll by (ms)
+    const SPIN = 23940;          // how long the events scroll by (ms)
     const S = 250 + SPIN;       // the worker arrives as the reel lands
     const FLY_START = S + 4250; // 2027 leaves the centre and flies up into the title
     const FLY_DUR = 800;
@@ -1743,7 +1743,7 @@
     } else {
       if ("scrollRestoration" in history) history.scrollRestoration = "manual";
       window.scrollTo(0, 0);
-      introFailsafe = setTimeout(endIntro, 34000);   // never leave guests stuck on the intro
+      introFailsafe = setTimeout(endIntro, 38000);   // never leave guests stuck on the intro
       intro.addEventListener("click", endIntro);
       intro.addEventListener("wheel", (e) => e.preventDefault(), { passive: false });
       intro.addEventListener("touchmove", (e) => e.preventDefault(), { passive: false });
