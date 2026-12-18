@@ -766,6 +766,13 @@
     .choice input:checked + span.no { border-color: var(--ink); background: #ffd0d9; color: var(--ink); }
     .error { color: #d62828; }
     .thanks .big { color: var(--ink); }
+    .when { flex-direction: column-reverse; gap: 14px; margin-top: 22px; }
+    .when .date {
+      font-family: var(--display); font-weight: 400; font-size: clamp(1.15rem, 5.4vw, 2.3rem); line-height: 1.15;
+      text-wrap: balance; max-width: 92%; color: var(--ink); background: #fff; border: 3px solid var(--ink);
+      border-radius: 18px; padding: 14px 24px; box-shadow: 5px 5px 0 var(--ink); transform: rotate(1deg);
+    }
+    .when .time { font-size: clamp(1.6rem, 5.4vw, 2.4rem); }
   </style>
 </head>
 <body>
@@ -813,10 +820,6 @@
       <span class="eyebrow">You made the Habibi list</span>
       <h1><span class="h1-l1">Help us push in</span><span class="h1-l2">2027</span></h1>
       <p class="sub">A Minute to Win It Party</p>
-      <p class="lede">
-        <strong>1 minute. Silly challenges. 0 chill.</strong><br>
-        Come help us shove 2027 in and see if you've got what it takes to win it.
-      </p>
       <div class="when">
         <span class="time" id="heroTime"></span>
         <span class="date" id="heroDate"></span>
@@ -1053,7 +1056,6 @@
       l1: document.querySelector(".hero .h1-l1"),
       l2: document.querySelector(".hero .h1-l2"),
       sub: document.querySelector(".hero .sub"),
-      lede: document.querySelector(".hero .lede"),
       when: document.querySelector(".hero .when"),
       count: document.querySelector(".hero .countdown"),
       rest: document.querySelector("main")
@@ -1393,7 +1395,6 @@
       reveal(heroEls.l1, t, FLY_START + 250, 450, 12);
       reveal(heroEls.l2, t, FLY_END - 150, 400, 0);
       reveal(heroEls.sub, t, FLY_START + 350, 450, 14);
-      reveal(heroEls.lede, t, FLY_START + 450, 450, 14);
       reveal(heroEls.when, t, FLY_START + 550, 450, 14);
       reveal(heroEls.count, t, FLY_START + 650, 450, 14);
       reveal(heroEls.rest, t, FLY_START + 650, 450, 0);
