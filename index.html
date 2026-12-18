@@ -997,8 +997,7 @@
       // Formspree endpoint for RSVPs
       rsvpEndpoint: "https://formspree.io/f/xeakleyb",
       // Public leaderboard for the tap game (Supabase). Leave both empty to play without a leaderboard.
-      leaderboard: { url: "https://dxhgdcsrtkejcqdkqpfk.supabase.co", anonKey: "sb_publishable_aucn853dyuRF9eb1p61xcw_8o1bhx6I" },
-      rsvpThanks: "See you there! Get ready to win it."
+      leaderboard: { url: "https://dxhgdcsrtkejcqdkqpfk.supabase.co", anonKey: "sb_publishable_aucn853dyuRF9eb1p61xcw_8o1bhx6I" }
     };
   </script>
 
@@ -1221,7 +1220,6 @@
 
       <div class="thanks" id="thanks" role="status">
         <p class="big">You're on the list! 🎉</p>
-        <p id="thanksText"></p>
       </div>
     </div></div>
     </section>
@@ -1236,7 +1234,6 @@
     function fillDetails() {
       document.getElementById("heroTime").textContent = PARTY.timeText;
       document.getElementById("heroDate").textContent = PARTY.dateText;
-      document.getElementById("thanksText").textContent = PARTY.rsvpThanks;
     }
 
     // ---------- Particle effects on a full-screen canvas ----------
