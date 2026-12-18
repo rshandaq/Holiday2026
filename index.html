@@ -951,40 +951,6 @@
 
   <main class="wrap">
 
-    <section class="card" id="warmup" data-acc>
-      <div class="acc-head" role="button" tabindex="0" aria-expanded="false" aria-controls="acc-warmup">
-        <span class="kicker">Warm-up Round</span>
-        <h2>How sharp are your reflexes?</h2>
-        <span class="acc-chev" aria-hidden="true">+</span>
-      </div>
-      <div class="acc-body" id="acc-warmup"><div class="acc-inner">
-      <p>10 seconds. Pop the glowing circles, chain hits for extra points, dodge 💣 or lose points.</p>
-      <div class="arena">
-        <div class="name-field" id="nameField" hidden>
-          <label for="playerName">Your name for the leaderboard</label>
-          <input id="playerName" type="text" maxlength="20" autocomplete="nickname" placeholder="First name or nickname">
-        </div>
-        <button class="pop-start" id="popStart" type="button">START</button>
-        <div class="tap-stats">
-          <div><span>Score</span><strong id="tapScore">0</strong></div>
-          <div><span>Time</span><strong id="tapTime">10.0</strong></div>
-          <div><span>Combo</span><strong id="tapCombo">x1</strong></div>
-          <div><span>Best</span><strong id="tapBest">0</strong></div>
-        </div>
-        <div class="pop-field" id="popField" role="application" aria-label="Pop the targets game">
-          <div class="pop-idle" id="popIdle">Press START to play</div>
-        </div>
-        <p class="tap-msg" id="tapMsg" aria-live="polite"></p>
-      </div>
-      <div class="board" id="board" hidden>
-        <h3>Leaderboard</h3>
-        <ol id="boardList"></ol>
-        <button class="board-toggle" id="boardToggle" type="button" hidden aria-expanded="false"></button>
-        <p class="board-note" id="boardNote" aria-live="polite"></p>
-      </div>
-    </div></div>
-    </section>
-
     <section class="card" id="expect" data-acc>
       <div class="acc-head" role="button" tabindex="0" aria-expanded="false" aria-controls="acc-expect">
         <span class="kicker">What to Expect</span>
@@ -1044,6 +1010,40 @@
           <p>Members of the winning team then compete against each other in one final challenge. Only one person goes home with a mystery gift.</p>
         </article>
 
+      </div>
+    </div></div>
+    </section>
+
+    <section class="card" id="warmup" data-acc>
+      <div class="acc-head" role="button" tabindex="0" aria-expanded="false" aria-controls="acc-warmup">
+        <span class="kicker">Warm-up Round</span>
+        <h2>How sharp are your reflexes?</h2>
+        <span class="acc-chev" aria-hidden="true">+</span>
+      </div>
+      <div class="acc-body" id="acc-warmup"><div class="acc-inner">
+      <p>10 seconds. Pop the glowing circles, chain hits for extra points, dodge 💣 or lose points.</p>
+      <div class="arena">
+        <div class="name-field" id="nameField" hidden>
+          <label for="playerName">Your name for the leaderboard</label>
+          <input id="playerName" type="text" maxlength="20" autocomplete="nickname" placeholder="First name or nickname">
+        </div>
+        <button class="pop-start" id="popStart" type="button">START</button>
+        <div class="tap-stats">
+          <div><span>Score</span><strong id="tapScore">0</strong></div>
+          <div><span>Time</span><strong id="tapTime">10.0</strong></div>
+          <div><span>Combo</span><strong id="tapCombo">x1</strong></div>
+          <div><span>Best</span><strong id="tapBest">0</strong></div>
+        </div>
+        <div class="pop-field" id="popField" role="application" aria-label="Pop the targets game">
+          <div class="pop-idle" id="popIdle">Press START to play</div>
+        </div>
+        <p class="tap-msg" id="tapMsg" aria-live="polite"></p>
+      </div>
+      <div class="board" id="board" hidden>
+        <h3>Leaderboard</h3>
+        <ol id="boardList"></ol>
+        <button class="board-toggle" id="boardToggle" type="button" hidden aria-expanded="false"></button>
+        <p class="board-note" id="boardNote" aria-live="polite"></p>
       </div>
     </div></div>
     </section>
