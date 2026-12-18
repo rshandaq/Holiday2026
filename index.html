@@ -1068,7 +1068,7 @@
       rest: document.querySelector("main")
     };
     // EDIT ME: what spins by on the left, oldest first (Jan to Dec). Long ones wrap onto two lines. The last one is where the reel lands.
-    const MONTHS = ["Maduro Raid", "ICE Out Protests", "Fall-Off Drops", "Bad Bunny Halftime", "Betting Goes Viral", "Iran War", "Punch the Monkey", "Artemis Moon Loop", "Iceman", "Where's Kendrick?", "SpaceX IPO", "Data Center Fight", "Knicks Win It", "The Odyssey", "World Cup", "Messi Retires", "Foldable iPhone", "You Can See Everything", "Olivia Dean Obsession", "Brewers Win It All", "Blue Wave", "New James Bond", "GTA 6 Drops", "Drake's In Your Wrapped", "Still No Green Card"];
+    const MONTHS = ["Maduro Raid", "ICE Out Protests", "Fall-Off Drops", "Bad Bunny Halftime", "Betting Goes Viral", "Iran War", "Punch the Monkey", "Artemis Moon Loop", "Iceman", "Data Center Fight", "Knicks Win It", "Where's Kendrick?", "The Odyssey", "World Cup", "Messi Retires", "Foldable iPhone", "You Can See Everything", "Olivia Dean Obsession", "Brewers Win It All", "Blue Wave", "New James Bond", "Anthropic Goes Public", "GTA 6 Drops", "Drake's In Your Wrapped", "Still No Green Card"];
     const LAST = MONTHS.length - 1;
 
     const GAP = 0.3;            // em between the month reel and the year reel
@@ -1438,7 +1438,7 @@
     } else {
       if ("scrollRestoration" in history) history.scrollRestoration = "manual";
       window.scrollTo(0, 0);
-      introFailsafe = setTimeout(endIntro, 14000);   // never leave guests stuck on the intro
+      introFailsafe = setTimeout(endIntro, 20000);   // never leave guests stuck on the intro
       intro.addEventListener("click", endIntro);
       intro.addEventListener("wheel", (e) => e.preventDefault(), { passive: false });
       intro.addEventListener("touchmove", (e) => e.preventDefault(), { passive: false });
