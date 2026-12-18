@@ -540,7 +540,7 @@
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .name-field input:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(61, 224, 255, 0.2); }
-    .board { margin: 4px auto 24px; width: min(480px, 100%); }
+    .board { margin: 18px auto 24px; width: min(480px, 100%); }
     .board h3 { font-family: var(--display); font-size: 1.3rem; color: var(--gold); margin: 0 0 12px; text-align: center; }
     .board ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
     .board li {
@@ -1117,13 +1117,13 @@
         <span class="acc-chev" aria-hidden="true">+</span>
       </div>
       <div class="acc-body" id="acc-warmup"><div class="acc-inner">
+      <p>10 seconds. Pop the glowing circles, chain hits for extra points, dodge 💣 or lose points.</p>
       <div class="board" id="board" hidden>
         <h3>Leaderboard</h3>
         <ol id="boardList"></ol>
         <button class="board-toggle" id="boardToggle" type="button" hidden aria-expanded="false"></button>
         <p class="board-note" id="boardNote" aria-live="polite"></p>
       </div>
-      <p>10 seconds. Pop the glowing circles, chain hits for extra points, dodge 💣 or lose points.</p>
       <div class="arena">
         <div class="name-field" id="nameField" hidden>
           <label for="playerName">Your name for the leaderboard</label>
