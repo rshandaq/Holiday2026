@@ -128,14 +128,15 @@
       mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.08) 10%, rgba(0,0,0,.30) 30%, #000 42%, #000 58%, rgba(0,0,0,.30) 70%, rgba(0,0,0,.08) 90%, transparent 100%);
     }
     .reel-month {
-      text-align: right; font-size: 0.72em; height: 9.66em;
+      text-align: right; font-size: 0.72em; height: 9.1em;
       -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.08) 10%, rgba(0,0,0,.3) 26%, #000 40%, #000 60%, rgba(0,0,0,.3) 74%, rgba(0,0,0,.08) 90%, transparent 100%);
       mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.08) 10%, rgba(0,0,0,.3) 26%, #000 40%, #000 60%, rgba(0,0,0,.3) 74%, rgba(0,0,0,.08) 90%, transparent 100%);
     }
     .reel-month .strip span {
-      font-size: 0.6em; height: 2.3em; line-height: 1; white-space: normal;
+      font-size: 1em; height: 1.3em; line-height: 1; white-space: nowrap;
       display: flex; align-items: center; justify-content: flex-end; text-align: right;
     }
+    .reel-month .strip span.long { font-size: 0.62em; height: 2.097em; white-space: normal; text-wrap: balance; }
     #pusher { position: absolute; left: 50%; top: 50%; overflow: visible; pointer-events: none; z-index: 3; }
     .strip {
       font-family: var(--display);
@@ -1073,8 +1074,8 @@
     const GAP = 0.3;            // em between the month reel and the year reel
     const YEAR_SCALE = 1.3;     // the year reel is a little bigger than the months
     const MONTH_SCALE = 0.72;   // the event reel is smaller than the stage text
-    const MONTH_ROW = 1.38;     // row height of the event reel (long names wrap onto two lines)
-    const MONTH_W = 9.5;        // width of the event reel, in its own em
+    const MONTH_ROW = 1.3;      // row height of the event reel (long names wrap onto two lines)
+    const isLong = (txt) => txt.length > 22;   // long names are set smaller and wrap onto two lines
     const CENTER_ROW = 2;       // reels show 5 rows; the highlighted row is the 3rd
     const SPIN = 8000;          // how long the events scroll by (ms)
     const S = 250 + SPIN;       // the worker arrives as the reel lands
@@ -1098,6 +1099,7 @@
         const span = document.createElement("span");
         span.textContent = txt || "\u00a0";
         if (goldFrom !== undefined && i >= goldFrom) span.className = "gold";
+        if (strip === monthStrip && isLong(txt)) span.className = "long";
         strip.appendChild(span);
       });
     }
@@ -1109,7 +1111,7 @@
       probe.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap;font-family:var(--display);font-size:100px;line-height:1";
       document.body.appendChild(probe);
       const w = (txt) => { probe.textContent = txt; return probe.getBoundingClientRect().width / 100; };
-      monthEm = MONTH_W;
+      monthEm = Math.max.apply(null, MONTHS.filter((m) => !isLong(m)).map(w)) + 0.08;   // small margin so no letter is clipped
       yearEm = Math.max(w("2026"), w("2027")) + 0.08;
       probe.remove();
     }
