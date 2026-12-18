@@ -775,6 +775,11 @@
       border-radius: 18px; padding: 14px 24px; box-shadow: 5px 5px 0 var(--ink); transform: rotate(1deg);
     }
     .when .date #heroDate, .when .date #heroTime { display: block; }
+    /* a clear two-tier date plate and one consistent tilt */
+    .when .date { transform: rotate(-1.5deg); }
+    .when .date #heroTime { font-size: 0.72em; margin-top: 0.3em; letter-spacing: 0.02em; }
+    .hero .sub { margin-top: 26px; }
+    .when { margin-top: 24px; }
 
     /* ---------- What to Expect: stickers with little animated people ---------- */
     .xp-list { display: grid; grid-auto-rows: 1fr; gap: 22px; margin-top: 18px; }
@@ -988,7 +993,7 @@
       // Year, month (0 = Jan, 11 = Dec), day, hour, minute (24-hour)
       startsAt: [2026, 11, 19, 19, 30],
       hostName: "Your Name",
-      dateText: "Saturday, December 19, 2026",
+      dateText: "Saturday, December 19",
       timeText: "7:30 PM @ Rami's",
       locationText: "Your place, Address line here",
       dressCode: "Dress like it's 2027 (sparkle encouraged)",
