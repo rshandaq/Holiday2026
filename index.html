@@ -698,8 +698,8 @@
     }
 
     @media (max-width: 560px) {
-      .choice-row { gap: 8px; }
-      .choice span { padding: 14px 6px; font-size: 0.92rem; }
+      .choice-row { gap: 16px; }
+      .choice span { padding: 16px 6px; font-size: 1.08rem; }
       .countdown { gap: 8px; flex-wrap: nowrap; }
       .countdown .unit { min-width: 0; flex: 1 1 0; padding: 10px 4px; border-radius: 14px; }
       .countdown .num { font-size: 1.5rem; }
@@ -1075,8 +1075,8 @@
 
     const GAP = 0.3;            // em between the month reel and the year reel
     const YEAR_SCALE = 1.45;    // the year reel is a little bigger than the months
-    const MONTH_SCALE = 0.72;   // the event reel is smaller than the stage text
-    const MONTH_ROW = 1.3;      // row height of the event reel (long names wrap onto two lines)
+    const MONTH_SCALE = 0.8;    // the event reel is smaller than the stage text
+    const MONTH_ROW = 1.38;     // row height of the event reel (long names wrap onto two lines)
     const isLong = (txt) => txt.length > 25;   // long names are set smaller and wrap onto two lines
     const CENTER_ROW = 2;       // reels show 5 rows; the highlighted row is the 3rd
     const SPIN = 12920;          // how long the events scroll by (ms)
@@ -1119,7 +1119,7 @@
     }
     function fit() {
       const total = monthEm * MONTH_SCALE + GAP + yearEm * YEAR_SCALE;
-      emPx = Math.min(104, (innerWidth * 0.9) / total, innerHeight * 0.1 * 1.3 / YEAR_SCALE);   // keeps the worker's feet on screen
+      emPx = Math.min(104, (innerWidth * 0.94) / total, innerHeight * 0.1 * 1.3 / YEAR_SCALE);   // keeps the worker's feet on screen
       stage.style.fontSize = emPx + "px";
       reelYear.style.width = yearEm + "em";
       fly = null;                    // re-measure the flight path on the next frame
