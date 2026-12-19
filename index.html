@@ -1844,7 +1844,7 @@
         li.append(rk, nm, sc);
         boardList.appendChild(li);
       };
-      const shown = boardOpen ? 10 : 3;   // top 3 by default, the full top 10 when expanded
+      const shown = boardOpen ? lbRows.length : 3;   // top 3 by default, the whole board when expanded
       lbRows.slice(0, shown).forEach((row, i) => addRow(row, i, me && nameKey(row.name) === me));
       const myIndex = me ? lbRows.findIndex((r) => nameKey(r.name) === me) : -1;
       if (myIndex >= shown) {
@@ -1854,7 +1854,7 @@
       }
       boardToggle.hidden = lbRows.length <= 3;
       boardToggle.setAttribute("aria-expanded", boardOpen ? "true" : "false");
-      boardToggle.textContent = boardOpen ? "Show top 3" : "See the full board (" + Math.min(lbRows.length, 10) + ")";
+      boardToggle.textContent = boardOpen ? "Show top 3" : "See the full board (" + lbRows.length + ")";
       boardNote.textContent = lbRows.length ? "" : "No scores yet. Be the first on the board!";
     }
 
